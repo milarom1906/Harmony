@@ -1,0 +1,59 @@
+/* Harmony Pricing Engine — one shared module used by the website quote form and the manager calculator.
+   All numbers come from prices.json. Usage: Harmony.price(cfg, state) */
+(function(root){
+  function ceilBaths(b){return Math.max(1,Math.ceil(+b||1))}
+  function rowFor(rows,beds,baths){
+    var best=null,bb=-1;
+    Object.keys(rows).forEach(function(k){
+      var p=k.split('/'),b=+p[0],ba=+p[1];
+      if(b!==beds)return;
+      if(ba===baths){best=k;bb=1e9}
+      else if(bb!==1e9){
+        if(ba<baths&&ba>bb){best=k;bb=ba}
+      }
+    });
+    if(!best){ /* baths lower than any row: use smallest row for that bed count */
+      var min=1e9;Object.keys(rows).forEach(function(k){var p=k.split('/');if(+p[0]===beds&&+p[1]<min){min=+p[1];best=k}});
+    }
+    return best?{key:best,baths:+best.split('/')[1],row:rows[best]}:null;
+  }
+  function bucket(cfg,id){for(var i=0;i<cfg.sqft_buckets.length;i++)if(cfg.sqft_buckets[i].id===id)return cfg.sqft_buckets[i];return null}
+  function money(n){return Math.round(n*100)/100}
+  /* s = {service:'standard|deep|move|airbnb|office', beds:0..6, baths:1..6, sqft:bucketId|'unsure'|'over',
+          officeLevel:'standard|deep', officeSqft:number, extras:{key:qty}, first:true} */
+  function price(cfg,s){
+    var out={lines:[],subtotal:0,discount:0,total:0,custom:false,from:false,reasons:[],included:[]};
+    var svc=s.service,line=function(l,a,k){out.lines.push({label:l,amount:a,kind:k||''});out.subtotal+=a};
+    if(svc==='office'){
+      if(!s.officeSqft||s.officeSqft==='over'){out.custom=true;out.reasons.push('Offices over '+cfg.office.sizes[cfg.office.sizes.length-1].toLocaleString()+' sq ft are quoted individually');return out}
+      var lv=cfg.office[s.officeLevel||'standard'],sf=+s.officeSqft;
+      line((s.officeLevel==='deep'?'Deep':'Standard')+' office cleaning · up to '+sf.toLocaleString()+' sq ft',Math.max(lv.min,money(lv.per_sqft*sf)));
+    } else {
+      var beds=+s.beds,baths=ceilBaths(s.baths),c=cfg.custom_quote_over;
+      if(beds>c.bedrooms||baths>c.bathrooms||s.sqft==='over'){out.custom=true;out.reasons.push('Larger homes are quoted individually after a quick look');return out}
+      var tbl=svc==='airbnb'?cfg.airbnb:cfg.residential, r=rowFor(tbl.rows,beds,baths);
+      if(!r){out.custom=true;out.reasons.push('We\'ll price this one individually');return out}
+      var base=svc==='airbnb'?r.row.price:r.row[svc];
+      var fee=svc==='airbnb'?tbl.extra_bath:tbl.extra_bath[svc], extraB=Math.max(0,baths-r.baths);
+      var rate=svc==='airbnb'?tbl.sqft_per_100:tbl.sqft_per_100[svc], sur=0;
+      if(s.sqft==='unsure')out.from=true;
+      else{var b=bucket(cfg,s.sqft);if(b&&b.mid>r.row.sqft)sur=Math.ceil((b.mid-r.row.sqft)/100)*rate}
+      var name={standard:'Standard Cleaning',deep:'Deep Cleaning',move:'Move In / Out Cleaning',airbnb:'Airbnb Turnover'}[svc];
+      line(name+' · '+(beds===0?'Studio':beds+' bed')+' / '+baths+' bath',base+extraB*fee+sur);
+      if(svc==='airbnb')out.included.push('Laundry');
+    }
+    var ex=cfg.extras;
+    Object.keys(s.extras||{}).forEach(function(k){
+      var e=ex[k],q=+s.extras[k];if(!e||!q)return;
+      if(e.included_in&&e.included_in.indexOf(svc)>-1){out.included.push(e.label);return}
+      if(e.min_qty&&q<e.min_qty)q=e.min_qty;
+      line(e.label+(e.qty?' × '+q+(e.unit&&e.unit!=='each'?' '+e.unit+(q>1&&e.unit!=='hour'?'s':q>1?'s':''):''):''),e.price*q,'extra');
+    });
+    out.subtotal=money(out.subtotal);
+    if(s.first!==false&&cfg.first_clean_discount_percent){out.discount=money(out.subtotal*cfg.first_clean_discount_percent/100)}
+    out.total=money(out.subtotal-out.discount);
+    return out;
+  }
+  root.Harmony={price:price,rowFor:rowFor};
+  if(typeof module!=='undefined')module.exports=root.Harmony;
+})(typeof window!=='undefined'?window:globalThis);

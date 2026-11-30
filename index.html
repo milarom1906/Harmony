@@ -393,6 +393,16 @@ body.hide-old nav li:has(>a[href="#calculator"]){display:none}
 .qs-pbar span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-l)}
 .qs-pbar b{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:500;color:var(--gold-l);line-height:1}
 .qs-pbar small{font-size:12px;color:var(--gray-l);margin-left:auto}.qs-pbar u{text-decoration:none;color:var(--gold-l);font-weight:600}
+.qs-img{flex:none;width:64px;height:64px;border-radius:8px;background:#e9e2d3 center/cover no-repeat;display:block}
+.qs-opt.has-img{display:flex;align-items:center;gap:14px;padding:10px 44px 10px 10px}
+.qs-opt.has-img>span{display:block}
+.qs-extx{flex:1}
+.qs-extog .qs-img{width:56px;height:56px}
+.qs-pbar{display:grid!important;grid-template-columns:1fr auto;gap:2px 16px;align-items:end}
+.pb-l span,.pb-r span{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-l)}
+.pb-l s{font-size:18px;color:var(--gray-l);text-decoration:line-through;text-decoration-thickness:2px}
+.pb-r{text-align:right}.pb-r b{font-family:'Cormorant Garamond',serif;font-size:40px!important;line-height:1;color:#fff!important}
+.pb-save{grid-column:1/-1;display:inline-block;justify-self:start;background:var(--gold);color:var(--char);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:3px 10px;border-radius:20px}
 .qs-exl{display:grid;gap:8px}
 .qs-ex{border:1.5px solid var(--gray-l);background:var(--cream)}
 .qs-ex.on{border-color:var(--gold);background:#FBF6E8}.qs-ex.inc{opacity:.75}
@@ -1814,7 +1824,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   var SVCS=[['standard','Standard Cleaning','Regular upkeep for a fresh, tidy home'],['deep','Deep Cleaning','Top to bottom, baseboards to buildup'],['move','Move In / Out','Empty homes, oven & fridge included'],['airbnb','Airbnb Turnover','Guest-ready, laundry included'],['office','Office Cleaning','Fresh, professional workspaces'],['organizing','Home Organizing','Calm, ordered spaces'],['other','Something Else','Tell us what you need']];
   var BEDS=[['0','Studio'],['1','1'],['2','2'],['3','3'],['4','4'],['5','5'],['6','6+']];
   var BATHS=[['1','1'],['1.5','1.5'],['2','2'],['2.5','2.5'],['3','3'],['3.5','3.5'],['4','4'],['5','5'],['6','6+']];
-  var PETS=[['none','No pets'],['cat','Cat'],['dog','Dog'],['both','Dog & cat'],['other','Other']];
+  var PETS=[['no','No'],['yes','Yes']];
   var CONDS=[['Light','Light','Mostly tidy, just needs a refresh'],['Moderate','Moderate','Some buildup in the kitchen or bathrooms'],['Heavy','Heavy','Significant buildup or areas needing extra attention'],['Not sure','Not sure','Help me choose']];
   var LAST=['Within the last 2 weeks','2–4 weeks ago','Over a month ago','Never / not sure'];
   var FREQ=[['Just once','Just once',''],['Every week','Every week','10th cleaning FREE*'],['Every 2 weeks','Every 2 weeks','10th cleaning FREE*'],['Once a month','Once a month',''],['Not sure yet','Not sure yet','']];
@@ -1824,6 +1834,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   var HEARD=['Google','Instagram','Facebook','Nextdoor','Thumbtack','TaskRabbit','Friend / referral','Other'];
   var SVCNAME={standard:'Standard Cleaning',deep:'Deep Cleaning',move:'Move In / Out Cleaning',airbnb:'Airbnb Turnover',office:'Office Cleaning',organizing:'Home Organizing',other:'Something Else'};
 
+  var IMG={standard:'svc-standard',deep:'svc-deep',move:'svc-move',airbnb:'svc-airbnb',office:'svc-office',organizing:'svc-organizing',Light:'cond-regular',Moderate:'cond-regular',Heavy:'cond-extra','Not sure':'cond-refresh',oven:'extra-oven',fridge:'extra-fridge',laundry:'extra-laundry',dishes:'extra-dishes',windows:'extra-windows',baseboards:'extra-cabinets',blinds:'extra-windows'};
+  function img(k){return IMG[k]?'<i class="qs-img" style="background-image:url(img/'+IMG[k]+'.jpg)"></i>':'<i class="qs-img qs-img0"></i>'}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function fmt(n){return '$'+(Math.round(n)===n?n:n.toFixed(2))}
   function isRes(){return {standard:1,deep:1,move:1,airbnb:1}[S.svc]===1}
@@ -1857,9 +1869,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     if(!ready())return '';
     var p=calc();
     if(p.custom)return '<div class="qs-pbar"><span>Your estimate</span><b>Custom quote</b><small>We\'ll price this personally</small></div>';
-    return '<div class="qs-pbar"><span>Estimated '+(p.from?'from ':'')+'total</span><b>'+fmt(p.subtotal)+'</b><small>First cleaning: <u>'+fmt(p.total)+'</u> after 15% off</small></div>';
+    return '<div class="qs-pbar"><div class="pb-l"><span>'+(p.from?'Starting from':'Regular price')+'</span><s>'+fmt(p.subtotal)+'</s></div><div class="pb-r"><span>First cleaning &middot; 15% off</span><b>'+(p.from?'from ':'')+fmt(p.total)+'</b></div><div class="pb-save">You save '+fmt(p.discount)+'</div></div>';
   }
-
   function head(f,i){
     var pct=Math.round((i+1)/f.length*100);
     return '<div class="qs-top">'+(i>0?'<button type="button" class="qs-back" data-a="back">← Back</button>':'<span></span>')+
@@ -1869,7 +1880,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   function err(){return '<div class="qs-err" id="qs-err" role="alert"></div>'}
   function showErr(m){var e=document.getElementById('qs-err');if(e){e.textContent=m;e.className='qs-err on'}}
   function chips(k,list,val){return '<div class="qs-chips">'+list.map(function(o){return '<button type="button" class="qs-chip" data-k="'+k+'" data-v="'+esc(o[0])+'" aria-pressed="'+(val===o[0])+'">'+esc(o[1])+'</button>'}).join('')+'</div>'}
-  function opts(k,list,val){return '<div class="qs-opts one" role="radiogroup">'+list.map(function(o){return '<button type="button" class="qs-opt" data-k="'+k+'" data-v="'+esc(o[0])+'" aria-pressed="'+(val===o[0])+'"><b>'+esc(o[1])+(o[3]?' <em class="qs-tag">'+esc(o[3])+'</em>':'')+'</b>'+(o[2]?'<small>'+esc(o[2])+'</small>':'')+'</button>'}).join('')+'</div>'}
+  function opts(k,list,val){return '<div class="qs-opts one" role="radiogroup">'+list.map(function(o){var im=k==='cond'?img(o[0]):'';return '<button type="button" class="qs-opt'+(im?' has-img':'')+'" data-k="'+k+'" data-v="'+esc(o[0])+'" aria-pressed="'+(val===o[0])+'">'+im+'<span><b>'+esc(o[1])+(o[3]?' <em class="qs-tag">'+esc(o[3])+'</em>':'')+'</b>'+(o[2]?'<small>'+esc(o[2])+'</small>':'')+'</span></button>'}).join('')+'</div>'}
   function cont(l){return '<div class="qs-act"><button type="button" class="qs-btn" data-a="cont">'+(l||'Continue')+'</button></div>'}
 
   function render(change){
@@ -1879,14 +1890,14 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     switch(cur){
     case 'svc':
       b+='<h2>What can we help you with?</h2><p class="qs-sub">Pick a service to see your price in a minute.</p>';
-      b+='<div class="qs-opts one">'+SVCS.map(function(o){return '<button type="button" class="qs-opt" data-k="svc" data-v="'+o[0]+'" aria-pressed="'+(S.svc===o[0])+'"><b>'+o[1]+'</b><small>'+o[2]+'</small></button>'}).join('')+'</div>'+err();
+      b+='<div class="qs-opts one">'+SVCS.map(function(o){return '<button type="button" class="qs-opt has-img" data-k="svc" data-v="'+o[0]+'" aria-pressed="'+(S.svc===o[0])+'">'+img(o[0])+'<span><b>'+o[1]+'</b><small>'+o[2]+'</small></span></button>'}).join('')+'</div>'+err();
       b+='<details class="qs-offers"><summary>Offers &amp; rewards</summary><ul><li><b>15% off</b> your first cleaning &mdash; every service and extra, applied automatically.</li><li><b>Refer a friend</b> &mdash; earn up to $50 in credit for each new client.</li><li><b>Every 10th Standard Cleaning is free</b> for weekly &amp; bi-weekly clients.</li><li><a href="#gifts">Gift cards</a> &middot; <a href="rewards">Rewards details</a></li></ul></details>';
       break;
     case 'home':
       b+='<h2>Tell us about your space</h2><p class="qs-sub">Your price updates as you go.</p>';
       b+='<div class="qs-lbl">Bedrooms</div>'+chips('beds',BEDS,S.beds)+'<div class="qs-lbl">Bathrooms</div>'+chips('baths',BATHS,S.baths);
       if(CFG)b+='<div class="qs-lbl">Approximate size (sq ft)</div>'+chips('sqft',CFG.sqft_buckets.map(function(x){return [x.id,x.label]}).concat([['over','Over 4,000'],['unsure','Not sure']]),S.sqft);
-      b+='<div class="qs-lbl">Pets at home</div>'+chips('pets',PETS,S.pets)+err()+cont();
+      b+='<div class="qs-lbl">Any pets at home?</div>'+chips('pets',PETS,S.pets)+err()+cont();
       break;
     case 'cond':
       b+='<h2>How would you describe your home right now?</h2><p class="qs-sub">No judgment. This helps us recommend the right cleaning.</p>';
@@ -1954,7 +1965,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     Object.keys(CFG.extras).forEach(function(k){
       if(k==='organizing')return;
       var e=CFG.extras[k], inc=e.included_in&&e.included_in.indexOf(S.svc)>-1, q=S.extras[k]||0, on=q>0;
-      h+='<div class="qs-ex'+(on?' on':'')+(inc?' inc':'')+'"><button type="button" class="qs-extog" data-a="ex" data-v="'+k+'"'+(inc?' disabled':'')+'><span><b>'+esc(e.label)+'</b><small>'+(inc?'Included in your '+SVCNAME[S.svc]:'+'+fmt(e.price)+(e.unit&&e.unit!=='each'?' / '+e.unit:''))+'</small></span><span class="qs-chkm">'+(inc?'✓':on?'✓':'+')+'</span></button>'+
+      h+='<div class="qs-ex'+(on?' on':'')+(inc?' inc':'')+'"><button type="button" class="qs-extog" data-a="ex" data-v="'+k+'"'+(inc?' disabled':'')+'>'+img(k)+'<span class="qs-extx"><b>'+esc(e.label)+'</b><small>'+(inc?'Included in your '+SVCNAME[S.svc]:'+'+fmt(e.price)+(e.unit&&e.unit!=='each'?' / '+e.unit:''))+'</small></span><span class="qs-chkm">'+(inc?'✓':on?'✓':'+')+'</span></button>'+
         (on&&e.qty&&!inc?'<div class="qs-stp"><span>'+esc(e.unit.charAt(0).toUpperCase()+e.unit.slice(1))+'s</span><span class="qs-step2"><u data-a="qty" data-v="'+k+'|-1">−</u><i>'+q+'</i><u data-a="qty" data-v="'+k+'|1">+</u></span></div>':'')+'</div>';
     });
     return h+'</div>';

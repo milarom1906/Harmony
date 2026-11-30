@@ -337,6 +337,11 @@ body.hide-old nav li:has(>a[href="#calculator"]){display:none}
 .qs-share p{margin:6px 0;font-size:13px}
 .qs-share .qs-msg{background:#fff;border:1px solid var(--gray-l);padding:10px 12px;font-size:12.5px;color:var(--char);line-height:1.5;margin:10px 0;white-space:pre-line}
 .qs-gotcredit{margin:14px auto 0;max-width:460px;padding:12px 16px;background:var(--char);color:var(--gold-l);font-size:13px;line-height:1.5}
+.qs-claim{margin:0 0 14px;padding:10px 14px;background:rgba(196,163,90,.14);border:1px solid var(--gold);font-size:13px;line-height:1.45;color:var(--char)}
+.qs-claim .c2{display:none}
+#quote.claimed .qs-claim{background:#e9f4e4;border-color:#6a9a5b;animation:prClaim 1.2s ease 2}
+#quote.claimed .qs-claim .c1{display:none}#quote.claimed .qs-claim .c2{display:inline}
+@keyframes prClaim{0%,100%{box-shadow:0 0 0 0 rgba(106,154,91,.6)}50%{box-shadow:0 0 0 10px rgba(106,154,91,0)}}
 .qs-note{margin-top:14px;padding:10px 14px;background:var(--ivory);border-left:2px solid var(--gold);font-size:12px;color:var(--gray);line-height:1.5}
 .qs-info{padding:18px;background:var(--ivory);border:1px solid var(--gold-l)}
 .qs-info b{display:block;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;margin-bottom:6px}
@@ -1858,6 +1863,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     var i=f.indexOf(cur), d=def(cur), h=head(f,i), b='';
     if(d.t==='single'||d.t==='multi'){
       var multi=d.t==='multi', sel=A[d.k];
+      if(i===0) b+='<div class="qs-claim"><span class="c1">\uD83C\uDF81 New clients: <b>15% off</b> your first Standard or Deep Cleaning \u2014 applied automatically.</span><span class="c2">\u2713 <b>Offer claimed!</b> Your 15% off is applied automatically \u2014 just answer a few quick questions.</span></div>';
       b+='<h2>'+esc(d.title)+'</h2>'+(d.sub?'<p class="qs-sub">'+esc(d.sub)+'</p>':'');
       b+='<div class="qs-opts'+(multi?' multi':'')+(d.one||d.opts.length<=4?' one':'')+'" role="'+(multi?'group':'radiogroup')+'">';
       d.opts.forEach(function(o){
@@ -1883,19 +1889,11 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
          '<label class="qs-f"><span>Second preferred date <em>(optional)</em></span><input type="date" id="qs-d2" min="'+tomorrow()+'" value="'+esc(A.date2)+'"></label></div>';
       b+=err()+'<div class="qs-act" id="qs-dact" style="display:'+(sp?'block':'none')+'"><button type="button" class="qs-btn" data-a="cont">Continue</button></div>';
     } else if(d.t==='offer'){
-      var chk=A.useCode&&A.promoChecked&&A.promoChecked===A.promo.trim().toUpperCase();
-      b+='<h2>Did someone recommend us?</h2><p class="qs-sub">Optional \u2014 tell us who, so they get rewarded. Or enter a promo code. Or skip.</p>'+
-         '<div class="qs-opts one multi">'+
-         '<button type="button" class="qs-opt" data-v="ref" aria-pressed="'+A.useRef+'"><b>A friend, neighbor or coworker recommended Harmony</b><small>Let\'s make sure they get their thank-you credit ($20\u2013$50)</small></button>'+
-         '<div id="qs-refbox" style="display:'+(A.useRef?'block':'none')+'">'+
-           '<div class="qs-refhow"><b>How it works:</b> a referral code is the person\'s <b>first name + last 4 digits of their phone</b>, written together \u2014 for example <span class="qs-ex">Mila0897</span>. Type the code your friend gave you below, and they\'ll receive a thank-you credit from us!</div>'+
-           '<label class="qs-f"><span>Your friend\'s referral code</span><input type="text" id="qs-refname" autocomplete="off" autocapitalize="words" placeholder="e.g. Mila0897" value="'+esc(A.refName+A.refPhone)+'"></label>'+
-           '<p class="qs-refnote">Don\'t have the exact code? Just type their name \u2014 we\'ll find them.</p></div>'+
-         '<button type="button" class="qs-opt" data-v="code" aria-pressed="'+A.useCode+'"><b>I have a referral or promo code</b></button>'+
-         '<div id="qs-codebox" style="display:'+(A.useCode?'block':'none')+'">'+
-           '<label class="qs-f"><span>Your code</span><input type="text" id="qs-promo" autocomplete="off" autocapitalize="characters" placeholder="e.g. WELCOME10" value="'+esc(A.promo)+'"></label>'+
-           '<div id="qs-pmsg">'+(chk?promoMsg(findCode(A.promoChecked)):'')+'</div></div>'+
-         '</div>'+err()+
+      var chk=A.promo.trim()&&A.promoChecked&&A.promoChecked===A.promo.trim().toUpperCase();
+      b+='<h2>Got a referral or promo code?</h2><p class="qs-sub">Optional \u2014 type it in, or just skip.</p>'+
+         '<div class="qs-refhow">\uD83D\uDC9B <b>Did a friend recommend us?</b> Enter their referral code &mdash; their first name + last 4 digits of their phone, like <span class="qs-ex">Mila0897</span>. They\'ll get a thank-you credit from us. Or enter a promo code.</div>'+
+         '<label class="qs-f"><span>Referral or promo code</span><input type="text" id="qs-promo" autocomplete="off" autocapitalize="off" placeholder="e.g. Mila0897" value="'+esc(A.promo)+'"></label>'+
+         '<div id="qs-pmsg">'+(chk?offerMsg():'')+'</div>'+err()+
          '<div class="qs-act"><button type="button" class="qs-btn" data-a="offer" id="qs-obtn">'+offerLabel()+'</button></div>';
     } else if(d.t==='scent'){
       b+='<h2>Choose your signature scent</h2><p class="qs-sub">Complimentary \u2014 included with your cleaning.</p><div class="qs-opts multi-no sc-grid" role="radiogroup">';
@@ -1957,9 +1955,21 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   function expired(h){return h&&h.exp&&h.exp<new Date().toISOString().slice(0,10)}
   function promoState(r){return r.hit?(expired(r.hit)?'expired':'valid'):'unknown'}
   function offerLabel(){
-    if(!A.useRef&&!A.useCode)return 'Skip';
-    if(A.useCode&&A.promo.trim()&&!(A.promoChecked&&A.promoChecked===A.promo.trim().toUpperCase()))return 'Apply & continue';
+    if(!A.promo.trim())return 'Skip';
+    if(!(A.promoChecked&&A.promoChecked===A.promo.trim().toUpperCase()))return 'Apply & continue';
     return 'Continue';
+  }
+  function parseRef(v){
+    var m=(v||'').trim().match(/^([A-Za-z\u00C0-\u024F\u0400-\u04FF]{2,})[\s\-_.\u00B7]*(\d{4})?$/);
+    if(!m) return null;
+    return {n:m[1].charAt(0).toUpperCase()+m[1].slice(1).toLowerCase(),d:m[2]||''};
+  }
+  function offerMsg(){
+    var v=A.promo.trim(), r=findCode(v);
+    if(r.hit) return promoMsg(r);
+    var f=parseRef(v);
+    if(f) return '<div class="qs-note" style="border-color:#6a9a5b">\u2713 Referral from <b>'+esc(f.n)+'</b> \u2014 thank you! '+esc(f.n)+' will receive a thank-you credit from us.</div>';
+    return promoMsg(r);
   }
   function promoMsg(r){
     var st=promoState(r);
@@ -2069,23 +2079,17 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');copied()}catch(_){}document.body.removeChild(ta)}
   });
   function offerGo(){
-    if(A.useRef){
-      var raw=(A.refName+A.refPhone).trim(), m=raw.match(/^(.*?)[\s\-_.\u00B7]*(\d{4})$/), rn=raw, rp='';
-      if(m&&m[1].trim()){rn=m[1].trim();rp=m[2]}
-      rn=rn.replace(/\d+/g,'').trim();
-      if(!rn) return showErr('Please enter the referral code (or first name) of the person who recommended us, or deselect that option.');
-      rn=rn.charAt(0).toUpperCase()+rn.slice(1).toLowerCase(); A.refName=rn; A.refPhone=rp;
-    }
-    if(A.useCode){
-      var v=A.promo.trim().toUpperCase();
-      if(!v) return showErr('Please enter your code, or deselect that option.');
-      if(A.promoChecked!==v){
-        A.promoChecked=v;
-        document.getElementById('qs-pmsg').innerHTML=promoMsg(findCode(v));
-        document.getElementById('qs-obtn').textContent='Continue';
-        var e=document.getElementById('qs-err');if(e)e.className='qs-err';
-        return;
-      }
+    var v=A.promo.trim(); A.useRef=A.useCode=false;
+    if(!v){next();return}
+    var r=findCode(v), f=r.hit?null:parseRef(v);
+    if(f){A.useRef=true;A.refName=f.n;A.refPhone=f.d}else{A.useCode=true}
+    var key=v.toUpperCase();
+    if(A.promoChecked!==key){
+      A.promoChecked=key;
+      document.getElementById('qs-pmsg').innerHTML=offerMsg();
+      document.getElementById('qs-obtn').textContent='Continue';
+      var e=document.getElementById('qs-err');if(e)e.className='qs-err';
+      return;
     }
     next();
   }
@@ -2305,10 +2309,10 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   function close(){ov.classList.remove('on');pop.classList.remove('on');tab.style.display='';try{sessionStorage.setItem('prSeen','1')}catch(e){}}
   tab.addEventListener('click',open);
   document.getElementById('pr-x').addEventListener('click',close);ov.addEventListener('click',close);
-  pop.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-c]');if(a)close()});
+  pop.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-c]');if(a){if(a.classList.contains('pr-go')||a.getAttribute('href')==='#quote'){var q=document.getElementById('quote');if(q)q.classList.add('claimed')}close()}});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pop.classList.contains('on'))close()});
   var seen=false;try{seen=sessionStorage.getItem('prSeen')==='1'}catch(e){}
-  if(!seen) setTimeout(function(){if(document.querySelector('.qs-done'))return;if(!pop.classList.contains('on')&&document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;open()},5000);
+  if(!seen) setTimeout(function(){if(document.querySelector('#quote .qs-done'))return;if(!pop.classList.contains('on')&&document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;open()},5000);
 })();
 </script>
 </body>

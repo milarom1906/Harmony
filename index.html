@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Harmony Cleaning | Professional Cleaning Services in Los Angeles</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -932,7 +936,7 @@ body.hide-old nav li:has(>a[href="#calculator"]){display:none}
         <p class="qs-f" style="margin-bottom:8px"><span style="margin:0">How should we send you the gift card?</span></p>
         <div class="gf-chips" id="gf-how"><button type="button" class="gf-chip" data-v="Text message" aria-pressed="true">Text message</button><button type="button" class="gf-chip" data-v="Email" aria-pressed="false">Email</button></div>
         <label class="qs-chk"><input type="checkbox" id="gf-consent"><span>I agree that Harmony Cleaning may contact me about this gift card request. If I chose text message, I consent to receive texts about it (message and data rates may apply; reply STOP to opt out).</span></label>
-        <div class="qs-hp" aria-hidden="true"><input type="text" id="gf-hp" tabindex="-1" autocomplete="off"></div>
+        <div style="display:none" aria-hidden="true"><input type="text" id="gf-hp" tabindex="-1" autocomplete="off" name="company_website"></div>
         <div class="qs-err" id="gf-err" role="alert"></div>
         <div class="qs-act"><button type="submit" class="qs-btn" id="gf-btn">Request Gift Card</button></div>
         <p class="gf-note">No payment is taken here. We&rsquo;ll contact you to arrange payment and send your gift card by your preferred method.</p>
@@ -1898,7 +1902,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
       CONTACT.forEach(function(o){b+='<button type="button" class="qs-opt" data-v="'+o[0]+'" aria-pressed="'+(A.contact===o[0])+'"><b>'+o[0]+'</b></button>'});
       b+='</div><label class="qs-chk"><input type="checkbox" id="qs-consent"'+(A.consent?' checked':'')+'><span>I agree that Harmony Cleaning may contact me about this quote request using the details above.</span></label>'+
         '<label class="qs-chk" id="qs-smsw" style="display:'+(A.contact==='Text message'?'flex':'none')+'"><input type="checkbox" id="qs-sms"'+(A.sms?' checked':'')+'><span>I consent to receive text messages from Harmony Cleaning about my quote. Message and data rates may apply. Reply STOP to opt out.</span></label>'+
-        '<div class="qs-hp" aria-hidden="true"><input type="text" id="qs-hp" tabindex="-1" autocomplete="off"></div>'+err()+
+        '<div style="display:none" aria-hidden="true"><input type="text" id="qs-hp" tabindex="-1" autocomplete="off" name="company_website"></div>'+err()+
         '<div class="qs-act"><button type="button" class="qs-btn" data-a="submit" id="qs-submit">Get My Free Quote</button></div>';
     }
     root.innerHTML='<div class="qs">'+h+b+'</div>';
@@ -2094,7 +2098,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   }
   function submit(){
     if(sending||done) return;
-    if(document.getElementById('qs-hp').value) return;  /* bot trap */
+    if(document.getElementById('qs-hp').value) return showErr('Something went wrong. Please reload the page and try again, or call us at '+PHONE+'.');
     var name=A.name.trim(),ph=A.phone.replace(/\D/g,''),em=A.email.trim();
     if(!name) return showErr('Please enter your first name.');
     if(ph.length<10||ph.length>11||(ph.length===11&&ph[0]!=='1')) return showErr('Please enter a valid phone number.');
@@ -2106,15 +2110,16 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     if(typeof emailjs==='undefined') return fail();
     var r=build(), btn=document.getElementById('qs-submit');
     sending=true; btn.disabled=true; btn.textContent='Sending...';
-    var p={to_email:TO_EMAIL,subject:'New Quote Request — Harmony Cleaning',message:r.msg,reply_to:em||'',
+    var p={to_email:TO_EMAIL,subject:'New Quote Request — Harmony Cleaning',message:r.msg,reply_to:em||TO_EMAIL,
       client_name:name,client_email:em||'Not provided',client_phone:A.phone.trim(),service:r.service,date:r.when,time:A.time,address:'ZIP '+A.zip,
       beds:r.beds,baths:r.baths,price:'Quote requested (no price shown to client)',addons:r.msg,
       agreed_to_terms:'N/A — quote request only, no booking agreement yet',confirmed_at:r.ts,policy_snapshot:''};
+    var tm=setTimeout(function(){if(sending){sending=false;fail()}},20000);
     emailjs.send(EJ_SERVICE,QUOTE_TEMPLATE,p).then(function(){
-      done=true;sending=false;
+      clearTimeout(tm);if(done)return;done=true;sending=false;
       root.innerHTML='<div class="qs"><div class="qs-done"><div class="ck">✓</div><h2>Thank You! Your Request Is In.</h2><p>We\'ve received your cleaning details. Our team will review your request and contact you with a personalized quote.</p></div></div>';
       keepInView();
-    },function(){sending=false;fail()});
+    },function(e){clearTimeout(tm);sending=false;try{console.error('EmailJS error',e)}catch(_){}fail()});
   }
   function fail(){
     var b=document.getElementById('qs-submit'); if(b){b.disabled=false;b.textContent='Get My Free Quote'}
@@ -2174,7 +2179,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   ['gf-custom','gf-rname','gf-msgin'].forEach(function(i){$(i).addEventListener('input',prev)});
   function err(m){var e=$('gf-err');e.textContent=m;e.className='qs-err on'}
   f.addEventListener('submit',function(ev){
-    ev.preventDefault(); if(sending) return; if($('gf-hp').value) return;
+    ev.preventDefault(); if(sending) return; if($('gf-hp').value) return err('Something went wrong. Please reload the page and try again, or call us at '+PHONE+'.');
     var a=money(), rn=$('gf-rname').value.trim(), yn=$('gf-yname').value.trim(), ph=$('gf-yphone').value.replace(/\D/g,''), em=$('gf-yemail').value.trim();
     if(amt==='custom'&&(a<25||a>5000)) return err('Please enter a custom amount between $25 and $5,000.');
     if(!rn) return err("Please enter the recipient's name.");
@@ -2187,7 +2192,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     var ts=new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles',dateStyle:'full',timeStyle:'short'})+' (Los Angeles time)';
     var msg='GIFT CARD REQUEST\n\nBUYER\nName: '+yn+'\nPhone: '+$('gf-yphone').value.trim()+'\nEmail: '+(em||'Not provided')+'\nSend the gift card by: '+how+'\n\nGIFT CARD\nAmount: $'+a+(amt==='custom'?' (custom amount)':'')+'\nRecipient: '+rn+'\nPersonal message: '+($('gf-msgin').value.trim()||'(none)')+'\n\nPayment: not collected on the website — arrange with the buyer.\n\nSubmitted: '+ts;
     var b=$('gf-btn');sending=true;b.disabled=true;b.textContent='Sending...';
-    emailjs.send(SERVICE,GIFT_TEMPLATE,{to_email:TO,subject:'New Gift Card Request — Harmony Cleaning',message:msg,reply_to:em||'',
+    emailjs.send(SERVICE,GIFT_TEMPLATE,{to_email:TO,subject:'New Gift Card Request — Harmony Cleaning',message:msg,reply_to:em||TO,
       client_name:yn,client_phone:$('gf-yphone').value.trim(),client_email:em||'Not provided'}).then(function(){
       f.style.display='none';$('gf-done').style.display='block';
     },function(){sending=false;b.disabled=false;b.textContent='Request Gift Card';err("Sorry, we couldn't send your request. Please try again, or call us at "+PHONE+'.')});

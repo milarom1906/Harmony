@@ -155,6 +155,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,250,247,
 .pr-lbl{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-l)}
 .pr-amt{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:300;color:var(--cream);line-height:1.05}
 .pr-amt.sm{font-size:26px}
+.pr-was{font-size:12px;color:var(--gold-l);margin-top:2px}.pr-was s{color:var(--gray-l);margin-right:6px}
 .pr-hint{font-size:11px;line-height:1.5;color:var(--gray-l);margin-top:6px}
 .pr-btn{display:block;text-align:center;margin-top:16px;background:var(--gold);color:var(--char);padding:14px 22px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;border:none;font-family:'Inter',sans-serif;cursor:pointer;transition:background .2s}
 .pr-btn:hover{background:var(--gold-l)}
@@ -353,6 +354,106 @@ body.hide-old nav li:has(>a[href="#calculator"]){display:none}
   .qs h2{font-size:23px}
   .hero-bdg{margin-top:30px;gap:24px}
 }
+/* MARKETING: offer pill, Why Harmony, Rewards, Gift Cards */
+.hero-offer{display:inline-block;margin:10px auto 4px;padding:8px 18px;border:1px solid var(--gold-l);background:rgba(196,163,90,.10);color:var(--char);font-size:12px;letter-spacing:.04em;text-decoration:none;border-radius:40px;line-height:1.4}
+.hero-offer b{color:#9A7B2E;font-weight:500}
+.hero-offer:hover{border-color:var(--gold);background:rgba(196,163,90,.18)}
+.mk-sec{padding:80px 40px}
+.mk-in{max-width:1100px;margin:0 auto}
+.mk-lead{font-size:14px;color:var(--gray);font-weight:300;line-height:1.7;max-width:620px;margin:-18px 0 34px}
+.pk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:start}
+.pk{background:#fff;border:1px solid var(--gray-l);padding:26px 22px 20px;position:relative}
+.pk-ic{width:40px;height:40px;margin-bottom:14px}
+.pk h3{font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:500;line-height:1.2;color:var(--char);margin-bottom:8px}
+.pk p{font-size:13px;color:var(--gray);line-height:1.65;font-weight:300}
+.pk details{margin-top:12px;border-top:1px solid var(--gray-l);padding-top:10px}
+.pk summary,.rw-det summary{cursor:pointer;list-style:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:flex;justify-content:space-between;align-items:center}
+.pk summary::-webkit-details-marker,.rw-det summary::-webkit-details-marker{display:none}
+.pk summary::after,.rw-det summary::after{content:'+';font-size:16px}
+.pk details[open] summary::after,.rw-det[open] summary::after{content:'\2212'}
+.pk details p,.pk details li{font-size:12px;margin-top:8px}
+.pk details ul{margin:8px 0 0 16px;color:var(--gray);font-weight:300}
+.pk-dots{display:flex;gap:5px;margin-top:14px}
+.pk-dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--gold-l);display:block}
+.pk-dots i:last-child{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 3px rgba(196,163,90,.25)}
+.pk-dots-l{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+/* Rewards */
+.rw{background:var(--char);color:var(--cream)}
+.rw .ti{color:var(--cream)}
+.rw .mk-lead{color:var(--gray-l)}
+.rw-pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.rw-pill{padding:10px 18px;border:1px solid rgba(196,163,90,.5);color:var(--gold-l);font-size:13px;letter-spacing:.03em}
+.rw-pill b{color:var(--gold);font-weight:500}
+.rw-tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.rw-t{border:1px solid rgba(255,255,255,.14);padding:18px 14px;text-align:center;background:rgba(255,255,255,.03)}
+.rw-t small{display:block;font-size:11px;letter-spacing:.08em;color:var(--gray-l);margin-bottom:6px}
+.rw-t b{display:block;font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:400;color:var(--gold);line-height:1}
+.rw-t span{font-size:11px;color:var(--gray-l);letter-spacing:.1em;text-transform:uppercase}
+.rw-cap{font-size:11px;color:var(--gray);letter-spacing:.06em;margin-bottom:26px}
+.rw-earn{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+.rw-e{padding:16px;background:rgba(196,163,90,.10);border-left:2px solid var(--gold);font-size:13px;color:var(--gray-l);line-height:1.5}
+.rw-e b{display:block;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:var(--gold-l)}
+.rw-act{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.rw-btn{display:inline-block;padding:14px 26px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);transition:all .2s}
+.rw-btn.p{background:var(--gold);color:var(--char)}
+.rw-btn.p:hover{background:var(--gold-l)}
+.rw-btn.s{color:var(--gold)}
+.rw-btn.s:hover{background:rgba(196,163,90,.12)}
+.rw-det{border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
+.rw-det summary{color:var(--gold-l)}
+.rw-how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.rw-how div{font-size:13px;color:var(--gray-l);line-height:1.6;font-weight:300}
+.rw-how b{display:block;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;margin-bottom:2px}
+.rw-terms{margin:8px 0 0 18px;font-size:12px;color:var(--gray-l);line-height:1.7;font-weight:300}
+.rw-terms li{margin-bottom:4px}
+/* Gift cards */
+.gf-lay{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:start}
+.gc{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:radial-gradient(120% 140% at 15% 10%,#2E5A43 0%,#1C3B2C 55%,#122A1E 100%);box-shadow:0 18px 40px rgba(18,42,30,.35);color:#F3E9C8;border:1px solid #C4A35A}
+.gc::before{content:"";position:absolute;inset:9px;border:1px solid rgba(232,213,163,.55);border-radius:9px;pointer-events:none}
+.gc-snow{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.55) 1.4px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.35) 1px,transparent 1.4px);background-size:46px 46px,29px 29px;background-position:0 0,13px 17px;opacity:.5}
+.gc-rib-v{position:absolute;top:0;bottom:0;right:10%;width:12%;background:linear-gradient(90deg,#8E1B24,#C0303A 45%,#8E1B24);box-shadow:0 0 14px rgba(0,0,0,.25)}
+.gc-rib-h{position:absolute;left:0;right:0;bottom:24%;height:15%;background:linear-gradient(180deg,#8E1B24,#C0303A 45%,#8E1B24);box-shadow:0 0 14px rgba(0,0,0,.25)}
+.gc-bow{position:absolute;right:1%;top:17%;width:30%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.gc-logo{position:absolute;left:6%;top:9%;width:20%}
+.gc-ttl{position:absolute;left:6%;top:42%;font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3.4vw,34px);letter-spacing:.14em;text-transform:uppercase;color:#E8D5A3;line-height:1}
+.gc-ttl small{display:block;font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.3em;margin-top:8px;color:#F3E9C8;opacity:.85}
+.gc-amt{position:absolute;left:6%;bottom:13%;font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,54px);font-weight:500;color:#fff;line-height:1}
+.gc-to{position:absolute;left:6%;bottom:6%;font-size:11px;letter-spacing:.06em;color:#F3E9C8;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc-msg{margin-top:14px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:var(--gray);text-align:center;min-height:26px}
+.gf-form{background:#fff;border:1px solid var(--gray-l);padding:26px}
+.gf-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.gf-chip{padding:11px 16px;border:1.5px solid var(--gray-l);background:var(--cream);font:inherit;font-size:14px;color:var(--char);cursor:pointer;min-width:62px}
+.gf-chip[aria-pressed="true"]{border-color:var(--gold);background:#FBF6E8;font-weight:500}
+.gf-form .qs-f:first-child{margin-top:0}
+.gf-form input[type=text],.gf-form input[type=tel],.gf-form input[type=email],.gf-form input[type=number],.gf-form textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--gray-l);background:var(--cream);color:var(--char);border-radius:0}
+.gf-form textarea{min-height:84px;resize:vertical}
+.gf-form input:focus,.gf-form textarea:focus{outline:none;border-color:var(--gold)}
+.gf-form .qs-f>span{display:block;font-size:12px;letter-spacing:.05em;margin-bottom:6px}
+.gf-form .qs-f>span em{font-style:normal;color:var(--gray);font-weight:300}
+.gf-cnt{font-size:11px;color:var(--gray);text-align:right;margin-top:3px}
+.gf-note{font-size:12px;color:var(--gray);font-weight:300;line-height:1.5;margin-top:12px}
+@media(max-width:1000px){.pk-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){.gf-lay{grid-template-columns:1fr}}
+@media(max-width:768px){
+  .mk-sec{padding:60px 20px}
+  .pk-grid{grid-template-columns:1fr}
+  .rw-tiers{grid-template-columns:repeat(2,1fr)}
+  .rw-earn,.rw-how{grid-template-columns:1fr}
+  .rw-btn{flex:1 1 100%;text-align:center}
+  .hero-offer{font-size:11.5px;padding:7px 14px;margin-top:8px}
+  .gf-form{padding:18px 14px}
+}
+.sc-grid{grid-template-columns:repeat(2,1fr)}
+.qs-opt.sc{padding:0 0 12px;min-height:0;overflow:hidden}
+.qs-opt.sc::after{top:22px;right:22px;margin:0;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.qs-opt.sc[aria-pressed="true"]::after{box-shadow:inset 0 0 0 4px #FBF6E8,0 1px 4px rgba(0,0,0,.25)}
+.sc-img{display:block;height:104px;background:var(--ivory) center/cover no-repeat;margin-bottom:10px}
+.sc-none{background:linear-gradient(135deg,var(--ivory),#EDE4CE)}
+.sc-tx{display:block;padding:0 12px}
+.sc-tag{position:absolute;left:10px;top:10px;font-style:normal;font-size:9px;letter-spacing:.14em;text-transform:uppercase;background:var(--gold);color:var(--char);padding:3px 8px}
+@media(max-width:768px){.sc-grid{grid-template-columns:repeat(2,1fr);gap:8px}.sc-img{height:84px}}
+.nav-links a{white-space:nowrap}
+@media(max-width:1060px){nav{padding:0 20px}nav .nav-links{display:none}.nav-m{display:flex}.nav-burger{display:block}}
 </style>
 </head>
 <body class="hide-old">
@@ -362,6 +463,8 @@ body.hide-old nav li:has(>a[href="#calculator"]){display:none}
   <ul class="nav-links">
     <li><a href="#services">Services</a></li>
     <li><a href="#calculator">Pricing</a></li>
+    <li><a href="#rewards">Rewards</a></li>
+    <li><a href="#gifts">Gift Cards</a></li>
     <li><a href="#about">About</a></li>
     <li id="nav-gallery" style="display:none"><a href="#gallery">Our Work</a></li>
     <li><a href="#reviews">Reviews</a></li>
@@ -386,6 +489,7 @@ body.hide-old nav li:has(>a[href="#calculator"]){display:none}
     <div class="hero-div"></div>
     <div class="hero-tag">A cleaner home, a clearer mind</div>
     <p class="hero-sub">Professional cleaning services across Los Angeles</p>
+    <a class="hero-offer" href="#why">✦ New clients: <b>save up to 15%</b> on your first Standard or Deep Cleaning</a>
     <div id="quote"></div>
     <div class="hero-bdg">
       <div class="bdg"><div class="bdg-n">5★</div><div class="bdg-l">Rated</div></div>
@@ -698,6 +802,149 @@ body.hide-old nav li:has(>a[href="#calculator"]){display:none}
   </div>
 </div>
 
+
+<!-- WHY HARMONY -->
+<div id="why" class="mk-sec" style="background:var(--ivory)">
+  <div class="mk-in">
+    <p class="ey">The Harmony Difference</p>
+    <h2 class="ti">Why <em>Harmony</em></h2>
+    <div class="li"></div>
+    <p class="mk-lead">We don&rsquo;t just clean &mdash; we give you back your time, your comfort and the calm of a beautifully cared-for home.</p>
+    <div class="pk-grid">
+      <div class="pk"><svg class="pk-ic" viewBox="0 0 40 40" fill="none" stroke="#C4A35A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20.5V8a2 2 0 0 1 2-2h12.5L34 19.5 20.5 33 6 20.5z"/><circle cx="13" cy="13" r="2"/><path d="M17 24l8-8M17.5 17.5h.01M24.5 23.5h.01"/></svg>
+        <h3>Up to 15% off your first clean</h3>
+        <p>New to Harmony? Enjoy a special welcome price on your first Standard or Deep Cleaning.</p>
+        <details><summary>Offer details</summary>
+          <ul><li>Standard and Deep Cleaning only</li><li>First order of a new client</li><li>Does not apply to add-on services</li><li>Cannot be combined with other offers</li></ul>
+        </details>
+      </div>
+      <div class="pk"><svg class="pk-ic" viewBox="0 0 40 40" fill="none" stroke="#C4A35A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 32C8 18 16 8 33 7c0 15-8 24-21 24"/><path d="M8 32c5-8 11-13 19-17"/></svg>
+        <h3>Eco-friendly products, always included</h3>
+        <p>Professional eco-friendly cleaning products are our standard for every clean &mdash; a thoughtful choice for families with kids, pets, and anyone who cares about their home and the planet.</p>
+        <details><summary>Good to know</summary>
+          <p>No extra charge, ever. Have allergies or sensitivities? Tell us when you request your quote.</p>
+        </details>
+      </div>
+      <div class="pk"><svg class="pk-ic" viewBox="0 0 40 40" fill="none" stroke="#C4A35A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5h8v5h-8z"/><path d="M14 10h12l3 6v15a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V16l3-6z"/><path d="M20 20c-3 3-3 6 0 8 3-2 3-5 0-8z"/></svg>
+        <h3>Your signature scent &mdash; free</h3>
+        <p>Choose how your home smells when we&rsquo;re done. Pick a favorite, let us surprise you, or go fragrance-free.</p>
+        <details><summary>Good to know</summary>
+          <p>Complimentary with every cleaning. We only scent your home with your OK, and available scents may change with the seasons.</p>
+        </details>
+      </div>
+      <div class="pk"><svg class="pk-ic" viewBox="0 0 40 40" fill="none" stroke="#C4A35A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17a10 10 0 0 1 17-7l4-3v9h-9l3.5-3.2A6 6 0 0 0 11 17"/><path d="M33 23a10 10 0 0 1-17 7l-4 3v-9h9l-3.5 3.2A6 6 0 0 0 29 23"/></svg>
+        <h3>Every 10th cleaning is on us</h3>
+        <p>Keep your home fresh on a regular schedule and your 10th Standard Cleaning is our gift to you.</p>
+        <div class="pk-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="pk-dots-l">10th = free</div>
+        <details><summary>Program rules</summary>
+          <ul><li>Residential homes only, Standard Cleaning only</li><li>Cleanings must be booked continuously &mdash; every week or every 2 weeks</li><li>If your schedule is interrupted, the count starts over</li></ul>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HARMONY REWARDS -->
+<div id="rewards" class="mk-sec rw">
+  <div class="mk-in">
+    <p class="ey">Harmony Rewards</p>
+    <h2 class="ti">Love Harmony? <em>Clean for free.</em></h2>
+    <div class="li"></div>
+    <p class="mk-lead">Recommend us to friends, neighbors and coworkers. Collect credits and put them toward your own cleanings &mdash; up to 100% of the cost.</p>
+    <div class="rw-pills">
+      <div class="rw-pill">Earn up to <b>$50</b> per referral</div>
+      <div class="rw-pill"><b>Unlimited</b> referrals</div>
+      <div class="rw-pill">Get your cleaning completely <b>FREE</b></div>
+    </div>
+    <div class="rw-tiers"><div class="rw-t"><small>$120&ndash;199</small><b>$20</b><span>credit</span></div><div class="rw-t"><small>$200&ndash;299</small><b>$30</b><span>credit</span></div><div class="rw-t"><small>$300&ndash;399</small><b>$40</b><span>credit</span></div><div class="rw-t"><small>$400+</small><b>$50</b><span>credit</span></div></div>
+    <p class="rw-cap">Credit per referral, based on your friend&rsquo;s first paid cleaning.</p>
+    <div class="rw-earn">
+      <div class="rw-e"><b>3 friends</b>up to $150 in credits</div>
+      <div class="rw-e"><b>5 friends</b>up to $250 in credits</div>
+      <div class="rw-e"><b>10 friends</b>up to $500 in credits</div>
+    </div>
+    <div class="rw-act">
+      <a class="rw-btn p" href="#quote">Get a Quote</a>
+      <a class="rw-btn s" href="rewards">See the full program</a>
+    </div>
+    <details class="rw-det"><summary>How it works &amp; Terms</summary>
+      <div class="rw-how">
+        <div><b>1. Share</b>Tell friends, neighbors or coworkers about Harmony.</div>
+        <div><b>2. They book</b>They mention your name when they request their first cleaning.</div>
+        <div><b>3. You earn</b>Once their first cleaning is completed and paid, your credit is added.</div>
+      </div>
+      <ul class="rw-terms">
+  <li>Rewards are earned only for brand-new clients who have never used Harmony Cleaning before.</li>
+  <li>The minimum paid order for a reward is $120.</li>
+  <li>The credit is based on the amount actually paid for services after any discounts, excluding tips.</li>
+  <li>The credit is added after the new client's first order is completed and paid in full.</li>
+  <li>A reward is earned only once per new client or household.</li>
+  <li>Existing clients cannot refer each other to earn credits.</li>
+  <li>You may not refer yourself or place repeat orders under different names to earn rewards.</li>
+  <li>There is no limit on the number of referrals.</li>
+  <li>Credits accumulate and never expire.</li>
+  <li>Credits can cover up to 100% of the cost of a cleaning, including add-on services.</li>
+  <li>Credits have no cash value and cannot be exchanged for cash.</li>
+  <li>New clients must tell us who referred them when they book.</li>
+</ul>
+
+    </details>
+  </div>
+</div>
+
+<!-- GIFT CARDS -->
+<div id="gifts" class="mk-sec" style="background:var(--cream)">
+  <div class="mk-in">
+    <p class="ey">Gift Cards</p>
+    <h2 class="ti">Give the gift of <em>a fresh start</em></h2>
+    <div class="li"></div>
+    <p class="mk-lead">Treat someone you love to a beautifully clean home this holiday season &mdash; the gift of time, comfort and calm.</p>
+    <div class="gf-lay">
+      <div>
+        <div class="gc" id="gc-prev">
+          <div class="gc-snow"></div>
+          <div class="gc-rib-v"></div><svg class="gc-bow" viewBox="0 0 120 90" aria-hidden="true"><path d="M60 52C44 30 18 16 8 28c-9 11 12 30 52 24z" fill="#B3202A"/><path d="M60 52C76 30 102 16 112 28c9 11-12 30-52 24z" fill="#B3202A"/><path d="M60 52C38 40 22 40 14 34M60 52c22-12 38-12 46-18" stroke="#7A1219" stroke-width="2" fill="none"/><path d="M52 56L36 84l14-8 8 12 4-30zM68 56l16 28-14-8-8 12-4-30z" fill="#9C1822"/><ellipse cx="60" cy="52" rx="10" ry="9" fill="#D13B45"/></svg>
+          <img class="gc-logo" src="logo.PNG" alt="Harmony Cleaning">
+          <div class="gc-ttl">Gift Card<small>HOLIDAY EDITION</small></div>
+          <div class="gc-amt" id="gc-amt">$100</div>
+          <div class="gc-to" id="gc-to">For someone special</div>
+        </div>
+        <p class="gc-msg" id="gc-msg">&ldquo;Wishing you a sparkling holiday season.&rdquo;</p>
+      </div>
+      <form class="gf-form" id="gf" novalidate>
+        <label class="qs-f"><span>Choose an amount</span></label>
+        <div class="gf-chips" id="gf-chips">
+          <button type="button" class="gf-chip" data-v="100" aria-pressed="true">$100</button>
+          <button type="button" class="gf-chip" data-v="150" aria-pressed="false">$150</button>
+          <button type="button" class="gf-chip" data-v="200" aria-pressed="false">$200</button>
+          <button type="button" class="gf-chip" data-v="300" aria-pressed="false">$300</button>
+          <button type="button" class="gf-chip" data-v="500" aria-pressed="false">$500</button>
+          <button type="button" class="gf-chip" data-v="custom" aria-pressed="false">Custom Amount</button>
+        </div>
+        <label class="qs-f" id="gf-cwrap" style="display:none"><span>Custom amount (USD)</span><input type="number" id="gf-custom" min="1" max="5000" step="1" inputmode="numeric" placeholder="e.g. 250"></label>
+        <label class="qs-f"><span>Recipient&rsquo;s name</span><input type="text" id="gf-rname" autocomplete="off" placeholder="Who is the gift for?"></label>
+        <label class="qs-f"><span>Personal message <em>(optional)</em></span><textarea id="gf-msgin" maxlength="300" placeholder="Write a warm holiday wish..."></textarea></label>
+        <div class="gf-cnt"><span id="gf-c">0</span>/300</div>
+        <label class="qs-f"><span>Your name</span><input type="text" id="gf-yname" autocomplete="name"></label>
+        <label class="qs-f"><span>Your phone number</span><input type="tel" id="gf-yphone" autocomplete="tel" inputmode="tel"></label>
+        <label class="qs-f"><span>Your email <em id="gf-eopt">(optional)</em></span><input type="email" id="gf-yemail" autocomplete="email"></label>
+        <p class="qs-f" style="margin-bottom:8px"><span style="margin:0">How should we send you the gift card?</span></p>
+        <div class="gf-chips" id="gf-how"><button type="button" class="gf-chip" data-v="Text message" aria-pressed="true">Text message</button><button type="button" class="gf-chip" data-v="Email" aria-pressed="false">Email</button></div>
+        <label class="qs-chk"><input type="checkbox" id="gf-consent"><span>I agree that Harmony Cleaning may contact me about this gift card request. If I chose text message, I consent to receive texts about it (message and data rates may apply; reply STOP to opt out).</span></label>
+        <div class="qs-hp" aria-hidden="true"><input type="text" id="gf-hp" tabindex="-1" autocomplete="off"></div>
+        <div class="qs-err" id="gf-err" role="alert"></div>
+        <div class="qs-act"><button type="submit" class="qs-btn" id="gf-btn">Request Gift Card</button></div>
+        <p class="gf-note">No payment is taken here. We&rsquo;ll contact you to arrange payment and send your gift card by your preferred method.</p>
+      </form>
+      <div class="qs-done" id="gf-done" style="display:none;background:#fff;border:1px solid var(--gray-l)">
+        <div class="ck">&#10003;</div><h2 style="font-family:'Cormorant Garamond',serif;font-weight:400;font-size:30px">Thank You! Your Gift Card Request Is In.</h2>
+        <p>We&rsquo;ve received your request. Our team will contact you shortly to arrange payment and send the gift card.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- CALCULATOR -->
 <div id="calculator" style="background:var(--ivory);padding:80px 40px">
   <div class="wrap calc-wrap" style="padding:0">
@@ -758,6 +1005,10 @@ body.hide-old nav li:has(>a[href="#calculator"]){display:none}
         </select>
           </div>
         </div>
+        <div class="cg full" id="nc-wrap" style="display:none">
+          <label class="add-chk" id="l-nc"><input type="checkbox" id="a-nc" onchange="calc()"> <span class="al">I&rsquo;m a new Harmony client &mdash; save up to <span id="nc-pct">15</span>% on my first cleaning</span></label>
+          <div class="base-note" style="display:block;margin-top:6px">Standard &amp; Deep Cleaning only &middot; first order of a new client &middot; not on add-ons &middot; can&rsquo;t be combined with other offers.</div>
+        </div>
         <div class="cg full">
           <label class="clbl">Add-on Services</label>
           <div class="add-grid">
@@ -789,6 +1040,7 @@ body.hide-old nav li:has(>a[href="#calculator"]){display:none}
             <div class="pr-main">
               <div class="pr-lbl">Estimated Price</div>
               <div class="pr-amt" id="pr-amt">—</div>
+              <div class="pr-was" id="pr-was" style="display:none"></div>
               <div class="pr-hint" id="pr-hint">Choose a service, bedrooms and bathrooms to see your price</div>
             </div>
             <a href="#book" class="pr-btn dis" id="pr-btn" aria-disabled="true" tabindex="-1" onclick="prefillBooking()">Book This Service</a>
@@ -1010,6 +1262,8 @@ body.hide-old nav li:has(>a[href="#calculator"]){display:none}
     <a href="#book">Book Now</a>
     <a href="#services">Services</a>
     <a href="#calculator">Pricing</a>
+    <a href="rewards">Harmony Rewards</a>
+    <a href="#gifts">Gift Cards</a>
   </div>
   <p class="fl-copy">© 2025 Harmony Cleaning. All rights reserved.</p>
 </footer>
@@ -1127,7 +1381,7 @@ function stepQty(k,d){
 }
 
 // The price card. state: 'pending' (nothing to price yet), 'ready' (arg = total), 'custom' (arg = note id)
-function setCard(state,arg){
+function setCard(state,arg,extra){
   const el=id=>document.getElementById(id);
   const ready=state==='ready', custom=state==='custom';
   const card=el('pr-res');
@@ -1135,7 +1389,10 @@ function setCard(state,arg){
   card.dataset.state=state;
   el('pr-amt').textContent=ready?'$'+arg:(custom?'Custom quote':'—');
   el('pr-amt').classList.toggle('sm',custom);
-  el('pr-hint').textContent=ready?'Approximate estimate — final price confirmed after booking':'Choose a service, bedrooms and bathrooms to see your price';
+  const was=el('pr-was');
+  if(ready&&extra&&extra.save>0){was.innerHTML='<s>$'+extra.orig+'</s>You save $'+extra.save;was.style.display='block';}
+  else{was.style.display='none';}
+  el('pr-hint').textContent=ready?(extra&&extra.save>0?'Includes your new-client savings — final price confirmed after booking':'Approximate estimate — final price confirmed after booking'):'Choose a service, bedrooms and bathrooms to see your price';
   el('pr-hint').style.display=custom?'none':'';
   const btn=el('pr-btn');
   btn.style.display=custom?'none':'';
@@ -1181,6 +1438,11 @@ function calc(){
   const ban=baEl.selectedIndex>0?parseInt(baEl.options[baEl.selectedIndex].dataset.n)||1:null;
   const sqv=parseInt(sqEl.value)||0;
   const isStd=sv==='standard';
+  const elig=(sv==='standard'||sv==='deep');
+  const pct=(P.first_clean_discount_percent!==undefined)?P.first_clean_discount_percent:15;
+  document.getElementById('nc-pct').textContent=pct;
+  document.getElementById('nc-wrap').style.display=elig?'block':'none';
+  if(!elig) document.getElementById('a-nc').checked=false;
 
   // Add-ons that are already part of the chosen service (or not sold with it) are locked.
   const locked={
@@ -1227,12 +1489,17 @@ function calc(){
     ['or','Space organization, hours',A.organization_per_hour,' × $']
   ];
   qtyLines.forEach(r=>{ if(q[r[0]]>0) lines.push([r[1]+': '+q[r[0]]+r[3]+r[2], q[r[0]]*r[2]]); });
-  const total=lines.reduce((t,l)=>t+l[1],0);
+  const subtotal=lines.reduce((t,l)=>t+l[1],0);
+  // First-clean offer: a % off the cleaning itself (base price + extra sq ft), never on add-ons. Whole dollars.
+  let save=0;
+  if(elig&&el('a-nc').checked&&pct>0) save=Math.round((base+sqs)*pct/100);
+  if(save>0) lines.push(['New-client savings ('+pct+'% off the cleaning, not add-ons)',-save]);
+  const total=subtotal-save;
   LAST_BREAKDOWN=lines;
-  el('breakdown').innerHTML=lines.map(l=>'<div class="bd-r"><span>'+l[0]+'</span><span>$'+l[1]+'</span></div>').join('')
+  el('breakdown').innerHTML=lines.map(l=>'<div class="bd-r"><span>'+l[0]+'</span><span>'+(l[1]<0?'\u2212$'+(-l[1]):'$'+l[1])+'</span></div>').join('')
     +'<div class="bd-r bd-tot"><span>Estimated total</span><span>$'+total+'</span></div>';
   el('breakdown').style.display='block';
-  setCard('ready',total);
+  setCard('ready',total,{orig:subtotal,save:save});
 
   const notes=[];
   if(q.bl>0) notes.push('Blinds are counted at $'+P.addons.blinds_standard+' each, the starting price — the final price depends on how dirty they are.');
@@ -1340,7 +1607,7 @@ function prefillBooking(){
   lockFormAddons();
   const shown=el('pr-res').dataset.ready==='1'&&LAST_BREAKDOWN;
   setEstimate(shown?el('pr-amt').textContent:'',
-    shown?LAST_BREAKDOWN.map(l=>l[0]+': $'+l[1]).join('; ')+'; Total: '+el('pr-amt').textContent:'');
+    shown?LAST_BREAKDOWN.map(l=>l[0]+': '+(l[1]<0?'-$'+(-l[1]):'$'+l[1])).join('; ')+'; Total: '+el('pr-amt').textContent:'');
 }
 
 // Changing anything the estimate depends on in the form makes the calculator estimate out of date
@@ -1468,7 +1735,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   var PHONE='(424) 235-7405';
 
   var A={svc:[],other:'',homeType:'',beds:'',baths:'',last:'',cond:'',freq:'',extras:[],winSides:'',winCount:'',winBig:'',
-    orgAreas:[],orgAmt:'',heard:'',spaceType:'',spaceSize:'',bizFreq:'',dateOpt:'',date:'',date2:'',time:'',zip:'',
+    orgAreas:[],orgAmt:'',heard:'',promo:'',promoChecked:'',useRef:false,useCode:false,refName:'',refPhone:'',scent:'No Preference',spaceType:'',spaceSize:'',bizFreq:'',dateOpt:'',date:'',date2:'',time:'',zip:'',
     name:'',phone:'',email:'',contact:'',consent:false,sms:false};
   var cur='svc', sending=false, done=false;
 
@@ -1478,7 +1745,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     baths:['1 bathroom','1.5 bathrooms','2 bathrooms','2.5 bathrooms','3 bathrooms','3.5 bathrooms','4 bathrooms','5+ bathrooms'],
     last:['Within the last 2 weeks','2–4 weeks ago','Over a month ago','Never / Not sure'],
     cond:[['Light','Mostly tidy, just needs a refresh'],['Moderate','Some buildup in the kitchen or bathrooms'],['Heavy','Significant buildup or areas needing extra attention'],['Not sure','Help me choose']],
-    freq:['Just once','Every week','Every 2 weeks','Once a month','Not sure yet'],
+    freq:['Just once',['Every week','Every 10th Standard Cleaning is free*'],['Every 2 weeks','Every 10th Standard Cleaning is free*'],'Once a month','Not sure yet'],
     extras:['Inside oven cleaning','Inside refrigerator cleaning','Window cleaning','Laundry','Dishes','Home organizing',NOEX],
     winSides:['Inside only','Outside only','Both inside and outside'],
     winCount:['1–5 windows','6–10 windows','11–20 windows','More than 20','Not sure'],
@@ -1489,7 +1756,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     spaceType:['Office','Retail Store','Restaurant / Café','Airbnb / Short-term Rental','Other Commercial Space'],
     spaceSize:['Under 1,000 sq ft','1,000–3,000 sq ft','Over 3,000 sq ft','Not sure'],
     bizFreq:['One-time','Daily','Several times a week','Weekly','Not sure'],
-    heard:['Facebook','Instagram','Google','Thumbtack','TaskRabbit','Friend / Referral','Coffee Shop','Other'],
+    heard:['Facebook','Instagram','Google','Nextdoor','Thumbtack','TaskRabbit','Friend / Referral','Coffee Shop','Other'],
     time:['Morning (8 AM–12 PM)','Afternoon (12 PM–5 PM)','Evening (after 5 PM)','Any time']
   };
   var SVC=[['home','Home Cleaning','Houses, apartments & move-in/move-out'],['business','Business Cleaning','Airbnb, offices & commercial spaces'],['org','Home Organizing','Closets, kitchens & more'],['other','Something Else','Tell us what you need']];
@@ -1510,7 +1777,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     if(o) s.push('orgAreas','orgAmt');
     else if(h&&has(A.extras,'Home organizing')) s.push('orgAreasHome');
     if(b) s.push('spaceType','spaceSize','bizFreq');
-    s.push('date','time','zip','heard','contact');
+    if((h||b)&&SCENTS.length) s.push('scent');
+    s.push('date','time','zip','heard','offer','contact');
     return s;
   }
   function extrasList(){return (has(A.svc,'home')&&has(A.svc,'org'))?O.extras.filter(function(x){return x!=='Home organizing'}):O.extras}
@@ -1528,7 +1796,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
       case 'baths': return {t:'single',k:'baths',title:'How many bathrooms need cleaning?',opts:O.baths};
       case 'last': return {t:'single',k:'last',title:'When was your home last professionally cleaned?',opts:O.last,one:true};
       case 'cond': return {t:'single',k:'cond',title:"How would you describe your home's current condition?",sub:'No judgment! This helps us recommend the right cleaning.',opts:O.cond.map(function(x){return{v:x[0],l:x[0],d:x[1]}}),one:true};
-      case 'freq': return {t:'single',k:'freq',title:'How often would you like your home cleaned?',opts:O.freq,one:true};
+      case 'freq': return {t:'single',k:'freq',title:'How often would you like your home cleaned?',opts:O.freq,one:true,note:'*Free 10th cleaning: residential Standard Cleaning only, booked continuously every week or every 2 weeks. If your schedule is interrupted, the count starts over.'};
       case 'extras': return {t:'multi',k:'extras',title:'Would you like to add any extra services?',sub:'Select all that apply.',opts:extrasList()};
       case 'winSides': return {t:'single',k:'winSides',title:'Which sides of your windows need cleaning?',opts:O.winSides,one:true};
       case 'winCount': return {t:'single',k:'winCount',title:'Approximately how many windows need cleaning?',opts:O.winCount};
@@ -1545,6 +1813,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
       case 'time': return {t:'single',k:'time',title:'What time works best for you?',opts:O.time,one:true,
         note:'Your preferred date and time will be confirmed after we check availability with our cleaning team.'};
       case 'heard': return {t:'single',k:'heard',title:'How did you hear about us?',opts:O.heard};
+      case 'offer': return {t:'offer'};
+      case 'scent': return {t:'scent'};
       case 'zip': return {t:'zip'};
       case 'contact': return {t:'contact'};
     }
@@ -1592,6 +1862,30 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
       b+='<div id="qs-dates" style="display:'+(sp?'block':'none')+'"><label class="qs-f"><span>Preferred date</span><input type="date" id="qs-d1" min="'+tomorrow()+'" value="'+esc(A.date)+'"></label>'+
          '<label class="qs-f"><span>Second preferred date <em>(optional)</em></span><input type="date" id="qs-d2" min="'+tomorrow()+'" value="'+esc(A.date2)+'"></label></div>';
       b+=err()+'<div class="qs-act" id="qs-dact" style="display:'+(sp?'block':'none')+'"><button type="button" class="qs-btn" data-a="cont">Continue</button></div>';
+    } else if(d.t==='offer'){
+      var chk=A.useCode&&A.promoChecked&&A.promoChecked===A.promo.trim().toUpperCase();
+      b+='<h2>Did someone recommend us, or do you have a code?</h2><p class="qs-sub">Optional \u2014 select what applies, or skip.</p>'+
+         '<div class="qs-opts one multi">'+
+         '<button type="button" class="qs-opt" data-v="ref" aria-pressed="'+A.useRef+'"><b>A friend, neighbor or coworker recommended Harmony</b><small>We\'d love to thank them with Harmony Rewards</small></button>'+
+         '<div id="qs-refbox" style="display:'+(A.useRef?'block':'none')+'">'+
+           '<label class="qs-f"><span>Their name</span><input type="text" id="qs-refname" autocomplete="off" value="'+esc(A.refName)+'"></label>'+
+           '<label class="qs-f"><span>Their phone number <em>(optional)</em></span><input type="tel" id="qs-refphone" inputmode="tel" autocomplete="off" value="'+esc(A.refPhone)+'"></label></div>'+
+         '<button type="button" class="qs-opt" data-v="code" aria-pressed="'+A.useCode+'"><b>I have a referral or promo code</b></button>'+
+         '<div id="qs-codebox" style="display:'+(A.useCode?'block':'none')+'">'+
+           '<label class="qs-f"><span>Your code</span><input type="text" id="qs-promo" autocomplete="off" autocapitalize="characters" placeholder="e.g. WELCOME10" value="'+esc(A.promo)+'"></label>'+
+           '<div id="qs-pmsg">'+(chk?promoMsg(findCode(A.promoChecked)):'')+'</div></div>'+
+         '</div>'+err()+
+         '<div class="qs-act"><button type="button" class="qs-btn" data-a="offer" id="qs-obtn">'+offerLabel()+'</button></div>';
+    } else if(d.t==='scent'){
+      b+='<h2>Choose your signature scent</h2><p class="qs-sub">Complimentary \u2014 included with your cleaning.</p><div class="qs-opts multi-no sc-grid" role="radiogroup">';
+      SCENTS.concat([{v:'No Preference',d:'No special preference \u2014 we\'ll choose for you',img:'',tag:''},{v:'Fragrance Free',d:'No scent added to your home',img:'',tag:''}]).forEach(function(o){
+        b+='<button type="button" class="qs-opt sc" data-v="'+esc(o.v)+'" aria-pressed="'+(A.scent===o.v)+'">'+
+           (o.img?'<span class="sc-img" style="background-image:url(\'scents/'+encodeURI(o.img)+'\')"></span>':'<span class="sc-img sc-none"></span>')+
+           (o.tag?'<em class="sc-tag">'+esc(o.tag)+'</em>':'')+
+           '<span class="sc-tx"><b>'+esc(o.v)+'</b>'+(o.d?'<small>'+esc(o.d)+'</small>':'')+'</span></button>';
+      });
+      b+='</div><div class="qs-note">We only scent your home with your OK. Choose Fragrance Free anytime if you prefer no scent.</div>'+err()+
+         '<div class="qs-act"><button type="button" class="qs-btn" data-a="cont">Continue</button></div>';
     } else if(d.t==='zip'){
       b+='<h2>Where do you need cleaning?</h2><label class="qs-f"><span>ZIP code</span><input type="text" id="qs-zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="90210" value="'+esc(A.zip)+'"></label>'+err()+
          '<div class="qs-act"><button type="button" class="qs-btn" data-a="cont">Continue</button></div>';
@@ -1619,6 +1913,39 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     if(r.top<70||r.top>window.innerHeight*0.6){var y=r.top+window.pageYOffset-84;window.scrollTo({top:Math.max(0,y),behavior:'auto'})}
   }
 
+  /* scents: edited by the owner in scents.txt (Name | Description | photo file in scents/ | on/off | optional tag) */
+  var SCENTS=[];
+  function loadScents(){
+    fetch('scents.txt',{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).then(function(t){
+      var out=[];t.split(/\r?\n/).forEach(function(l){l=l.trim();if(!l||l[0]==='#')return;
+        var p=l.split('|').map(function(x){return x.trim()});if(!p[0])return;
+        if((p[3]||'on').toLowerCase()==='off')return;
+        out.push({v:p[0],d:p[1]||'',img:p[2]||'',tag:p[4]||''});});
+      SCENTS=out;if(cur!=='svc')return;render();
+    }).catch(function(){});
+  }
+  /* referral / promo codes: edited by the owner in codes.txt (CODE | description | optional expiry YYYY-MM-DD) */
+  var CODES=[];
+  function loadCodes(){
+    fetch('codes.txt',{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).then(function(t){
+      CODES=[];t.split(/\r?\n/).forEach(function(l){l=l.trim();if(!l||l[0]==='#')return;
+        var p=l.split('|').map(function(x){return x.trim()});if(p[0])CODES.push({code:p[0].toUpperCase(),text:p[1]||'',exp:p[2]||''})});
+    }).catch(function(){});
+  }
+  function findCode(c){c=(c||'').trim().toUpperCase();for(var i=0;i<CODES.length;i++)if(CODES[i].code===c)return {c:c,hit:CODES[i]};return {c:c,hit:null}}
+  function expired(h){return h&&h.exp&&h.exp<new Date().toISOString().slice(0,10)}
+  function promoState(r){return r.hit?(expired(r.hit)?'expired':'valid'):'unknown'}
+  function offerLabel(){
+    if(!A.useRef&&!A.useCode)return 'Skip';
+    if(A.useCode&&A.promo.trim()&&!(A.promoChecked&&A.promoChecked===A.promo.trim().toUpperCase()))return 'Apply & continue';
+    return 'Continue';
+  }
+  function promoMsg(r){
+    var st=promoState(r);
+    if(st==='valid')return '<div class="qs-note" style="border-color:#6a9a5b">\u2713 Code <b>'+esc(r.c)+'</b> applied'+(r.hit.text?' \u2014 '+esc(r.hit.text):'')+'. We\'ll include it in your quote.</div>';
+    if(st==='expired')return '<div class="qs-note">Code <b>'+esc(r.c)+'</b> has expired. You can still continue \u2014 we\'ll check with you.</div>';
+    return '<div class="qs-note">We couldn\'t find code <b>'+esc(r.c)+'</b> yet. You can still continue \u2014 we\'ll double-check it when we contact you.</div>';
+  }
   function tomorrow(){var t=new Date();t.setDate(t.getDate()+1);return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}
   function syncCont(){
     var c=document.getElementById('qs-cont'); if(!c) return; var d=def(cur);
@@ -1631,7 +1958,20 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     var a=el.getAttribute('data-a'); if(a==='back'){back();return}
     if(a==='cont'){cont();return}
     if(a==='submit'){submit();return}
+    if(a==='offer'){offerGo();return}
     var v=el.getAttribute('data-v'), d=def(cur);
+    if(d.t==='offer'){
+      if(v==='ref')A.useRef=!A.useRef; else A.useCode=!A.useCode;
+      Array.prototype.forEach.call(root.querySelectorAll('.qs-opt'),function(b){var k=b.getAttribute('data-v');b.setAttribute('aria-pressed',k==='ref'?A.useRef:A.useCode)});
+      document.getElementById('qs-refbox').style.display=A.useRef?'block':'none';
+      document.getElementById('qs-codebox').style.display=A.useCode?'block':'none';
+      document.getElementById('qs-obtn').textContent=offerLabel();
+      var f=A.useRef&&v==='ref'?'qs-refname':(A.useCode&&v==='code'?'qs-promo':'');if(f)setTimeout(function(){document.getElementById(f).focus()},0);
+      return;
+    }
+    if(d.t==='scent'){
+      A.scent=v;Array.prototype.forEach.call(root.querySelectorAll('.qs-opt'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===v)});return;
+    }
     if(d.t==='multi'){
       var arr=A[d.k],i=arr.indexOf(v);
       if(i>-1) arr.splice(i,1); else {
@@ -1662,6 +2002,11 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     var id=e.target.id;
     if(id==='qs-otext'){A.other=e.target.value;syncCont()}
     else if(id==='qs-zip'){A.zip=e.target.value.replace(/\D/g,'').slice(0,5);e.target.value=A.zip}
+    else if(id==='qs-promo'){A.promo=e.target.value;var bt=document.getElementById('qs-obtn');
+      if(bt){bt.textContent=offerLabel();
+        if(!(A.promoChecked&&A.promoChecked===A.promo.trim().toUpperCase())){var m=document.getElementById('qs-pmsg');if(m)m.innerHTML=''}}}
+    else if(id==='qs-refname')A.refName=e.target.value;
+    else if(id==='qs-refphone')A.refPhone=e.target.value;
     else if(id==='qs-name')A.name=e.target.value;
     else if(id==='qs-phone')A.phone=e.target.value;
     else if(id==='qs-email')A.email=e.target.value;
@@ -1673,9 +2018,24 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     if(e.target.id==='qs-sms')A.sms=e.target.checked;
   });
   root.addEventListener('keydown',function(e){
-    if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();if(cur==='contact')submit();else cont()}
+    if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();if(cur==='contact')submit();else if(cur==='offer')offerGo();else cont()}
   });
 
+  function offerGo(){
+    if(A.useRef&&!A.refName.trim()) return showErr('Please enter the name of the person who recommended us, or deselect that option.');
+    if(A.useCode){
+      var v=A.promo.trim().toUpperCase();
+      if(!v) return showErr('Please enter your code, or deselect that option.');
+      if(A.promoChecked!==v){
+        A.promoChecked=v;
+        document.getElementById('qs-pmsg').innerHTML=promoMsg(findCode(v));
+        document.getElementById('qs-obtn').textContent='Continue';
+        var e=document.getElementById('qs-err');if(e)e.className='qs-err';
+        return;
+      }
+    }
+    next();
+  }
   function cont(){
     var d=def(cur);
     if(d.t==='multi'){
@@ -1704,12 +2064,16 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     var m=[],c=[],s=[],x=[],sc=[];
     line(c,'Name',A.name.trim()); line(c,'Phone',A.phone.trim()); line(c,'Email',A.email.trim()||'Not provided');
     line(c,'Preferred contact method',A.contact); line(c,'ZIP code',A.zip); line(c,'How they heard about us',A.heard);
+    if(inF('offer')&&A.useCode&&A.promo.trim()){var pr=findCode(A.promo),ps=promoState(pr);
+      line(c,'Referral/promo code',pr.c+' \u2014 '+(ps==='valid'?'VALID'+(pr.hit.text?': '+pr.hit.text:''):ps==='expired'?'EXPIRED (verify with client)':'NOT IN LIST (verify with client)'))}
+    if(inF('offer')&&A.useRef&&A.refName.trim()) line(c,'Recommended by (Harmony Rewards)',A.refName.trim()+(A.refPhone.trim()?' \u2014 '+A.refPhone.trim():' (no phone given)'));
     line(c,'Consent to be contacted','Yes'+(A.contact==='Text message'?' (SMS consent given)':''));
     line(s,'Service type',types.join(' + ')+(ht&&inF('homeType')?' — '+ht:''));
     if(inF('other')||has(A.svc,'other')) line(s,'Something else (client\'s words)',A.other.trim());
     if(inF('beds')){line(s,'Bedrooms',A.beds);line(s,'Bathrooms',A.baths)}
     if(inF('last')){line(s,'Last professional cleaning',A.last);line(s,'Home condition',A.cond);line(s,'Frequency',A.freq)}
     if(inF('spaceType')){line(s,'Space type',A.spaceType);line(s,'Approximate size',A.spaceSize);line(s,'Frequency',A.bizFreq)}
+    if(inF('scent')) line(s,'Preferred scent (complimentary, only with client OK)',A.scent);
     if(inF('extras')) line(x,'Selected add-ons',A.extras.join(', '));
     if(inF('winSides')){line(x,'Window details','Sides: '+A.winSides+' | Count: '+A.winCount+' | Oversized/floor-to-ceiling: '+A.winBig+' (custom quote may be required)')}
     if(inF('laundry')) line(x,'Laundry requested','Yes — $30 per load (number of loads to be agreed)');
@@ -1760,11 +2124,13 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   /* Get a Quote buttons: scroll to the start of the questionnaire */
   function toStart(e){
     if(e)e.preventDefault();
-    if(done){done=false;sending=false;A.svc=[];A.other='';A.extras=[];A.orgAreas=[];['homeType','beds','baths','last','cond','freq','heard','winSides','winCount','winBig','orgAmt','spaceType','spaceSize','bizFreq','dateOpt','date','date2','time','zip','name','phone','email','contact'].forEach(function(k){A[k]=''});A.consent=A.sms=false;cur='svc';render()}
+    if(done){done=false;sending=false;A.svc=[];A.other='';A.extras=[];A.orgAreas=[];['homeType','beds','baths','last','cond','freq','heard','promo','promoChecked','refName','refPhone','winSides','winCount','winBig','orgAmt','spaceType','spaceSize','bizFreq','dateOpt','date','date2','time','zip','name','phone','email','contact'].forEach(function(k){A[k]=''});A.consent=A.sms=A.useRef=A.useCode=false;A.scent='No Preference';cur='svc';render()}
     root.scrollIntoView({behavior:'smooth',block:'start'});
   }
   document.querySelectorAll('a[href="#quote"]').forEach(function(a){a.addEventListener('click',toStart)});
   if(location.hash==='#quote') setTimeout(function(){root.scrollIntoView()},300);
+  loadCodes();
+  loadScents();
   render();
 })();
 
@@ -1787,6 +2153,46 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   m.addEventListener('click',function(e){if(e.target.closest('a'))close()});
   document.addEventListener('click',function(e){if(!m.contains(e.target))close()});
   window.addEventListener('resize',close);
+})();
+
+/* ===== GIFT CARD REQUEST ===== */
+(function(){
+  var f=document.getElementById('gf'); if(!f) return;
+  var GIFT_TEMPLATE='template_fgbzjs9', SERVICE='service_gdwmgzp', TO='harmonycleaningla@gmail.com', PHONE='(424) 235-7405';
+  var $=function(i){return document.getElementById(i)}, amt='100', how='Text message', sending=false;
+  function money(){var v=amt==='custom'?parseInt($('gf-custom').value,10):parseInt(amt,10);return isNaN(v)?0:v}
+  function prev(){
+    $('gc-amt').textContent=money()>0?'$'+money():'$—';
+    var n=$('gf-rname').value.trim();$('gc-to').textContent=n?'For '+n:'For someone special';
+    var m=$('gf-msgin').value.trim();$('gc-msg').textContent=m?'“'+m+'”':'“Wishing you a sparkling holiday season.”';
+    $('gf-c').textContent=$('gf-msgin').value.length;
+  }
+  function chips(box,cb){box.addEventListener('click',function(e){var b=e.target.closest('.gf-chip');if(!b)return;
+    Array.prototype.forEach.call(box.querySelectorAll('.gf-chip'),function(x){x.setAttribute('aria-pressed',x===b)});cb(b.getAttribute('data-v'))})}
+  chips($('gf-chips'),function(v){amt=v;$('gf-cwrap').style.display=v==='custom'?'block':'none';if(v==='custom')$('gf-custom').focus();prev()});
+  chips($('gf-how'),function(v){how=v;$('gf-eopt').textContent=v==='Email'?'':'(optional)'});
+  ['gf-custom','gf-rname','gf-msgin'].forEach(function(i){$(i).addEventListener('input',prev)});
+  function err(m){var e=$('gf-err');e.textContent=m;e.className='qs-err on'}
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault(); if(sending) return; if($('gf-hp').value) return;
+    var a=money(), rn=$('gf-rname').value.trim(), yn=$('gf-yname').value.trim(), ph=$('gf-yphone').value.replace(/\D/g,''), em=$('gf-yemail').value.trim();
+    if(amt==='custom'&&(a<25||a>5000)) return err('Please enter a custom amount between $25 and $5,000.');
+    if(!rn) return err("Please enter the recipient's name.");
+    if(!yn) return err('Please enter your name.');
+    if(ph.length<10||ph.length>11||(ph.length===11&&ph[0]!=='1')) return err('Please enter a valid phone number.');
+    if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return err('Please enter a valid email address.');
+    if(how==='Email'&&!em) return err('Please enter your email so we can send the gift card.');
+    if(!$('gf-consent').checked) return err('Please check the box to let us contact you about your request.');
+    if(typeof emailjs==='undefined') return err("Sorry, we couldn't send your request. Please try again, or call us at "+PHONE+'.');
+    var ts=new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles',dateStyle:'full',timeStyle:'short'})+' (Los Angeles time)';
+    var msg='GIFT CARD REQUEST\n\nBUYER\nName: '+yn+'\nPhone: '+$('gf-yphone').value.trim()+'\nEmail: '+(em||'Not provided')+'\nSend the gift card by: '+how+'\n\nGIFT CARD\nAmount: $'+a+(amt==='custom'?' (custom amount)':'')+'\nRecipient: '+rn+'\nPersonal message: '+($('gf-msgin').value.trim()||'(none)')+'\n\nPayment: not collected on the website — arrange with the buyer.\n\nSubmitted: '+ts;
+    var b=$('gf-btn');sending=true;b.disabled=true;b.textContent='Sending...';
+    emailjs.send(SERVICE,GIFT_TEMPLATE,{to_email:TO,subject:'New Gift Card Request — Harmony Cleaning',message:msg,reply_to:em||'',
+      client_name:yn,client_phone:$('gf-yphone').value.trim(),client_email:em||'Not provided'}).then(function(){
+      f.style.display='none';$('gf-done').style.display='block';
+    },function(){sending=false;b.disabled=false;b.textContent='Request Gift Card';err("Sorry, we couldn't send your request. Please try again, or call us at "+PHONE+'.')});
+  });
+  prev();
 })();
 </script>
 </body>

@@ -36,6 +36,7 @@
     "per_step": { "standard": 10, "deep": 12, "move": 14, "airbnb": 12 },
     "round": "up"
   },
+  "first_clean_discount_percent": 15,
   "airbnb_default": 170,
   "extra_bathroom_step": 30,
   "addons": {

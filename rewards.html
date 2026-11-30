@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harmony Rewards | Harmony Cleaning &middot; Los Angeles</title>
+<meta name="description" content="Refer friends to Harmony Cleaning, earn up to $50 per referral and get your cleaning completely free. Unlimited referrals.">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C4A35A;--gold-l:#E8D5A3;--cream:#FAFAF7;--ivory:#F4F0E8;--char:#2A2826;--gray:#6B6762;--gray-l:#D8D4CC}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--char);color:var(--cream);-webkit-font-smoothing:antialiased}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,250,247,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--gray-l);padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;letter-spacing:.1em;color:var(--char);text-decoration:none;white-space:nowrap}
+.nav-logo span{color:var(--gold)}
+.nav-r{display:flex;gap:18px;align-items:center}
+.nav-r a{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);text-decoration:none}
+.nav-r a.cta{background:var(--char);color:var(--cream);padding:10px 18px;letter-spacing:.12em;border:1px solid var(--char)}
+.nav-r a.cta:hover{background:var(--gold);border-color:var(--gold);color:var(--char)}
+.ey{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.ti{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,5.4vw,58px);font-weight:300;color:var(--cream);margin-bottom:14px;line-height:1.1}
+.ti em{font-style:italic;color:var(--gold)}
+.li{width:40px;height:1px;background:var(--gold);margin-bottom:38px}
+.mk-sec{padding:130px 40px 70px}
+.mk-lead{color:var(--gray-l)}
+.sec2{padding:0 40px 80px}
+.sec2 h3{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;color:var(--gold-l);margin-bottom:14px}
+.rw-det{border-top:none;padding-top:0}
+footer{background:#1E1C1A;padding:44px 40px;text-align:center}
+.fl-logo{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:300;letter-spacing:.1em;color:var(--cream);margin-bottom:6px}
+.fl-logo span{color:var(--gold)}
+.fl-sub{font-size:11px;color:var(--gray);letter-spacing:.1em;margin-bottom:16px}
+.fl-lnks{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+.fl-lnks a{font-size:11px;color:var(--gray-l);text-decoration:none}
+.fl-lnks a:hover{color:var(--gold)}
+/* MARKETING: offer pill, Why Harmony, Rewards, Gift Cards */
+.hero-offer{display:inline-block;margin:0 auto 4px;padding:8px 18px;border:1px solid var(--gold-l);background:rgba(196,163,90,.10);color:var(--char);font-size:12px;letter-spacing:.04em;text-decoration:none;border-radius:40px;line-height:1.4}
+.hero-offer b{color:#9A7B2E;font-weight:500}
+.hero-offer:hover{border-color:var(--gold);background:rgba(196,163,90,.18)}
+.mk-sec{padding:80px 40px}
+.mk-in{max-width:1100px;margin:0 auto}
+.mk-lead{font-size:14px;color:var(--gray);font-weight:300;line-height:1.7;max-width:620px;margin:-18px 0 34px}
+.pk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:start}
+.pk{background:#fff;border:1px solid var(--gray-l);padding:26px 22px 20px;position:relative}
+.pk-ic{width:40px;height:40px;margin-bottom:14px}
+.pk h3{font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:500;line-height:1.2;color:var(--char);margin-bottom:8px}
+.pk p{font-size:13px;color:var(--gray);line-height:1.65;font-weight:300}
+.pk details{margin-top:12px;border-top:1px solid var(--gray-l);padding-top:10px}
+.pk summary,.rw-det summary{cursor:pointer;list-style:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:flex;justify-content:space-between;align-items:center}
+.pk summary::-webkit-details-marker,.rw-det summary::-webkit-details-marker{display:none}
+.pk summary::after,.rw-det summary::after{content:'+';font-size:16px}
+.pk details[open] summary::after,.rw-det[open] summary::after{content:'\2212'}
+.pk details p,.pk details li{font-size:12px;margin-top:8px}
+.pk details ul{margin:8px 0 0 16px;color:var(--gray);font-weight:300}
+.pk-dots{display:flex;gap:5px;margin-top:14px}
+.pk-dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--gold-l);display:block}
+.pk-dots i:last-child{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 3px rgba(196,163,90,.25)}
+.pk-dots-l{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+/* Rewards */
+.rw{background:var(--char);color:var(--cream)}
+.rw .ti{color:var(--cream)}
+.rw .mk-lead{color:var(--gray-l)}
+.rw-pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.rw-pill{padding:10px 18px;border:1px solid rgba(196,163,90,.5);color:var(--gold-l);font-size:13px;letter-spacing:.03em}
+.rw-pill b{color:var(--gold);font-weight:500}
+.rw-tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.rw-t{border:1px solid rgba(255,255,255,.14);padding:18px 14px;text-align:center;background:rgba(255,255,255,.03)}
+.rw-t small{display:block;font-size:11px;letter-spacing:.08em;color:var(--gray-l);margin-bottom:6px}
+.rw-t b{display:block;font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:400;color:var(--gold);line-height:1}
+.rw-t span{font-size:11px;color:var(--gray-l);letter-spacing:.1em;text-transform:uppercase}
+.rw-cap{font-size:11px;color:var(--gray);letter-spacing:.06em;margin-bottom:26px}
+.rw-earn{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+.rw-e{padding:16px;background:rgba(196,163,90,.10);border-left:2px solid var(--gold);font-size:13px;color:var(--gray-l);line-height:1.5}
+.rw-e b{display:block;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:var(--gold-l)}
+.rw-act{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.rw-btn{display:inline-block;padding:14px 26px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);transition:all .2s}
+.rw-btn.p{background:var(--gold);color:var(--char)}
+.rw-btn.p:hover{background:var(--gold-l)}
+.rw-btn.s{color:var(--gold)}
+.rw-btn.s:hover{background:rgba(196,163,90,.12)}
+.rw-det{border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
+.rw-det summary{color:var(--gold-l)}
+.rw-how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.rw-how div{font-size:13px;color:var(--gray-l);line-height:1.6;font-weight:300}
+.rw-how b{display:block;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;margin-bottom:2px}
+.rw-terms{margin:8px 0 0 18px;font-size:12px;color:var(--gray-l);line-height:1.7;font-weight:300}
+.rw-terms li{margin-bottom:4px}
+/* Gift cards */
+.gf-lay{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:start}
+.gc{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:radial-gradient(120% 140% at 15% 10%,#2E5A43 0%,#1C3B2C 55%,#122A1E 100%);box-shadow:0 18px 40px rgba(18,42,30,.35);color:#F3E9C8;border:1px solid #C4A35A}
+.gc::before{content:"";position:absolute;inset:9px;border:1px solid rgba(232,213,163,.55);border-radius:9px;pointer-events:none}
+.gc-snow{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.55) 1.4px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.35) 1px,transparent 1.4px);background-size:46px 46px,29px 29px;background-position:0 0,13px 17px;opacity:.5}
+.gc-rib-v{position:absolute;top:0;bottom:0;right:17%;width:13%;background:linear-gradient(90deg,#8E1B24,#C0303A 45%,#8E1B24);box-shadow:0 0 14px rgba(0,0,0,.25)}
+.gc-rib-h{position:absolute;left:0;right:0;bottom:24%;height:15%;background:linear-gradient(180deg,#8E1B24,#C0303A 45%,#8E1B24);box-shadow:0 0 14px rgba(0,0,0,.25)}
+.gc-bow{position:absolute;right:calc(17% - 9%);bottom:calc(24% - 2%);width:31%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.gc-logo{position:absolute;left:6%;top:9%;width:20%}
+.gc-ttl{position:absolute;left:6%;top:42%;font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3.4vw,34px);letter-spacing:.14em;text-transform:uppercase;color:#E8D5A3;line-height:1}
+.gc-ttl small{display:block;font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.3em;margin-top:8px;color:#F3E9C8;opacity:.85}
+.gc-amt{position:absolute;left:6%;bottom:13%;font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,54px);font-weight:500;color:#fff;line-height:1}
+.gc-to{position:absolute;left:6%;bottom:6%;font-size:11px;letter-spacing:.06em;color:#F3E9C8;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc-msg{margin-top:14px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:var(--gray);text-align:center;min-height:26px}
+.gf-form{background:#fff;border:1px solid var(--gray-l);padding:26px}
+.gf-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.gf-chip{padding:11px 16px;border:1.5px solid var(--gray-l);background:var(--cream);font:inherit;font-size:14px;color:var(--char);cursor:pointer;min-width:62px}
+.gf-chip[aria-pressed="true"]{border-color:var(--gold);background:#FBF6E8;font-weight:500}
+.gf-form .qs-f:first-child{margin-top:0}
+.gf-form input[type=text],.gf-form input[type=tel],.gf-form input[type=email],.gf-form input[type=number],.gf-form textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--gray-l);background:var(--cream);color:var(--char);border-radius:0}
+.gf-form textarea{min-height:84px;resize:vertical}
+.gf-form input:focus,.gf-form textarea:focus{outline:none;border-color:var(--gold)}
+.gf-form .qs-f>span{display:block;font-size:12px;letter-spacing:.05em;margin-bottom:6px}
+.gf-form .qs-f>span em{font-style:normal;color:var(--gray);font-weight:300}
+.gf-cnt{font-size:11px;color:var(--gray);text-align:right;margin-top:3px}
+.gf-note{font-size:12px;color:var(--gray);font-weight:300;line-height:1.5;margin-top:12px}
+@media(max-width:1000px){.pk-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){.gf-lay{grid-template-columns:1fr}}
+@media(max-width:768px){
+  .mk-sec{padding:60px 20px}
+  .pk-grid{grid-template-columns:1fr}
+  .rw-tiers{grid-template-columns:repeat(2,1fr)}
+  .rw-earn,.rw-how{grid-template-columns:1fr}
+  .rw-btn{flex:1 1 100%;text-align:center}
+  .hero-offer{font-size:11.5px;padding:7px 14px;margin-top:8px}
+  .gf-form{padding:18px 14px}
+}
+
+@media(max-width:768px){nav{padding:0 16px}.nav-logo{font-size:17px}.nav-r a.tel{display:none}.mk-sec{padding:96px 20px 50px}.sec2{padding:0 20px 60px}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="nav-logo">Harmony <span>Cleaning</span></a>
+  <div class="nav-r"><a class="tel" href="tel:+14242357405">&#128222; (424) 235-7405</a><a class="cta" href="/#quote">Get a Quote</a></div>
+</nav>
+
+<div class="mk-sec">
+  <div class="mk-in">
+    <p class="ey">Harmony Rewards</p>
+    <h1 class="ti">Love Harmony? <em>Clean for free.</em></h1>
+    <div class="li"></div>
+    <p class="mk-lead">Recommend us to friends, neighbors and coworkers. Collect credits and put them toward your own cleanings &mdash; up to 100% of the cost.</p>
+    <div class="rw-pills">
+      <div class="rw-pill">Earn up to <b>$50</b> per referral</div>
+      <div class="rw-pill"><b>Unlimited</b> referrals</div>
+      <div class="rw-pill">Get your cleaning completely <b>FREE</b></div>
+    </div>
+    <div class="rw-tiers"><div class="rw-t"><small>$120&ndash;199</small><b>$20</b><span>credit</span></div><div class="rw-t"><small>$200&ndash;299</small><b>$30</b><span>credit</span></div><div class="rw-t"><small>$300&ndash;399</small><b>$40</b><span>credit</span></div><div class="rw-t"><small>$400+</small><b>$50</b><span>credit</span></div></div>
+    <p class="rw-cap">Credit per referral, based on your friend&rsquo;s first paid cleaning.</p>
+    <div class="rw-earn">
+      <div class="rw-e"><b>3 friends</b>up to $150 in credits</div>
+      <div class="rw-e"><b>5 friends</b>up to $250 in credits</div>
+      <div class="rw-e"><b>10 friends</b>up to $500 in credits</div>
+    </div>
+    <div class="rw-act">
+      <a class="rw-btn p" href="/#quote">Get a Quote</a>
+      <a class="rw-btn s" href="/">Back to Harmony Cleaning</a>
+    </div>
+  </div>
+</div>
+
+<div class="sec2">
+  <div class="mk-in">
+    <h3>How it works</h3>
+    <div class="rw-how">
+      <div><b>1. Share</b>Tell friends, neighbors or coworkers about Harmony.</div>
+      <div><b>2. They book</b>They mention your name when they request their first cleaning.</div>
+      <div><b>3. You earn</b>Once their first cleaning is completed and paid, your credit is added.</div>
+    </div>
+    <details class="rw-det" open><summary>Terms &amp; Conditions</summary>
+      <ul class="rw-terms">
+  <li>Rewards are earned only for brand-new clients who have never used Harmony Cleaning before.</li>
+  <li>The minimum paid order for a reward is $120.</li>
+  <li>The credit is based on the amount actually paid for services after any discounts, excluding tips.</li>
+  <li>The credit is added after the new client's first order is completed and paid in full.</li>
+  <li>A reward is earned only once per new client or household.</li>
+  <li>Existing clients cannot refer each other to earn credits.</li>
+  <li>You may not refer yourself or place repeat orders under different names to earn rewards.</li>
+  <li>There is no limit on the number of referrals.</li>
+  <li>Credits accumulate and never expire.</li>
+  <li>Credits can cover up to 100% of the cost of a cleaning, including add-on services.</li>
+  <li>Credits have no cash value and cannot be exchanged for cash.</li>
+  <li>New clients must tell us who referred them when they book.</li>
+</ul>
+
+    </details>
+  </div>
+</div>
+
+<footer>
+  <div class="fl-logo">Harmony <span>Cleaning</span></div>
+  <p class="fl-sub">Professional Cleaning Services &middot; Los Angeles, CA</p>
+  <div class="fl-lnks"><a href="/">Home</a><a href="/#services">Services</a><a href="/#gifts">Gift Cards</a><a href="tel:+14242357405">(424) 235-7405</a></div>
+</footer>
+</body>
+</html>

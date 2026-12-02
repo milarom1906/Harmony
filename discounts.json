@@ -1,0 +1,25 @@
+{
+  "_help": "Edit via promo-admin.html",
+  "codes": [
+    {
+      "code": "WELCOME20",
+      "type": "percent",
+      "value": 20,
+      "label": "Welcome offer",
+      "active": false,
+      "expires": "",
+      "min_order": 0,
+      "stack": false
+    },
+    {
+      "code": "SAVE25",
+      "type": "fixed",
+      "value": 25,
+      "label": "$25 off",
+      "active": false,
+      "expires": "",
+      "min_order": 150,
+      "stack": false
+    }
+  ]
+}

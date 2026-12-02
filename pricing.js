@@ -60,8 +60,20 @@
     });
     if(s.clutter==='pickup'&&cfg.clutter&&svc!=='office'){var cp=clutterPrice(cfg,s.sqft);if(cp!=null)line('Clutter pickup',cp,'extra')}
     out.subtotal=money(out.subtotal);
-    if(s.first!==false&&cfg.first_clean_discount_percent){out.discount=money(out.subtotal*cfg.first_clean_discount_percent/100)}
-    out.total=money(out.subtotal-out.discount);
+    var sub=out.subtotal,firstD=(s.first!==false&&cfg.first_clean_discount_percent)?money(sub*cfg.first_clean_discount_percent/100):0,promoD=0;
+    out.promo=null;
+    if(s.promo){
+      var pr=s.promo;
+      if(pr.min_order&&sub<pr.min_order){out.promo={code:pr.code,amount:0,reason:'min',min:pr.min_order}}
+      else{
+        promoD=pr.type==='percent'?money(sub*Math.min(100,pr.value)/100):Math.min(+pr.value,sub);
+        if(pr.stack){promoD=Math.min(promoD,money(sub-firstD));out.promo={code:pr.code,amount:promoD,label:pr.label||''}}
+        else if(promoD>firstD){firstD=0;out.promo={code:pr.code,amount:promoD,label:pr.label||'',replaced:true}}
+        else{out.promo={code:pr.code,amount:0,reason:'better'};promoD=0}
+      }
+    }
+    out.discount=firstD;out.promoDiscount=promoD;
+    out.total=money(Math.max(0,sub-firstD-promoD));
     return out;
   }
   function clutterPrice(cfg,sqft){

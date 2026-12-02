@@ -477,6 +477,7 @@ div.qs-ex.on:not(.inc)>span{padding:14px 16px;justify-content:space-between;alig
 .qs-img-l{width:104px!important;height:78px!important;border-radius:8px!important;overflow:hidden}
 .qs-opt.has-img .qs-img-l{margin-right:2px}
 .qs-img{overflow:hidden}
+.qs-prow{display:flex;gap:8px;margin-top:10px}.qs-prow input{flex:1;min-width:0;padding:12px 14px;border:1px solid var(--gray-l);background:#fff;font:inherit;font-size:15px}.qs-apply{padding:0 20px;border:1px solid var(--char);background:var(--char);color:#fff;font:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}.qs-bad{border-left-color:#b5524a;color:#8a3b34}
 .qs-hint{font-size:12.5px;color:var(--gray);margin:8px 2px 4px;min-height:18px}
 .qs-more{margin-top:14px;border-top:1px solid var(--gray-l);padding-top:12px}
 .qs-more summary{cursor:pointer;font-size:14px;color:var(--char);list-style:none}
@@ -627,7 +628,7 @@ div.qs-ex.on:not(.inc)>span{padding:14px 16px;justify-content:space-between;alig
     <div class="hero-div"></div>
     <div class="hero-tag">A cleaner home, a clearer mind</div>
     <p class="hero-sub">Professional cleaning services across Los Angeles</p>
-    <a class="hero-offer" href="#quote">15% off your first cleaning &middot;</a>
+    <a class="hero-offer" href="#quote">15% off your first cleaning &middot; no obligation</a>
     <div id="quote"></div>
     <div class="hero-bdg">
       <div class="bdg"><div class="bdg-n">5★</div><div class="bdg-l">Rated</div></div>
@@ -1811,7 +1812,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   var CFG=null, CFG_FAIL=false;
   var S={svc:'',beds:'',baths:'',sqft:'',pets:'',officeLevel:'',officeSqft:'',cond:'',last:'',freq:'',extras:{},scent:'',tidy:'self',delicate:false,delicateText:'',notes:'',dates:[],flex:false,calY:0,calM:-1,
     orgHours:3,orgAreas:'',other:'',time:'',name:'',phone:'',address:'',email:'',contact:'',consent:false,sms:false,heard:'',
-    promo:'',promoChecked:'',useRef:false,useCode:false,refName:'',refPhone:''};
+    promo:'',promoApplied:'',promoMsg:'',useRef:false,useCode:false,refName:'',refPhone:''};
   var cur='svc', sending=false, done=false;
 
   var SVCS=[['home','Home Cleaning','Regular or deep \u2014 we match it to your home'],['office','Office Cleaning','Fresh, professional workspaces'],['airbnb','Airbnb Turnover','Guest-ready, laundry included'],['move','Move In / Out','Empty homes, oven & fridge included'],['organizing','Home Organizing','Calm, ordered spaces']];
@@ -1861,7 +1862,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
       var e=CFG.extras.organizing,h=Math.max(e.min_qty||1,+S.orgHours||0),sub=h*e.price,d=Math.round(sub*CFG.first_clean_discount_percent)/100;
       return {custom:false,from:false,lines:[{label:'Home organizing × '+h+' hours',amount:sub}],subtotal:sub,discount:d,total:sub-d,reasons:[],included:[]};
     }
-    return Harmony.price(CFG,{heavy:S.svc==='home'&&S.cond==='Heavy',service:eff(),clutter:S.tidy,beds:+S.beds,baths:+S.baths,sqft:S.sqft==='over'?'over':S.sqft,officeLevel:S.officeLevel,officeSqft:S.officeSqft==='over'?'over':+S.officeSqft,extras:S.extras,first:true});
+    return Harmony.price(CFG,{promo:promoRec(),heavy:S.svc==='home'&&S.cond==='Heavy',service:eff(),clutter:S.tidy,beds:+S.beds,baths:+S.baths,sqft:S.sqft==='over'?'over':S.sqft,officeLevel:S.officeLevel,officeSqft:S.officeSqft==='over'?'over':+S.officeSqft,extras:S.extras,first:true});
   }
   function ready(){
     if(isRes())return S.beds!==''&&S.baths!==''&&S.sqft!==''&&(S.svc!=='home'||S.cond!=='');
@@ -1873,7 +1874,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     if(!ready())return '';
     var p=calc();
     if(p.custom)return '<div class="qs-pbar"><span>Your estimate</span><b>Custom quote</b><small>We\'ll price this personally</small></div>';
-    return '<div class="qs-pbar"><div class="pb-l"><span>'+(p.from?'Starting from':'Regular price')+'</span><s>'+fmt(p.subtotal)+'</s></div><div class="pb-r"><span>First cleaning &middot; 15% off</span><b>'+(p.from?'from ':'')+fmt(p.total)+'</b></div><div class="pb-save">You save '+fmt(p.discount)+'</div></div>';
+    return '<div class="qs-pbar"><div class="pb-l"><span>'+(p.from?'Starting from':'Regular price')+'</span><s>'+fmt(p.subtotal)+'</s></div><div class="pb-r"><span>First cleaning &middot; '+(p.promoDiscount>0?'promo applied':'15% off')+'</span><b>'+(p.from?'from ':'')+fmt(p.total)+'</b></div><div class="pb-save">You save '+fmt(p.subtotal-p.total)+'</div></div>';
   }
   function head(f,i){
     var pct=Math.round((i+1)/f.length*100);
@@ -1954,7 +1955,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
         '<label class="qs-f"><span>Phone number</span><input type="tel" data-f="phone" autocomplete="tel" inputmode="tel" value="'+esc(S.phone)+'"></label>'+
         '<label class="qs-f"><span>Cleaning address</span><input type="text" data-f="address" autocomplete="street-address" placeholder="Street, city, ZIP" value="'+esc(S.address)+'"></label>'+
         '<label class="qs-f"><span>Email <em id="qs-eopt">'+(S.contact==='Email'?'':'(optional)')+'</em></span><input type="email" data-f="email" autocomplete="email" value="'+esc(S.email)+'"></label>'+
-        '<label class="qs-f"><span>Referral or promo code <em>(optional)</em></span><input type="text" id="qs-promo" data-f="promo" autocomplete="off" autocapitalize="off" placeholder="e.g. Mila0897" value="'+esc(S.promo)+'"></label><div id="qs-pmsg">'+(S.promo.trim()?offerMsg():'')+'</div>'+
         '<div class="qs-lbl" style="margin-top:18px">How would you prefer we contact you?</div>'+chips('contact',CONTACT.map(function(x){return [x,x]}),S.contact)+
         '<label class="qs-f"><span>How did you hear about us? <em>(optional)</em></span><select data-f="heard"><option value="">Choose…</option>'+HEARD.map(function(h){return '<option'+(S.heard===h?' selected':'')+'>'+h+'</option>'}).join('')+'</select></label>'+
         '<label class="qs-chk"><input type="checkbox" data-c="consent"'+(S.consent?' checked':'')+'><span>I agree that Harmony Cleaning may contact me about this request using the details above.</span></label>'+
@@ -1998,10 +1998,12 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
       p.lines.forEach(function(l){h+='<div class="qs-er"><span>'+esc(l.label)+'</span><b>'+fmt(l.amount)+'</b></div>'});
       (p.included||[]).forEach(function(x){h+='<div class="qs-er qs-inc"><span>'+esc(x)+'</span><b>Included</b></div>'});
       h+='<div class="qs-er qs-sub2"><span>Regular price</span><b>'+(p.from?'from ':'')+fmt(p.subtotal)+'</b></div>'+
-         '<div class="qs-er qs-dis"><span>New-client discount · 15% off</span><b>−'+fmt(p.discount)+'</b></div>'+
+         (p.discount>0?'<div class="qs-er qs-dis"><span>New-client discount \u00b7 15% off</span><b>\u2212'+fmt(p.discount)+'</b></div>':'')+
+         (p.promoDiscount>0?'<div class="qs-er qs-dis"><span>Promo '+esc(p.promo.code)+(p.promo.label?' \u00b7 '+esc(p.promo.label):'')+'</span><b>\u2212'+fmt(p.promoDiscount)+'</b></div>':'')+
          '<div class="qs-er qs-tot"><span>Your first cleaning</span><b>'+(p.from?'from ':'')+fmt(p.total)+'</b></div></div>';
       h+='<p class="qs-fine" style="text-align:left">'+(p.from?'Starting price: we\'ll confirm the exact total once we know your home\'s size. ':'')+'Estimate based on what you told us. Final price is confirmed before your cleaning. Discount applies to your first cleaning only.</p>';
     }
+    if(!p.custom)h+='<details class="qs-more"'+(S.promo||S.promoMsg?' open':'')+'><summary>+ Have a promo or referral code?</summary><div class="qs-prow"><input type="text" id="qs-promo" data-f="promo" autocomplete="off" autocapitalize="off" placeholder="Enter code" value="'+esc(S.promo)+'"><button type="button" class="qs-apply" data-a="promo">Apply</button></div><div id="qs-pmsg">'+promoResultHtml(p)+'</div></details>';
     return h+'<div class="qs-act"><button type="button" class="qs-btn" data-a="cont">Choose my date</button></div>';
   }
 
@@ -2017,8 +2019,10 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   function tomorrow(){var t=new Date();t.setDate(t.getDate()+1);return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}
 
   /* ---------- codes (codes.txt) and referral ---------- */
-  var CODES=[];
+  var CODES=[],DISC=[];
+  function loadDisc(){fetch('discounts.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{codes:[]}}).then(function(j){DISC=(j&&j.codes)||[]}).catch(function(){})}
   function loadCodes(){
+    loadDisc();
     fetch('codes.txt',{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).then(function(t){
       CODES=[];t.split(/\r?\n/).forEach(function(l){l=l.trim();if(!l||l[0]==='#')return;
         var p=l.split('|').map(function(x){return x.trim()});if(p[0])CODES.push({code:p[0].toUpperCase(),text:p[1]||'',exp:p[2]||''})});
@@ -2034,23 +2038,36 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     if(!m) return null;
     return {n:m[1].charAt(0).toUpperCase()+m[1].slice(1).toLowerCase(),d:m[2]||''};
   }
-  function offerMsg(){
-    var v=S.promo.trim(), r=findCode(v);
-    if(r.hit){
-      if(expired(r.hit))return '<div class="qs-note">Code <b>'+esc(r.c)+'</b> has expired. You can still continue, and we\'ll check with you.</div>';
-      return '<div class="qs-note qs-ok">✓ Code <b>'+esc(r.c)+'</b> applied'+(r.hit.text?' — '+esc(r.hit.text):'')+'.</div>';
+  function discFind(c){c=(c||'').trim().toUpperCase();for(var i=0;i<DISC.length;i++)if(DISC[i].active!==false&&String(DISC[i].code).toUpperCase()===c)return DISC[i];return null}
+  function discExpired(d){return d.expires&&d.expires<new Date().toISOString().slice(0,10)}
+  function promoRec(){var d=S.promoApplied?discFind(S.promoApplied):null;return d&&!discExpired(d)?{code:String(d.code).toUpperCase(),type:d.type,value:+d.value,label:d.label||'',min_order:+d.min_order||0,stack:!!d.stack}:null}
+  function refOk(v){return /^[A-Za-z\u00C0-\u024F\u0400-\u04FF]{2,}[\s\-_.]*\d{4}$/.test((v||'').trim())}
+  function applyPromo(){
+    var v=S.promo.trim();S.promoApplied='';S.useRef=false;S.refName='';S.refPhone='';
+    if(!v){S.promoMsg='';return}
+    var d=discFind(v);
+    if(d){
+      if(discExpired(d)){S.promoMsg='<div class="qs-note qs-bad">This code has expired.</div>';return}
+      S.promoApplied=String(d.code).toUpperCase();S.promoMsg='';return;
     }
-    var f=parseRef(v);
-    if(f) return '<div class="qs-note qs-ok">✓ Referral from <b>'+esc(f.n)+'</b> — thank you! They\'ll receive a thank-you credit from us.</div>';
-    return '<div class="qs-note">We couldn\'t find that code yet. You can still continue — we\'ll double-check it with you.</div>';
+    if(refOk(v)){var f=parseRef(v);S.useRef=true;S.refName=f.n;S.refPhone=f.d;S.promoMsg='<div class="qs-note qs-ok">\u2713 Referral from <b>'+esc(f.n)+'</b> \u2014 thank you! They\'ll receive a thank-you credit from us.</div>';return}
+    S.promoMsg='<div class="qs-note qs-bad">This code doesn\'t exist. Please check the spelling.</div>';
   }
-
+  function promoResultHtml(p){
+    if(!S.promoApplied)return S.promoMsg;
+    var r=p&&p.promo;if(!r)return '';
+    if(r.reason==='min')return '<div class="qs-note qs-bad">Code <b>'+esc(r.code)+'</b> needs an order of at least '+fmt(r.min)+'.</div>';
+    if(r.reason==='better')return '<div class="qs-note">Your new-client discount is already better than code <b>'+esc(r.code)+'</b>, so we kept it.</div>';
+    return '<div class="qs-note qs-ok">\u2713 Code <b>'+esc(r.code)+'</b> applied'+(r.label?' \u2014 '+esc(r.label):'')+'.</div>';
+  }
   /* ---------- events ---------- */
+  root.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='qs-promo'){e.preventDefault();S.promo=e.target.value;applyPromo();render(false)}});
   root.addEventListener('click',function(e){
     if(done) return;
     var el=e.target.closest('[data-a],[data-k]'); if(!el) return;
     var a=el.getAttribute('data-a'), k=el.getAttribute('data-k'), v=el.getAttribute('data-v');
     if(a==='back')return back();
+    if(a==='promo'){var pi=document.getElementById('qs-promo');if(pi)S.promo=pi.value;applyPromo();return render(false)}
     if(a==='cont')return advance();
     if(a==='submit')return submit();
     if(a==='deep'){S.svc='deep';S.freq='';return render(true)}
@@ -2072,7 +2089,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   root.addEventListener('input',function(e){
     var f=e.target.getAttribute&&e.target.getAttribute('data-f'); if(!f)return;
     S[f]=e.target.value;
-    if(f==='promo'){S.promoChecked='';var m=document.getElementById('qs-pmsg');if(m)m.innerHTML=S.promo.trim()?offerMsg():''}
+    if(f==='promo'){}
   });
   root.addEventListener('change',function(e){
     var c=e.target.getAttribute&&e.target.getAttribute('data-c'); if(c)S[c]=e.target.checked;
@@ -2142,12 +2159,10 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   function build(){
     var ts=new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles',dateStyle:'full',timeStyle:'short'})+' (Los Angeles time)';
     var p=calc(),c=[],s=[],x=[],pr=[],sc=[],m=[];
-    S.useRef=S.useCode=false;
-    var pv=S.promo.trim();
-    if(pv){var r=findCode(pv),f=r.hit?null:parseRef(pv);if(f){S.useRef=true;S.refName=f.n;S.refPhone=f.d}else S.useCode=true}
+    var pr=p.promo;
     line(c,'Name',S.name.trim());line(c,'Phone',S.phone.trim());line(c,'Email',S.email.trim()||'Not provided');line(c,'Address',S.address.trim());
     line(c,'Preferred contact method',S.contact);line(c,'How they heard about us',S.heard);
-    if(S.useCode){var cr=findCode(pv);line(c,'Promo code',cr.c+' — '+(cr.hit?(expired(cr.hit)?'EXPIRED (verify with client)':'VALID'+(cr.hit.text?': '+cr.hit.text:'')):'NOT IN LIST (verify with client)'))}
+    if(S.promoApplied)line(c,'Promo code',S.promoApplied+(pr&&pr.amount>0?' \u2014 applied, \u2212'+fmt(pr.amount):' \u2014 entered but not applied ('+(pr&&pr.reason==='min'?'minimum order not met':'new-client discount was better')+')'));
     if(S.useRef)line(c,'Recommended by (Harmony Rewards)',S.refName+(S.refPhone?' — referral code '+S.refName+S.refPhone:' (no digits given — name only)'));
     line(c,'Consent to be contacted','Yes'+(S.contact==='Text message'?' (SMS consent given)':''));
     line(s,'Service',SVCNAME[eff()]+(S.svc==='home'?' (matched from home condition: '+S.cond+')':''));
@@ -2166,7 +2181,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     if(S.svc==='other')line(s,'Client\'s words',S.other.trim());
     if(p.custom)pr.push('ESTIMATE: custom quote needed'+(p.reasons[0]?' ('+p.reasons[0]+')':''));
     else{p.lines.forEach(function(l){pr.push(l.label+': '+fmt(l.amount))});(p.included||[]).forEach(function(i){pr.push(i+': included')});
-      pr.push('Regular price: '+(p.from?'from ':'')+fmt(p.subtotal));pr.push('First-cleaning discount (15%): -'+fmt(p.discount));pr.push('FIRST CLEANING TOTAL: '+(p.from?'from ':'')+fmt(p.total)+(p.from?' (size not given — confirm exact price)':''))}
+      pr.push('Regular price: '+(p.from?'from ':'')+fmt(p.subtotal));if(p.discount>0)pr.push('First-cleaning discount (15%): -'+fmt(p.discount));if(p.promoDiscount>0)pr.push('Promo '+p.promo.code+': -'+fmt(p.promoDiscount));pr.push('FIRST CLEANING TOTAL: '+(p.from?'from ':'')+fmt(p.total)+(p.from?' (size not given — confirm exact price)':''))}
     var when=(S.dates.length?S.dates.slice().sort().map(fmtDate).join(' | '):'')+(S.flex?(S.dates.length?' | ':'')+'Flexible — first available':'');
     line(sc,'Preferred date(s)',when);line(sc,'Preferred time',S.time);
     m.push('CUSTOMER\n'+c.join('\n'));m.push('SERVICE\n'+s.join('\n'));

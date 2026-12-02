@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Promo codes · Harmony admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C4A35A;--gold-l:#E8D5A3;--cream:#FAFAF7;--ivory:#F4F0E8;--char:#2A2826;--gray:#6B6762;--gray-l:#D8D4CC;--ok:#4f7f3f;--bad:#a8473f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--char);font:400 15px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 80px}
+h1{font:500 32px Cormorant Garamond,serif;margin:0 0 4px}
+h2{font:500 22px Cormorant Garamond,serif;margin:0 0 12px}
+.sub{color:var(--gray);margin:0 0 24px;font-size:14px}
+.card{background:#fff;border:1px solid var(--gray-l);padding:20px;margin-bottom:18px}
+label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);margin:0 0 6px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--gray-l);background:#fff;font:inherit;font-size:15px;color:var(--char)}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+.row{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.row3{display:grid;gap:12px;grid-template-columns:1fr 1fr 1fr}
+@media(max-width:620px){.row,.row3{grid-template-columns:1fr}}
+.f{margin-bottom:14px}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;margin:6px 0;text-transform:none;letter-spacing:0;color:var(--char)}
+.chk input{width:auto}
+button{font:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:12px 20px;border:1px solid var(--char);background:var(--char);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--char)}
+button.sm{padding:7px 12px;font-size:11px}
+button:disabled{opacity:.45;cursor:default}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{margin:12px 0 0;padding:10px 14px;border-left:3px solid var(--gold);background:var(--ivory);font-size:14px}
+.msg.ok{border-color:var(--ok)}.msg.bad{border-color:var(--bad);color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);text-align:left;font-weight:500;padding:8px 6px;border-bottom:1px solid var(--gray-l)}
+td{padding:11px 6px;border-bottom:1px solid var(--ivory);vertical-align:middle}
+.code{font-weight:500;letter-spacing:.04em}
+.pill{display:inline-block;padding:2px 9px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--ivory);color:var(--gray)}
+.pill.on{background:#e6f0e0;color:var(--ok)}.pill.exp{background:#f6e4e1;color:var(--bad)}
+.hint{font-size:13px;color:var(--gray);margin-top:6px}
+details summary{cursor:pointer;color:var(--gray);font-size:14px}
+ol{padding-left:20px;margin:10px 0 0;font-size:14px}
+.hide{display:none}
+.dirty{color:var(--bad);font-size:13px}
+.empty{color:var(--gray);padding:14px 0;font-size:14px}
+@media(max-width:620px){th.h-m,td.h-m{display:none}table,tbody{display:block}tr:first-child{display:none}tr{display:grid;grid-template-columns:1fr auto;gap:6px 10px;border-bottom:1px solid var(--ivory);padding:10px 0}td{border:0;padding:0}td:last-child{grid-column:1/-1;text-align:left!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Promo codes</h1>
+  <p class="sub">Add, edit or switch off discount codes. Changes go live on the website about a minute after you save.</p>
+
+  <div class="card" id="login">
+    <h2>Connect to GitHub</h2>
+    <div class="f"><label for="tok">Access token</label><input id="tok" type="password" autocomplete="off" placeholder="github_pat_…"></div>
+    <details><summary>Don't have a token? How to create one (2 minutes, once)</summary>
+      <ol>
+        <li>On GitHub open <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
+        <li>Name it “Harmony promo admin”, set expiration to 1 year.</li>
+        <li>Under <b>Repository access</b> choose <b>Only select repositories</b> → <b>Harmony</b>.</li>
+        <li>Under <b>Permissions → Repository permissions</b> set <b>Contents</b> to <b>Read and write</b>.</li>
+        <li>Generate the token, copy it and paste it above. It is saved only in this browser.</li>
+      </ol>
+    </details>
+    <div class="bar" style="margin-top:14px"><button id="connect">Connect</button><span class="hint" id="who"></span></div>
+    <div id="loginMsg"></div>
+  </div>
+
+  <div id="app" class="hide">
+    <div class="card">
+      <div class="bar" style="justify-content:space-between;margin-bottom:8px">
+        <h2 style="margin:0">Your codes</h2>
+        <button class="sm" id="add">+ New code</button>
+      </div>
+      <div id="list"></div>
+      <div class="bar" style="margin-top:16px">
+        <button id="save" disabled>Save changes</button>
+        <span class="dirty hide" id="dirty">Unsaved changes</span>
+        <button class="sec sm" id="logout" style="margin-left:auto">Disconnect</button>
+      </div>
+      <div id="saveMsg"></div>
+    </div>
+
+    <div class="card hide" id="editor">
+      <h2 id="edTitle">New code</h2>
+      <div class="row">
+        <div class="f"><label for="eCode">Code</label><input id="eCode" autocapitalize="characters" autocomplete="off" placeholder="e.g. SPRING20"><div class="hint">Letters and numbers only. Capitals don't matter for customers.</div></div>
+        <div class="f"><label for="eLabel">Short description <span style="text-transform:none;letter-spacing:0">(shown to the client)</span></label><input id="eLabel" placeholder="e.g. Spring offer"></div>
+      </div>
+      <div class="row3">
+        <div class="f"><label for="eType">Discount type</label><select id="eType"><option value="percent">Percent (%)</option><option value="fixed">Dollar amount ($)</option></select></div>
+        <div class="f"><label for="eVal" id="eValL">Percent off</label><input id="eVal" type="number" min="1" step="1" inputmode="decimal"></div>
+        <div class="f"><label for="eMin">Minimum order ($)</label><input id="eMin" type="number" min="0" step="1" inputmode="decimal" placeholder="0"></div>
+      </div>
+      <div class="row">
+        <div class="f"><label for="eExp">Valid until <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input id="eExp" type="date"></div>
+        <div class="f" style="padding-top:22px">
+          <label class="chk"><input type="checkbox" id="eAct" checked> Active</label>
+          <label class="chk"><input type="checkbox" id="eStack"> Can be combined with the 15% new-client discount</label>
+        </div>
+      </div>
+      <div class="hint" style="margin-bottom:14px">If the box above is off, the client automatically gets whichever is better: this code or the 15% new-client discount.</div>
+      <div id="edMsg"></div>
+      <div class="bar"><button id="edOk">Done</button><button class="sec" id="edCancel">Cancel</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var REPO='milarom1906/Harmony',FILE='discounts.json',API='https://api.github.com/repos/'+REPO+'/contents/'+FILE;
+  var $=function(i){return document.getElementById(i)};
+  var token=localStorage.getItem('hm_gh_token')||'',codes=[],sha='',dirty=false,editIdx=-1,orig='[]';
+  if(token)$('tok').value=token;
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function msg(id,t,k){$(id).innerHTML=t?'<div class="msg '+(k||'')+'">'+esc(t)+'</div>':''}
+  function hdr(){return {'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}}
+  function b64d(s){return decodeURIComponent(escape(atob(s.replace(/\s/g,''))))}
+  function b64e(s){return btoa(unescape(encodeURIComponent(s)))}
+  function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function setDirty(){dirty=JSON.stringify(codes)!==orig;$('dirty').classList.toggle('hide',!dirty);$('save').disabled=!dirty}
+
+  function load(){
+    msg('loginMsg','Connecting…');
+    return fetch(API,{headers:hdr(),cache:'no-store'}).then(function(r){
+      if(r.status===404){codes=[];sha='';return null}
+      if(r.status===401||r.status===403)throw new Error('GitHub did not accept this token. Check that it has Contents: Read and write for the Harmony repository.');
+      if(!r.ok)throw new Error('GitHub error '+r.status);
+      return r.json();
+    }).then(function(j){
+      if(j){sha=j.sha;var d=JSON.parse(b64d(j.content));codes=Array.isArray(d.codes)?d.codes:[]}
+      orig=JSON.stringify(codes);localStorage.setItem('hm_gh_token',token);
+      $('login').classList.add('hide');$('app').classList.remove('hide');msg('loginMsg','');render();setDirty();
+    }).catch(function(e){msg('loginMsg',e.message||'Could not connect.','bad')});
+  }
+
+  function status(c){
+    if(c.active===false)return '<span class="pill">Off</span>';
+    if(c.expires&&c.expires<today())return '<span class="pill exp">Expired</span>';
+    return '<span class="pill on">Active</span>';
+  }
+  function val(c){return c.type==='percent'?(+c.value)+'%':'$'+(+c.value)}
+  function render(){
+    if(!codes.length){$('list').innerHTML='<div class="empty">No codes yet. Press “+ New code”.</div>';return}
+    var h='<table><tr><th>Code</th><th>Discount</th><th class="h-m">Min. order</th><th class="h-m">Until</th><th>Status</th><th></th></tr>';
+    codes.forEach(function(c,i){
+      h+='<tr><td><span class="code">'+esc(c.code)+'</span><div class="hint" style="margin:0">'+esc(c.label||'')+'</div></td><td>'+val(c)+(c.stack?'<div class="hint" style="margin:0">+ new-client 15%</div>':'')+'</td><td class="h-m">'+(c.min_order?'$'+(+c.min_order):'—')+'</td><td class="h-m">'+esc(c.expires||'—')+'</td><td>'+status(c)+'</td><td style="text-align:right;white-space:nowrap"><button class="sec sm" data-e="'+i+'">Edit</button> <button class="sec sm" data-t="'+i+'">'+(c.active===false?'Turn on':'Turn off')+'</button> <button class="sec sm" data-d="'+i+'">Delete</button></td></tr>';
+    });
+    $('list').innerHTML=h+'</table>';
+  }
+
+  function openEd(i){
+    editIdx=i;var c=i>=0?codes[i]:{type:'percent',active:true,stack:false};
+    $('edTitle').textContent=i>=0?'Edit code':'New code';
+    $('eCode').value=c.code||'';$('eLabel').value=c.label||'';$('eType').value=c.type||'percent';$('eVal').value=c.value||'';
+    $('eMin').value=c.min_order||'';$('eExp').value=c.expires||'';$('eAct').checked=c.active!==false;$('eStack').checked=!!c.stack;
+    typeLbl();msg('edMsg','');$('editor').classList.remove('hide');$('editor').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  function typeLbl(){$('eValL').textContent=$('eType').value==='percent'?'Percent off':'Dollars off'}
+
+  $('eType').onchange=typeLbl;
+  $('connect').onclick=function(){token=$('tok').value.trim();if(!token){msg('loginMsg','Paste your token first.','bad');return}load()};
+  $('add').onclick=function(){openEd(-1)};
+  $('edCancel').onclick=function(){$('editor').classList.add('hide')};
+  $('edOk').onclick=function(){
+    var code=$('eCode').value.trim().toUpperCase().replace(/\s+/g,''),type=$('eType').value,v=parseFloat($('eVal').value),min=parseFloat($('eMin').value)||0;
+    if(!/^[A-Z0-9]{3,24}$/.test(code))return msg('edMsg','Code must be 3–24 letters or numbers, no spaces or symbols.','bad');
+    if(codes.some(function(c,i){return i!==editIdx&&String(c.code).toUpperCase()===code}))return msg('edMsg','A code named '+code+' already exists.','bad');
+    if(!(v>0))return msg('edMsg','Enter the discount amount.','bad');
+    if(type==='percent'&&v>100)return msg('edMsg','Percent can\'t be more than 100.','bad');
+    var rec={code:code,type:type,value:v,label:$('eLabel').value.trim(),active:$('eAct').checked,expires:$('eExp').value||'',min_order:min,stack:$('eStack').checked};
+    if(editIdx>=0)codes[editIdx]=rec;else codes.push(rec);
+    $('editor').classList.add('hide');render();setDirty();msg('saveMsg','');
+  };
+  $('list').onclick=function(e){
+    var t=e.target;if(t.dataset.e!=null)return openEd(+t.dataset.e);
+    if(t.dataset.t!=null){var c=codes[+t.dataset.t];c.active=c.active===false;render();setDirty();return}
+    if(t.dataset.d!=null){var c2=codes[+t.dataset.d];if(confirm('Delete code '+c2.code+'? This cannot be undone after saving.')){codes.splice(+t.dataset.d,1);render();setDirty()}}
+  };
+  $('save').onclick=function(){
+    $('save').disabled=true;msg('saveMsg','Saving…');
+    var body={message:'Update promo codes',content:b64e(JSON.stringify({codes:codes},null,2)+'\n')};
+    if(sha)body.sha=sha;
+    fetch(API,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},hdr()),body:JSON.stringify(body)}).then(function(r){
+      if(r.status===409||r.status===422)throw new Error('The file was changed elsewhere. Reload this page and try again.');
+      if(r.status===401||r.status===403)throw new Error('The token no longer works. Disconnect and paste a new one.');
+      if(!r.ok)throw new Error('GitHub error '+r.status);
+      return r.json();
+    }).then(function(j){sha=j.content.sha;orig=JSON.stringify(codes);setDirty();msg('saveMsg','Saved. Codes will work on the website within about a minute.','ok')})
+    .catch(function(e){msg('saveMsg',e.message,'bad');$('save').disabled=false});
+  };
+  $('logout').onclick=function(){if(dirty&&!confirm('You have unsaved changes. Disconnect anyway?'))return;localStorage.removeItem('hm_gh_token');location.reload()};
+  window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
+  if(token)load();
+})();
+</script>
+</body>
+</html>

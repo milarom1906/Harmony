@@ -31,15 +31,24 @@
     } else {
       var beds=+s.beds,baths=ceilBaths(s.baths),c=cfg.custom_quote_over;
       if(beds>c.bedrooms||baths>c.bathrooms||s.sqft==='over'){out.custom=true;out.reasons.push('Larger homes are quoted individually after a quick look');return out}
-      var tbl=svc==='airbnb'?cfg.airbnb:cfg.residential, r=rowFor(tbl.rows,beds,baths);
-      if(!r){out.custom=true;out.reasons.push('We\'ll price this one individually');return out}
-      var base=svc==='airbnb'?r.row.price:r.row[svc];
-      var fee=svc==='airbnb'?tbl.extra_bath:tbl.extra_bath[svc], extraB=Math.max(0,baths-r.baths);
-      var rate=svc==='airbnb'?tbl.sqft_per_100:tbl.sqft_per_100[svc], sur=0;
+      var tbl=svc==='airbnb'?cfg.airbnb:cfg.residential;
+      var fee=svc==='airbnb'?tbl.extra_bath:tbl.extra_bath[svc];
+      var rate=svc==='airbnb'?tbl.sqft_per_100:tbl.sqft_per_100[svc];
       if(s.sqft==='unsure')out.from=true;
-      else{var b=bucket(cfg,s.sqft);if(b&&b.mid>r.row.sqft)sur=Math.ceil((b.mid-r.row.sqft)/100)*rate}
+      var bk=s.sqft==='unsure'?null:bucket(cfg,s.sqft);
+      function calc(bd){
+        var r=rowFor(tbl.rows,bd,baths);if(!r)return null;
+        var base=svc==='airbnb'?r.row.price:r.row[svc],extraB=Math.max(0,baths-r.baths),sur=0;
+        if(bk&&bk.mid>r.row.sqft)sur=Math.ceil((bk.mid-r.row.sqft)/100)*rate;
+        return base+extraB*fee+sur;
+      }
+      var best=calc(beds);
+      if(best==null){out.custom=true;out.reasons.push('We\'ll price this one individually');return out}
+      /* a smaller home is never priced above a bigger one (e.g. a studio never costs more than a 1-bedroom) */
+      for(var bd=beds+1;bd<=c.bedrooms;bd++){var alt=calc(bd);if(alt!=null&&alt<best)best=alt}
       var name={standard:'Standard Cleaning',deep:'Deep Cleaning',move:'Move In / Out Cleaning',airbnb:'Airbnb Turnover'}[svc];
-      line(name+' · '+(beds===0?'Studio':beds+' bed')+' / '+baths+' bath',base+extraB*fee+sur);
+      line(name+' · '+(beds===0?'Studio':beds+' bed')+' / '+baths+' bath',best);
+      if(svc==='deep'&&s.heavy&&cfg.heavy_percent){line('Heavy buildup surcharge',money(best*cfg.heavy_percent/100),'extra')}
       if(svc==='airbnb')out.included.push('Laundry');
     }
     var ex=cfg.extras;

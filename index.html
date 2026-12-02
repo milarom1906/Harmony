@@ -627,7 +627,7 @@ div.qs-ex.on:not(.inc)>span{padding:14px 16px;justify-content:space-between;alig
     <div class="hero-div"></div>
     <div class="hero-tag">A cleaner home, a clearer mind</div>
     <p class="hero-sub">Professional cleaning services across Los Angeles</p>
-    <a class="hero-offer" href="#quote">15% off your first cleaning &middot;</a>
+    <a class="hero-offer" href="#quote">15% off your first cleaning &middot; no obligation</a>
     <div id="quote"></div>
     <div class="hero-bdg">
       <div class="bdg"><div class="bdg-n">5★</div><div class="bdg-l">Rated</div></div>
@@ -1818,7 +1818,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   var BEDS=[['0','Studio'],['1','1'],['2','2'],['3','3'],['4','4'],['5','5'],['6','6+']];
   var BATHS=[['1','1'],['1.5','1.5'],['2','2'],['2.5','2.5'],['3','3'],['3.5','3.5'],['4','4'],['5','5'],['6','6+']];
   var PETS=[['no','No'],['yes','Yes']];
-  var CONDS=[['Light','Light','Cleaned regularly, just needs upkeep'],['Moderate','Moderate','Some buildup in the kitchen or bathrooms'],['Heavy','Heavy','Heavy buildup or hasn\'t been cleaned in a long time'],['Not sure','Not sure','Help me choose']];
+  var CONDS=[['Light','Well-maintained','Regularly cleaned, minimal dust and buildup.'],['Moderate','Moderate buildup','Noticeable dust, kitchen grease, and bathroom buildup.'],['Heavy','Heavy buildup','Thick dust, stubborn grease, heavy bathroom buildup, or significant accumulated dirt.'],['Not sure','Not sure','Help me choose']];
   var LAST=['Within the last 2 weeks','2–4 weeks ago','Over a month ago','Never / not sure'];
   var FREQ=[['Just once','Just once',''],['Every week','Every week','10th cleaning FREE*'],['Every 2 weeks','Every 2 weeks','10th cleaning FREE*'],['Once a month','Once a month',''],['Not sure yet','Not sure yet','']];
   var DATE=[['specific','I have a specific date in mind'],['nextweek','Any day next week'],['first','First available appointment']];
@@ -1834,6 +1834,16 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   function eff(){return S.svc==='home'?(S.cond==='Light'?'standard':'deep'):S.svc}
   function isRes(){return {home:1,standard:1,deep:1,move:1,airbnb:1}[S.svc]===1}
 
+  function officeSizes(){
+    if(!CFG)return [];var all=CFG.office.sizes,lv=S.officeLevel,out=[];
+    all.forEach(function(x,i){
+      if(lv&&i<all.length-1){var a=Harmony.price(CFG,{service:'office',officeLevel:lv,officeSqft:x,first:false}).subtotal,b=Harmony.price(CFG,{service:'office',officeLevel:lv,officeSqft:all[i+1],first:false}).subtotal;if(a===b)return}
+      out.push([String(x),'Up to '+x.toLocaleString()+' sq ft']);
+    });
+    out.push(['over','Over '+all[all.length-1].toLocaleString()]);
+    if(S.officeSqft!==''&&!out.some(function(o){return o[0]===String(S.officeSqft)}))S.officeSqft='';
+    return out;
+  }
   function flow(){
     var s=['svc'];
     if(isRes()){s.push('home');if(S.svc==='home')s.push('freq');s.push('extras','prefs','estimate')}
@@ -1851,7 +1861,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
       var e=CFG.extras.organizing,h=Math.max(e.min_qty||1,+S.orgHours||0),sub=h*e.price,d=Math.round(sub*CFG.first_clean_discount_percent)/100;
       return {custom:false,from:false,lines:[{label:'Home organizing × '+h+' hours',amount:sub}],subtotal:sub,discount:d,total:sub-d,reasons:[],included:[]};
     }
-    return Harmony.price(CFG,{service:eff(),clutter:S.tidy,beds:+S.beds,baths:+S.baths,sqft:S.sqft==='over'?'over':S.sqft,officeLevel:S.officeLevel,officeSqft:S.officeSqft==='over'?'over':+S.officeSqft,extras:S.extras,first:true});
+    return Harmony.price(CFG,{heavy:S.svc==='home'&&S.cond==='Heavy',service:eff(),clutter:S.tidy,beds:+S.beds,baths:+S.baths,sqft:S.sqft==='over'?'over':S.sqft,officeLevel:S.officeLevel,officeSqft:S.officeSqft==='over'?'over':+S.officeSqft,extras:S.extras,first:true});
   }
   function ready(){
     if(isRes())return S.beds!==''&&S.baths!==''&&S.sqft!==''&&(S.svc!=='home'||S.cond!=='');
@@ -1921,7 +1931,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
       break;
     case 'office':
       b+='<h2>Tell us about your office</h2><div class="qs-lbl">Type of cleaning</div>'+chips('officeLevel',[['standard','Standard'],['deep','Deep']],S.officeLevel)+
-        '<div class="qs-lbl">Approximate size</div>'+chips('officeSqft',CFG?CFG.office.sizes.map(function(x){return [String(x),'Up to '+x.toLocaleString()+' sq ft']}).concat([['over','Over '+CFG.office.sizes[CFG.office.sizes.length-1].toLocaleString()]]):[],String(S.officeSqft))+err()+cont();
+        '<div class="qs-lbl">Approximate size</div>'+chips('officeSqft',officeSizes(),String(S.officeSqft))+err()+cont();
       break;
     case 'org':
       var oe=CFG?CFG.extras.organizing:{price:60,min_qty:3};
@@ -2145,7 +2155,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
       line(s,'Bedrooms',bd?bd[1]:'');line(s,'Bathrooms',bt?bt[1]:'');
       var sb=CFG&&CFG.sqft_buckets.filter(function(b){return b.id===S.sqft})[0];line(s,'Approx. size',sb?sb.label+' sq ft':(S.sqft==='over'?'Over 4,000 sq ft':'Not sure'));
       line(s,'Pets',(PETS.filter(function(b){return b[0]===S.pets})[0]||[0,''])[1]);
-      line(s,'Home condition',S.cond);line(s,'Frequency',S.freq);
+      line(s,'Home condition',(CONDS.filter(function(c){return c[0]===S.cond})[0]||[0,S.cond])[1]);line(s,'Frequency',S.freq);
       line(s,'Scent',S.scent==='scent'?'Light natural scent (e.g. lavender, sea breeze, orange)':S.scent==='none'?'No scent — eco-friendly products only':'');
       if(S.delicate)line(s,'Delicate surfaces',S.delicateText||'Yes');
       line(s,'Before arrival',S.tidy==='self'?'Client will tidy up first':'Clutter pickup requested (+'+fmt(Harmony.clutterPrice(CFG,S.sqft))+', included in estimate)');

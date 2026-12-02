@@ -269,5 +269,6 @@
     "per_extra_price": 10,
     "title": "Clutter pickup",
     "desc": "We'll gather loose items into baskets."
-  }
+  },
+  "heavy_percent": 30
 }

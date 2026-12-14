@@ -43,7 +43,9 @@
       e.preventDefault();
       if (inp.value === PASSWORD) {
         try { sessionStorage.setItem('harmonyPink', '1'); } catch (x) {}
-        st.remove(); d.remove();
+        inp.blur(); st.remove(); d.remove();
+        /* phones: the keyboard can leave the page scrolled; always start at the top */
+        var top = function () { window.scrollTo(0, 0); }; top(); setTimeout(top, 80); setTimeout(top, 350);
       } else { msg.textContent = 'Wrong password'; inp.value = ''; inp.focus(); }
     });
   }

@@ -1091,7 +1091,7 @@ $('#dots').innerHTML=reviews.map(()=>'<i></i>').join('');
 /* before & after carousel */
 const ba=[["Kitchen sink","sink.jpg"],["Oven interior","oven.jpg"],["Oven door glass","oven-door.jpg"],["Oven floor","oven-floor.jpg"],["Oven back wall","oven-wall.jpg"],["Cabinet shelves","shelves.jpg"]];
 const bael=$('#ba');let bdots=[];
-/* photos: built-in set by default; if the Google Drive gallery is connected (HARMONY_API in config.js) it replaces them */
+/* photos: the built-in set first; photos from the Google Drive folder (HARMONY_API in config.js) are added after them */
 const buildBA=L=>{bael.innerHTML=L.map(([t,src,fb])=>`<figure><div class="pair real"><img src="${src}"${fb?` data-fb="${fb}" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb=''}"`:''} alt="${esc(t)}: before and after cleaning by Harmony Cleaning" loading="lazy" width="1200" height="900"></div><figcaption>${esc(t)}</figcaption></figure>`).join('');
  $('#bdots').innerHTML=L.map((x,i)=>`<i data-i="${i}"></i>`).join('');bdots=[...document.querySelectorAll('#bdots i')];if(bdots[0])bdots[0].classList.add('on');bael.scrollLeft=0};
 buildBA(ba.map(([t,f])=>[t,'/pink/assets/img/ba/'+f]));
@@ -1105,7 +1105,7 @@ const cur=()=>Math.round(t.scrollLeft/(t.children[0].offsetWidth+parseFloat(getC
 const go=i=>{i=Math.max(0,Math.min(n-1,i));t.scrollTo({left:t.children[i].offsetLeft-t.offsetLeft,behavior:reduce?'auto':'smooth'})};
 const upd=()=>{const i=cur();ds.forEach((d,j)=>d.classList.toggle('on',j==i))};t.addEventListener('scroll',upd,{passive:true});upd();
 $('#aprev').onclick=()=>go(cur()-1);$('#anext').onclick=()=>go(cur()+1);$('#adots').onclick=e=>{const d=e.target.closest('i');if(d)go(+d.dataset.i)}}
-{const API=window.HARMONY_API||'';if(API){fetch(API+(API.indexOf('?')<0?'?':'&')+'gallery=1').then(r=>r.json()).then(d=>{if(d&&d.ok&&d.items&&d.items.length)buildBA(d.items.map(x=>[x.title,'https://lh3.googleusercontent.com/d/'+x.id+'=w1400','https://drive.google.com/thumbnail?id='+x.id+'&sz=w1400']))}).catch(()=>{})}}
+{const API=window.HARMONY_API||'';if(API){fetch(API+(API.indexOf('?')<0?'?':'&')+'gallery=1').then(r=>r.json()).then(d=>{if(d&&d.ok&&d.items&&d.items.length)buildBA(ba.map(([t,f])=>[t,'/pink/assets/img/ba/'+f]).concat(d.items.map(x=>[x.title,'https://lh3.googleusercontent.com/d/'+x.id+'=w1400','https://drive.google.com/thumbnail?id='+x.id+'&sz=w1400'])))}).catch(()=>{})}}
 bael.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();bgo(bcur()+1)}if(e.key=='ArrowLeft'){e.preventDefault();bgo(bcur()-1)}});
 
 /* services: checklists from harmonycleaningla.com */

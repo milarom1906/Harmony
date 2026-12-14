@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="Harmony Cleaning offers: 15% off your first cleaning, every 10th Standard Cleaning free.">
+<meta name="description" content="Harmony Cleaning offers: 15% off your first cleaning, a gift with every 5th cleaning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -21,6 +21,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,250,247,
 .nav-r{display:flex;gap:18px;align-items:center}
 .nav-r a{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);text-decoration:none}
 .nav-r a.cta{background:var(--char);color:var(--cream);padding:10px 18px;letter-spacing:.12em;border:1px solid var(--char)}
+.nav-r a.rw{border:1px solid var(--gold);color:#9A7B2E;padding:9px 12px;letter-spacing:.08em}
+@media(max-width:520px){.nav-r a.tel{display:none}.nav-r{gap:8px}.nav-r a.rw{padding:9px 8px;font-size:10px}.nav-r a.cta{padding:9px 10px}}
 .nav-r a.cta:hover{background:var(--gold);border-color:var(--gold);color:var(--char)}
 
 .ey{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
@@ -45,11 +47,13 @@ footer{background:#1E1C1A;padding:44px 40px;text-align:center}
 .fl-lnks{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
 .fl-lnks a{font-size:11px;color:var(--gray-l);text-decoration:none}
 </style>
+<script src="config.js"></script>
+<script src="theme.js"></script>
 </head>
 <body>
 <nav>
   <a href="/" class="nav-logo">Harmony <span>Cleaning</span></a>
-  <div class="nav-r"><a class="tel" href="tel:+14242357405">&#128222; (424) 235-7405</a><a class="cta" href="/#quote">Get a Quote</a></div>
+  <div class="nav-r"><a class="tel" href="tel:+14242357405">&#128222; (424) 235-7405</a><a class="rw" href="/my-rewards.html">Check Rewards</a><a class="cta" href="/#quote">Get a Quote</a></div>
 </nav>
 <div class="pg">
   <p class="ey">Offers &amp; Terms</p>
@@ -60,32 +64,26 @@ footer{background:#1E1C1A;padding:44px 40px;text-align:center}
     <p>New clients get 15% off their entire first order, including extras. It&rsquo;s applied automatically in your quote.</p>
     <ul><li>First order of a new client only.</li><li>Cannot be combined with other offers.</li></ul></div>
 
-  <!-- REFERRALS HIDDEN
-  <div class="of"><h2>Refer a friend &mdash; earn up to $50</h2>
-    <p>Your referral code is your first name + the last 4 digits of your phone, written together (like Mila0897). Your friend enters it when they request their quote. After their first cleaning is completed and paid, your credit is added:</p>
-    <div class="tr"><div><b>$20</b>first cleaning $120&ndash;199</div><div><b>$30</b>$200&ndash;299</div><div><b>$40</b>$300&ndash;399</div><div><b>$50</b>$400+</div></div>
-    <ul>
-      <li>Only for brand-new clients who have never used Harmony Cleaning. One reward per new client or household.</li>
-      <li>The credit is based on the amount your friend actually paid after discounts, excluding tips. Minimum paid order: $120.</li>
-      <li>The friend must enter your code when they request their quote.</li>
-      <li>No self-referrals or repeat orders under different names. Existing clients cannot refer each other.</li>
-      <li>No limit on referrals. Credits never expire.</li>
-      <li>Credits can cover up to 100% of a cleaning, including extras. They have no cash value.</li>
-    </ul></div>
-  -->
+  <div class="of"><h2>&#127873; Referral Rewards</h2>
+    <p><b>Get a gift for every referral!</b> Receive a surprise gift when your friend completes their first cleaning. They&rsquo;ll enjoy 15% OFF + a welcome gift on their first visit.</p>
+    <ul><li>Only for brand-new clients. One reward per new client or household.</li><li>No self-referrals or repeat orders under different names.</li></ul>
+    <p><a href="sms:+14242357405?&body=Hi!%20I%27d%20like%20my%20Harmony%20referral%20link.">Get My Code</a></p></div>
 
-  <div class="of"><h2>Every 10th Standard Cleaning is free</h2>
-    <ul><li>Residential homes, Standard Cleaning only.</li><li>Cleanings must be booked continuously: every week or every 2 weeks.</li><li>If your schedule is interrupted, the count starts over.</li></ul></div>
+  <div class="of"><h2>&#128151; Loyalty Rewards</h2>
+    <p><b>Every 5th cleaning comes with a gift!</b> Enjoy a special surprise every 5th visit with weekly or biweekly cleaning.</p>
+    <p><a href="/my-rewards">Check My Rewards</a></p></div>
+
+  <p style="font-size:14px;color:#6b6b66">Rewards may include complimentary microwave, air fryer, oven or refrigerator cleaning, or up to $60 in Harmony Credits. 1 Harmony Credit = $1 toward future cleanings.</p>
 
   <div class="of"><h2>Gift cards</h2>
     <p>Give the gift of a fresh home. <a href="/#gifts">See gift cards</a></p></div>
 
-  <a class="cta2" href="/#quote">Get a quote</a>
+  <a class="cta2" href="/#quote">Get a quote</a> &nbsp; <a class="of" style="border:0;padding:0;font-size:13px" href="/my-rewards">Check my rewards &rarr;</a>
 </div>
 <footer>
   <div class="fl-logo">Harmony <span>Cleaning</span></div>
   <p class="fl-sub">Professional Cleaning Services &middot; Los Angeles, CA</p>
-  <div class="fl-lnks"><a href="/">Home</a><a href="/#services">Services</a><a href="/#gifts">Gift Cards</a><a href="tel:+14242357405">(424) 235-7405</a></div>
+  <div class="fl-lnks"><a href="/">Home</a><a href="/#services">Services</a><a href="/#gifts">Gift Cards</a><a href="/my-rewards">My Rewards</a><a href="tel:+14242357405">(424) 235-7405</a></div>
 </footer>
 </body>
 </html>

@@ -2159,10 +2159,10 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   function build(){
     var ts=new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles',dateStyle:'full',timeStyle:'short'})+' (Los Angeles time)';
     var p=calc(),c=[],s=[],x=[],pr=[],sc=[],m=[];
-    var pr=p.promo;
+    var pm=p.promo;
     line(c,'Name',S.name.trim());line(c,'Phone',S.phone.trim());line(c,'Email',S.email.trim()||'Not provided');line(c,'Address',S.address.trim());
     line(c,'Preferred contact method',S.contact);line(c,'How they heard about us',S.heard);
-    if(S.promoApplied)line(c,'Promo code',S.promoApplied+(pr&&pr.amount>0?' \u2014 applied, \u2212'+fmt(pr.amount):' \u2014 entered but not applied ('+(pr&&pr.reason==='min'?'minimum order not met':'new-client discount was better')+')'));
+    if(S.promoApplied)line(c,'Promo code',S.promoApplied+(pm&&pm.amount>0?' \u2014 applied, \u2212'+fmt(pm.amount):' \u2014 entered but not applied ('+(pm&&pm.reason==='min'?'minimum order not met':'new-client discount was better')+')'));
     if(S.useRef)line(c,'Recommended by (Harmony Rewards)',S.refName+(S.refPhone?' — referral code '+S.refName+S.refPhone:' (no digits given — name only)'));
     line(c,'Consent to be contacted','Yes'+(S.contact==='Text message'?' (SMS consent given)':''));
     line(s,'Service',SVCNAME[eff()]+(S.svc==='home'?' (matched from home condition: '+S.cond+')':''));

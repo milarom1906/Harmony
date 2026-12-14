@@ -87,13 +87,11 @@
     h.innerHTML = '<div class="bar"><a class="logo" href="' + HOME + '" aria-label="Harmony Cleaning"><span class="ring"><img src="/pink/assets/img/logo-mark-ring2.png" alt="" width="36" height="36"></span><span class="wm"><b>HARMONY</b><small>CLEANING</small></span></a>' +
       '<nav class="nv" style="display:none"></nav><span class="sp"></span><a class="tel" href="tel:+14242357405">(424) 235-7405</a><a class="go" href="' + HOME + '#quote">Get My Quote</a></div>';
     if (nav) nav.parentNode.insertBefore(h, nav); else document.body.insertBefore(h, document.body.firstChild);
-    var links = document.querySelectorAll('a[href="/"],a[href="/#quote"],a[href="/#services"],a[href="/#gifts"],a[href="/#offers"]');
+    var links = document.querySelectorAll('a[href="/"],a[href="/#quote"],a[href="/#services"],a[href="/#gift"],a[href="/#offers"]');
     for (var i = 0; i < links.length; i++) {
       if (h.contains(links[i])) continue;
       links[i].setAttribute('href', links[i].getAttribute('href').replace(/^\//, HOME));
     }
-    var ofs = document.querySelectorAll('.of');
-    for (var j = 0; j < ofs.length; j++) { var hh = ofs[j].querySelector('h2'); if (hh && /gift cards/i.test(hh.textContent)) ofs[j].remove(); }
     var fl = document.querySelector('.fl-lnks');
     if (fl) {
       fl.innerHTML = '<a href="' + HOME + '">Home</a><a href="/pink/rewards.html">Offers &amp; Terms</a><a href="/pink/my-rewards.html">My Rewards</a><a href="tel:+14242357405">(424) 235-7405</a>';

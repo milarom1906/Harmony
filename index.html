@@ -975,12 +975,14 @@ div.qs-ex.on:not(.inc)>span{padding:14px 16px;justify-content:space-between;alig
         <p>New clients get 15% off their whole first order &mdash; every service and extra. It&rsquo;s applied automatically in your quote.</p>
         <ul><li>First order of a new client only</li><li>Cannot be combined with other offers</li></ul>
       </details>
+      <!-- REFERRALS HIDDEN (restore by removing this comment)
       <details><summary><span>Refer a friend &mdash; earn up to $50</span></summary>
         <p>Share your personal referral code (your first name + the last 4 digits of your phone, like Mila0897). When your friend books and completes their first cleaning, you earn a credit toward your own cleaning:</p>
         <div class="ofr-t"><span><b>$20</b> for a $120&ndash;199 first cleaning</span><span><b>$30</b> for $200&ndash;299</span><span><b>$40</b> for $300&ndash;399</span><span><b>$50</b> for $400+</span></div>
         <ul><li>New clients only. One reward per new client or household.</li><li>Credit is added after your friend&rsquo;s first cleaning is completed and paid. No limit on referrals; credits never expire.</li></ul>
         <p><a class="ofr-a" href="rewards">Full terms</a> &middot; <a class="ofr-a" href="#quote">Get a quote</a></p>
       </details>
+      -->
       <details><summary><span>Every 10th Standard Cleaning is free</span></summary>
         <ul><li>Residential homes only, Standard Cleaning only</li><li>Cleanings must be booked continuously &mdash; every week or every 2 weeks</li><li>If your schedule is interrupted, the count starts over</li></ul>
       </details>
@@ -1825,6 +1827,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   var DATE=[['specific','I have a specific date in mind'],['nextweek','Any day next week'],['first','First available appointment']];
   var TIMES=['Morning (8 AM–12 PM)','Afternoon (12 PM–5 PM)','Evening (after 5 PM)','Any time'];
   var CONTACT=['Text message','Phone call','Email'];
+  var REF_ON=false; /* set to true to bring back the referral program */
   var HEARD=['Google','Instagram','Facebook','Nextdoor','Thumbtack','TaskRabbit','Friend / referral','Other'];
   var SVCNAME={home:'Home Cleaning',standard:'Standard Cleaning',deep:'Deep Cleaning',move:'Move In / Out Cleaning',airbnb:'Airbnb Turnover',office:'Office Cleaning',organizing:'Home Organizing',other:'Something Else'};
 
@@ -1896,7 +1899,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     case 'svc':
       b+='<h2>What can we help you with?</h2><p class="qs-sub">Pick a service to see your price in a minute.</p>';
       b+='<div class="qs-opts one">'+SVCS.map(function(o){return '<button type="button" class="qs-opt has-img" data-k="svc" data-v="'+o[0]+'" aria-pressed="'+(S.svc===o[0])+'">'+img(o[0])+'<span><b>'+o[1]+'</b><small>'+o[2]+'</small></span></button>'}).join('')+'</div><div class="qs-note">Need something else? Call or text <a href="tel:+14242357405">(424) 235-7405</a>.</div>'+err();
-      b+='<details class="qs-offers"><summary>Offers &amp; rewards</summary><ul><li><b>15% off</b> your first cleaning &mdash; every service and extra, applied automatically.</li><li><b>Refer a friend</b> &mdash; earn up to $50 in credit for each friend.</li><li><b>Every 10th Standard Cleaning is free</b> for weekly &amp; bi-weekly clients.</li><li><a href="#gifts">Gift cards</a> &middot; <a href="rewards">Rewards details</a></li></ul></details>';
+      b+='<details class="qs-offers"><summary>Offers &amp; rewards</summary><ul><li><b>15% off</b> your first cleaning &mdash; every service and extra, applied automatically.</li>'+(REF_ON?'<li><b>Refer a friend</b> &mdash; earn up to $50 in credit for each friend.</li>':'')+'<li><b>Every 10th Standard Cleaning is free</b> for weekly &amp; bi-weekly clients.</li><li><a href="#gifts">Gift cards</a> &middot; <a href="rewards">Rewards details</a></li></ul></details>';
       break;
     case 'home':
       b+='<h2>Tell us about your space</h2><p class="qs-sub">Your price updates as you go.</p>';
@@ -2003,7 +2006,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
          '<div class="qs-er qs-tot"><span>Your first cleaning</span><b>'+(p.from?'from ':'')+fmt(p.total)+'</b></div></div>';
       h+='<p class="qs-fine" style="text-align:left">'+(p.from?'Starting price: we\'ll confirm the exact total once we know your home\'s size. ':'')+'Estimate based on what you told us. Final price is confirmed before your cleaning. Discount applies to your first cleaning only.</p>';
     }
-    if(!p.custom)h+='<details class="qs-more"'+(S.promo||S.promoMsg?' open':'')+'><summary>+ Have a promo or referral code?</summary><div class="qs-prow"><input type="text" id="qs-promo" data-f="promo" autocomplete="off" autocapitalize="off" placeholder="Enter code" value="'+esc(S.promo)+'"><button type="button" class="qs-apply" data-a="promo">Apply</button></div><div id="qs-pmsg">'+promoResultHtml(p)+'</div></details>';
+    if(!p.custom)h+='<details class="qs-more"'+(S.promo||S.promoMsg?' open':'')+'><summary>+ Have a promo code?</summary><div class="qs-prow"><input type="text" id="qs-promo" data-f="promo" autocomplete="off" autocapitalize="off" placeholder="Enter code" value="'+esc(S.promo)+'"><button type="button" class="qs-apply" data-a="promo">Apply</button></div><div id="qs-pmsg">'+promoResultHtml(p)+'</div></details>';
     return h+'<div class="qs-act"><button type="button" class="qs-btn" data-a="cont">Choose my date</button></div>';
   }
 
@@ -2050,7 +2053,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
       if(discExpired(d)){S.promoMsg='<div class="qs-note qs-bad">This code has expired.</div>';return}
       S.promoApplied=String(d.code).toUpperCase();S.promoMsg='';return;
     }
-    if(refOk(v)){var f=parseRef(v);S.useRef=true;S.refName=f.n;S.refPhone=f.d;S.promoMsg='<div class="qs-note qs-ok">\u2713 Referral from <b>'+esc(f.n)+'</b> \u2014 thank you! They\'ll receive a thank-you credit from us.</div>';return}
+    if(REF_ON&&refOk(v)){var f=parseRef(v);S.useRef=true;S.refName=f.n;S.refPhone=f.d;S.promoMsg='<div class="qs-note qs-ok">\u2713 Referral from <b>'+esc(f.n)+'</b> \u2014 thank you! They\'ll receive a thank-you credit from us.</div>';return}
     S.promoMsg='<div class="qs-note qs-bad">This code doesn\'t exist. Please check the spelling.</div>';
   }
   function promoResultHtml(p){
@@ -2131,8 +2134,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   function thanks(){
     var c=myCode(), h='<div class="qs"><div class="qs-done"><div class="ck">✓</div><h2>Thank you! Your request is in.</h2><p>We\'ve received your cleaning details. Our team will review them and contact you with your personalized quote.</p>';
     h+='<p style="color:#9A7B2E;font-weight:500">✦ Your 15% new-client discount will be applied to your first cleaning.</p>';
-    if(S.useRef&&S.refName.trim()) h+='<div class="qs-gotcredit">🎁 You also gave <b>'+esc(S.refName.trim())+'</b> a thank-you credit of up to $50 toward their next cleaning. We\'ll add it once your first cleaning is completed. Thank you!</div>';
-    if(c){
+    if(REF_ON&&S.useRef&&S.refName.trim()) h+='<div class="qs-gotcredit">🎁 You also gave <b>'+esc(S.refName.trim())+'</b> a thank-you credit of up to $50 toward their next cleaning. We\'ll add it once your first cleaning is completed. Thank you!</div>';
+    if(REF_ON&&c){
       h+='<div class="qs-share"><h3>Love Harmony? Share it.</h3><p style="text-align:center;margin-top:0">Earn up to $50 in credit for each friend you refer.</p><div style="text-align:center"><div class="qs-code">'+esc(c.n+c.d)+'</div><p style="text-align:center;font-size:12px;margin:0">Your personal referral code</p></div>'+
         '<div class="qs-msg">'+esc(shareText(c))+'</div><div class="qs-act" style="margin-top:8px"><button type="button" class="qs-btn" id="qs-share">Share with a friend</button></div><p style="text-align:center;font-size:11.5px;color:var(--gray);margin-bottom:0"><a href="rewards" style="color:var(--gray)">Harmony Rewards terms</a></p></div>';
     }

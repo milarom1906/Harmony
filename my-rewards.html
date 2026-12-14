@@ -71,6 +71,10 @@ footer{background:#1E1C1A;padding:44px 40px;text-align:center}
 .gf b{display:block;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;margin-bottom:4px}
 .gf .sub{margin-bottom:10px}
 .gf a{display:inline-block;padding:11px 20px;background:var(--gold);color:var(--char);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.gf button{display:inline-block;margin:4px 4px 0;padding:11px 20px;background:var(--gold);color:var(--char);border:1px solid var(--gold);font:inherit;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.gf button.sec{background:transparent}
+.gf button[disabled]{opacity:.6;cursor:default}
+.gf .ask{margin:2px 0 10px;font-weight:600}
 </style>
 <script src="config.js"></script>
 <script src="theme.js"></script>
@@ -139,11 +143,24 @@ footer{background:#1E1C1A;padding:44px 40px;text-align:center}
       (d.gifts||[]).forEach(function(g){
         var u='my-gift.html?t='+encodeURIComponent(g.token);
         if(g.state==='unopened')gh+='<div class="gf"><b>\uD83C\uDF81 You have a gift waiting!</b><div class="sub">Open one of three gift boxes.</div><a href="'+u+'">Open my gift</a></div>';
-        else gh+='<div class="gf"><b>\uD83C\uDF81 Your gift: '+esc(g.text||'')+'</b><div class="sub">Tell us when you book and we\'ll add it to your cleaning'+(g.credits?', or exchange it for '+(+g.credits)+' Harmony Credits':'')+'.</div><a href="'+u+'">View my gift</a></div>';
+        else gh+='<div class="gf" data-t="'+esc(g.token)+'" data-c="'+(+g.credits||0)+'" data-x="'+esc(g.text||'')+'"><b>\uD83C\uDF81 Your gift: '+esc(g.text||'')+'</b><div class="sub">Tell us when you book and we\'ll add it to your cleaning at no charge.</div><div class="act">'+(g.credits?'<button type="button" class="gx">Exchange for '+(+g.credits)+' Harmony Credits</button>':'')+'</div></div>';
       });
       $('gf').innerHTML=gh;
       $('r').classList.remove('hide');
     }).catch(function(){if(done)return;done=true;clearTimeout(t);say('Something went wrong. Please try again or text us at (424) 235-7405.',true)});
+  });
+  /* exchange a gift for credits: always asks to confirm first */
+  $('gf').addEventListener('click',function(e){
+    var card=e.target.closest('.gf');if(!card||!card.dataset.t)return;var act=card.querySelector('.act'),c=+card.dataset.c;
+    if(e.target.closest('.gx')){
+      act.innerHTML='<div class="ask">Exchange '+esc(card.dataset.x)+' for '+c+' Harmony Credits? This can\'t be undone.</div><button type="button" class="yes">Yes, exchange</button><button type="button" class="sec no">Keep my gift</button>';return}
+    if(e.target.closest('.no')){act.innerHTML='<button type="button" class="gx">Exchange for '+c+' Harmony Credits</button>';return}
+    if(e.target.closest('.yes')){
+      var y=e.target.closest('.yes');if(y.disabled)return;y.disabled=true;y.textContent='Exchanging\u2026';
+      fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'exchange',t:card.dataset.t})}).then(function(r){return r.json()}).then(function(n){
+        if(n&&n.ok){card.innerHTML='<b>\u2728 Done!</b><div class="sub">'+c+' Harmony Credits were added to your balance. We\'ll apply them to your next cleaning.</div>';$('bal').textContent=money((+($('bal').textContent.replace(/[^0-9.]/g,''))||0)+c)}
+        else{y.disabled=false;y.textContent='Yes, exchange';act.insertAdjacentHTML('afterbegin','<div class="ask">Something went wrong. Please try again or text us at (424) 235-7405.</div>')}
+      }).catch(function(){y.disabled=false;y.textContent='Yes, exchange'})}
   });
 })();
 </script>

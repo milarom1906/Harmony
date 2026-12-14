@@ -1,2 +1,2 @@
-/* Paste the Google Apps Script web-app address between the quotes. Used by the rewards, gift and gift-generator pages. */
-window.HARMONY_API='';
+/* Google Apps Script web-app address (rewards, gifts, website photo gallery). */
+window.HARMONY_API='https://script.google.com/macros/s/AKfycbwNx9VjF5j4ST-GTdteJ7UMb58rQkLIkdjTOdDp5RXPkrus6oa1bKftG86hwXG-AuKUUA/exec';

@@ -48,7 +48,7 @@
       for(var bd=beds+1;bd<=c.bedrooms;bd++){var alt=calc(bd);if(alt!=null&&alt<best)best=alt}
       var name={standard:'Standard Cleaning',deep:'Deep Cleaning',move:'Move In / Out Cleaning',airbnb:'Airbnb Turnover'}[svc];
       line(name+' · '+(beds===0?'Studio':beds+' bed')+' / '+baths+' bath',best);
-      if(svc==='deep'&&s.heavy&&cfg.heavy_percent){line('Heavy buildup surcharge',money(best*cfg.heavy_percent/100),'extra')}
+      if(svc==='deep'&&s.heavy&&cfg.heavy_percent){line('Heavy buildup surcharge',Math.round(best*cfg.heavy_percent/100/5)*5,'extra')}
       if(svc==='airbnb')out.included.push('Laundry');
     }
     var ex=cfg.extras;

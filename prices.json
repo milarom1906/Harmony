@@ -14,78 +14,78 @@
       "1/1": {
         "sqft": 800,
         "standard": 170,
-        "deep": 240,
-        "move": 280
+        "deep": 250,
+        "move": 290
       },
       "2/1": {
         "sqft": 1000,
-        "standard": 195,
-        "deep": 280,
-        "move": 320
+        "standard": 200,
+        "deep": 290,
+        "move": 330
       },
       "2/2": {
         "sqft": 1300,
         "standard": 210,
-        "deep": 320,
-        "move": 370
+        "deep": 340,
+        "move": 390
       },
       "3/2": {
         "sqft": 1700,
-        "standard": 260,
-        "deep": 390,
-        "move": 450
+        "standard": 270,
+        "deep": 420,
+        "move": 470
       },
       "3/3": {
         "sqft": 2000,
-        "standard": 300,
-        "deep": 440,
-        "move": 510
+        "standard": 310,
+        "deep": 470,
+        "move": 530
       },
       "4/2": {
         "sqft": 2200,
-        "standard": 330,
-        "deep": 470,
-        "move": 550
+        "standard": 340,
+        "deep": 500,
+        "move": 580
       },
       "4/3": {
         "sqft": 2600,
-        "standard": 350,
-        "deep": 520,
-        "move": 610
+        "standard": 360,
+        "deep": 550,
+        "move": 640
       },
       "4/4": {
         "sqft": 3000,
-        "standard": 390,
-        "deep": 570,
-        "move": 670
+        "standard": 400,
+        "deep": 600,
+        "move": 700
       },
       "5/3": {
         "sqft": 3300,
-        "standard": 430,
-        "deep": 610,
-        "move": 720
+        "standard": 440,
+        "deep": 650,
+        "move": 760
       },
       "5/4": {
         "sqft": 3700,
-        "standard": 470,
-        "deep": 670,
-        "move": 790
+        "standard": 480,
+        "deep": 710,
+        "move": 830
       },
       "5/5": {
         "sqft": 4000,
-        "standard": 510,
-        "deep": 730,
-        "move": 860
+        "standard": 520,
+        "deep": 770,
+        "move": 900
       }
     },
     "extra_bath": {
       "standard": 30,
       "deep": 40,
-      "move": 45
+      "move": 50
     },
     "sqft_per_100": {
       "standard": 10,
-      "deep": 13,
+      "deep": 15,
       "move": 15
     }
   },
@@ -97,7 +97,7 @@
       },
       "1/1": {
         "sqft": 800,
-        "price": 195
+        "price": 200
       },
       "2/1": {
         "sqft": 1000,
@@ -105,42 +105,42 @@
       },
       "2/2": {
         "sqft": 1300,
-        "price": 255
+        "price": 260
       },
       "3/2": {
         "sqft": 1700,
-        "price": 315
+        "price": 320
       },
       "3/3": {
         "sqft": 2000,
-        "price": 355
+        "price": 360
       },
       "4/2": {
         "sqft": 2200,
-        "price": 380
+        "price": 390
       },
       "4/3": {
         "sqft": 2600,
-        "price": 420
+        "price": 430
       },
       "4/4": {
         "sqft": 3000,
-        "price": 460
+        "price": 470
       },
       "5/3": {
         "sqft": 3300,
-        "price": 490
+        "price": 500
       },
       "5/4": {
         "sqft": 3700,
-        "price": 530
+        "price": 540
       },
       "5/5": {
         "sqft": 4000,
-        "price": 570
+        "price": 580
       }
     },
-    "extra_bath": 35,
+    "extra_bath": 40,
     "sqft_per_100": 10,
     "includes": [
       "laundry"
@@ -267,10 +267,22 @@
       "unit": "window",
       "qty": true
     },
+    "window_large": {
+      "label": "Large window, inside (floor-to-ceiling / picture)",
+      "price": 15,
+      "unit": "window",
+      "qty": true
+    },
+    "balcony_door": {
+      "label": "Balcony / sliding glass door, inside only",
+      "price": 20,
+      "unit": "door",
+      "qty": true
+    },
     "blinds": {
       "label": "Blinds",
       "price": 20,
-      "unit": "set",
+      "unit": "window",
       "qty": true
     },
     "organizing": {
@@ -289,5 +301,5 @@
     "title": "Clutter pickup",
     "desc": "We'll gather loose items into baskets."
   },
-  "heavy_percent": 30
+  "heavy_percent": 25
 }

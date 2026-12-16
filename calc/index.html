@@ -4,20 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Harmony price calculator (internal)</title>
-<style>
-/* ============================ PASSWORD ============================
-   Change the password here (the line below), then upload this file again. */
-</style>
+<title>Harmony manager calculator (internal)</title>
 <script>
+/* ============================ PASSWORD ============================
+   Change the password here, then upload this file again. */
 var CALC_PASSWORD = 'harmony-calc';
 </script>
+<script src="/config.js"></script>
 <style>
 :root{--green:#0D3D31;--green2:#185746;--pink:#E94F73;--dpink:#C93A62;--blush:#F3D4DB;--bg:#F5EFF0;--ink:#16302a;--mute:#5b6f68;--line:#e3d3d8}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Schibsted Grotesk",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
 .hide{display:none!important}
-/* login */
 #lg{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:#fbeff1;z-index:10}
 #lg form{background:#fff;border-radius:24px;padding:32px 26px;max-width:340px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(233,79,115,.18)}
 #lg b{display:block;font-size:13px;letter-spacing:.2em;margin-bottom:6px;color:var(--green)}
@@ -25,18 +23,18 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Schibste
 #lg input{width:100%;font-size:18px;text-align:center;letter-spacing:.2em;padding:13px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:12px}
 #lg button{width:100%;font-weight:600;font-size:16px;font-family:inherit;padding:14px;border:0;border-radius:999px;background:var(--pink);color:#fff;cursor:pointer}
 #lg i{display:block;min-height:18px;margin-top:10px;font-style:normal;font-size:13px;color:#c0392b}
-/* page */
 header{background:var(--green);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 header h1{margin:0;font-size:18px;letter-spacing:.02em}header h1 span{color:var(--blush)}
 header small{opacity:.8}
-main{max-width:1060px;margin:0 auto;padding:18px 16px 60px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}#res{position:sticky;top:14px}}
-.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 8px 30px -18px rgba(13,61,49,.35)}
+main{max-width:1060px;margin:0 auto;padding:18px 16px 110px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;padding-bottom:60px}#res{position:sticky;top:14px}#bar{display:none!important}}
+.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 8px 30px -18px rgba(13,61,49,.35);margin-bottom:18px}
 .card h2{margin:0 0 12px;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--green2)}
-.row{display:grid;gap:12px;margin-bottom:14px}
+.row{display:grid;gap:12px;margin-bottom:14px}.row:last-child{margin-bottom:0}
 .row.two{grid-template-columns:1fr 1fr}.row.three{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:520px){.row.three{grid-template-columns:1fr 1fr}.row.two{grid-template-columns:1fr}}
 label.l{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
-select,input[type=number]{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+select,input[type=number],input[type=text],input[type=tel],input[type=date]{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg button{font-weight:600;font-size:15px;font-family:inherit;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
@@ -48,9 +46,8 @@ select,input[type=number]{width:100%;font:inherit;padding:11px 12px;border:1.5px
 .ex .it label{flex:1;display:flex;align-items:center;gap:10px;cursor:pointer}
 .ex input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink)}
 .ex .pr{color:var(--mute);font-size:14px;white-space:nowrap}
-.ex .qty{width:76px}
+.ex .qty{width:76px;padding:8px 10px}
 .ex .tag{font-size:12px;color:var(--green2);font-weight:600}
-/* result */
 .big{font-size:44px;font-weight:700;color:var(--dpink);letter-spacing:-.02em;line-height:1}
 .lines{margin:6px 0 10px;padding:0;list-style:none}
 .lines li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
@@ -59,12 +56,24 @@ select,input[type=number]{width:100%;font:inherit;padding:11px 12px;border:1.5px
 .tot.reg b{font-size:20px}.tot.reg span,.tot.dis span{color:var(--mute)}
 .tot.dis b{color:var(--green2);font-size:20px}
 .fin{background:var(--green);color:#fff;border-radius:16px;padding:16px 18px;margin-top:10px}
-.fin small{display:block;opacity:.8}
-.fin .big{color:#fff}
+.fin small{display:block;opacity:.8}.fin .big{color:#fff}
 .note{font-size:13px;color:var(--mute);margin:8px 0 0}
 .warn{background:#FFF4E0;border:1px solid #F1D49A;color:#6b4a00;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
-.btn{font-weight:600;font-size:15px;font-family:inherit;padding:11px 18px;border-radius:999px;border:1.5px solid var(--green);background:#fff;color:var(--green);cursor:pointer;margin-top:12px}
+.btn{font-weight:600;font-size:15px;font-family:inherit;padding:12px 18px;border-radius:999px;border:1.5px solid var(--green);background:#fff;color:var(--green);cursor:pointer}
 .btn:hover{background:var(--green);color:#fff}
+.btn.main{background:var(--pink);border-color:var(--pink);color:#fff;width:100%;font-size:17px;padding:15px}
+.btn.main:hover{background:var(--dpink);border-color:var(--dpink)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#lnk{margin-top:14px;padding:14px;border-radius:14px;background:#FDEFF3;border:1.5px solid var(--blush)}
+#lnk .u{font-size:12px;word-break:break-all;color:var(--green2);margin:8px 0 10px;max-height:84px;overflow:auto;background:#fff;padding:8px 10px;border-radius:10px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:5;box-shadow:0 -8px 24px -14px rgba(13,61,49,.3)}
+#bar small{color:var(--mute);display:block;font-size:12px}#bar b{font-size:24px;color:var(--dpink)}
+#hist .h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px dashed var(--line)}
+#hist .h b{display:block}#hist .h small{color:var(--mute)}
+#hist .h .a{display:flex;gap:6px;align-items:center}
+#hist .h button{font-size:13px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-family:inherit}
+#hist .h .pc{font-weight:700;color:var(--dpink);margin-right:6px}
+.ov{display:flex;gap:10px;align-items:center}.ov input{max-width:140px}
 </style>
 </head>
 <body>
@@ -72,7 +81,7 @@ select,input[type=number]{width:100%;font:inherit;padding:11px 12px;border:1.5px
 <div id="lg">
   <form id="lgf" autocomplete="off">
     <b>HARMONY CLEANING</b>
-    <p>Internal price calculator.<br>Enter the password.</p>
+    <p>Internal calculator.<br>Enter the password.</p>
     <input id="lgp" type="password" placeholder="Password" aria-label="Password" autofocus>
     <button type="submit">Open</button>
     <i id="lge"></i>
@@ -80,24 +89,25 @@ select,input[type=number]{width:100%;font:inherit;padding:11px 12px;border:1.5px
 </div>
 
 <div id="app" class="hide">
-<header><h1>Harmony <span>price calculator</span></h1><small>internal · not for clients</small></header>
+<header><h1>Harmony <span>manager calculator</span></h1><small>internal · not for clients</small></header>
 <main>
   <div>
     <section class="card">
       <h2>Client</h2>
-      <div class="seg p" id="firstSeg">
-        <button type="button" data-v="1" aria-pressed="true">First time with us (−15%)</button>
-        <button type="button" data-v="0" aria-pressed="false">Ordered before (regular price)</button>
+      <div class="seg p" id="firstSeg"></div>
+      <div class="row two" style="margin-top:14px">
+        <div><label class="l" for="cname">Name</label><input id="cname" type="text" placeholder="Client name" autocomplete="off"></div>
+        <div><label class="l" for="cphone">Phone</label><input id="cphone" type="tel" placeholder="(xxx) xxx-xxxx" autocomplete="off"></div>
       </div>
     </section>
 
-    <section class="card" style="margin-top:18px">
+    <section class="card">
       <h2>Service</h2>
       <div class="seg" id="svcSeg"></div>
-      <label class="l hide" id="heavyW" style="margin-top:12px"><input type="checkbox" id="heavy"> Heavy build-up (+<span id="heavyP">30</span>%)</label>
+      <label class="l hide" id="heavyW" style="margin-top:12px"><input type="checkbox" id="heavy"> Heavy build-up (+<span id="heavyP">25</span>%)</label>
     </section>
 
-    <section class="card" style="margin-top:18px" id="resBox">
+    <section class="card" id="resBox">
       <h2>Home</h2>
       <div class="row three">
         <div><label class="l" for="beds">Bedrooms</label><select id="beds"></select></div>
@@ -106,7 +116,7 @@ select,input[type=number]{width:100%;font:inherit;padding:11px 12px;border:1.5px
       </div>
     </section>
 
-    <section class="card hide" style="margin-top:18px" id="offBox">
+    <section class="card hide" id="offBox">
       <h2>Office</h2>
       <div class="row two">
         <div><label class="l" for="olv">Type of cleaning</label><select id="olv"><option value="standard">Standard</option><option value="deep">Deep</option></select></div>
@@ -114,61 +124,104 @@ select,input[type=number]{width:100%;font:inherit;padding:11px 12px;border:1.5px
       </div>
     </section>
 
-    <section class="card hide" style="margin-top:18px" id="orgBox">
+    <section class="card hide" id="orgBox">
       <h2>Organizing</h2>
       <div class="row"><div><label class="l" for="ohr">Hours (min. 3)</label><input id="ohr" type="number" min="3" max="12" value="3"></div></div>
     </section>
 
-    <section class="card" style="margin-top:18px" id="exBox">
-      <h2>Extras</h2>
+    <section class="card" id="exBox">
+      <h2>Extras <small style="text-transform:none;letter-spacing:0;color:var(--mute);font-weight:400">· inside the home only</small></h2>
       <div class="ex" id="exl"></div>
+    </section>
+
+    <section class="card">
+      <h2>Booking</h2>
+      <div class="row two">
+        <div><label class="l" for="bdate">Date</label><input id="bdate" type="date"></div>
+        <div><label class="l" for="btime">Time</label><input id="btime" type="text" list="times" placeholder="e.g. 10:00 AM" autocomplete="off"><datalist id="times"></datalist></div>
+      </div>
+      <div class="row"><div><label class="l" for="baddr">Address <span style="color:var(--mute)">(leave blank if the client will enter it)</span></label><input id="baddr" type="text" placeholder="Street, city, ZIP" autocomplete="off"></div></div>
+    </section>
+
+    <section class="card">
+      <h2>Confirmation link</h2>
+      <div class="row two">
+        <div><label class="l">Page style for the client</label><div class="seg p" id="styleSeg"></div></div>
+        <div><label class="l" for="ovr">Different final price? (optional)</label><div class="ov"><span>$</span><input id="ovr" type="number" min="0" step="1" placeholder="auto"></div></div>
+      </div>
+      <button class="btn main" id="gen" type="button">Generate confirmation link</button>
+      <div id="lnk" class="hide">
+        <b>Link for the client</b>
+        <div class="u" id="lnkU"></div>
+        <div class="acts">
+          <button class="btn" id="lcopy" type="button">Copy link</button>
+          <button class="btn" id="lsms" type="button">Send by SMS</button>
+          <button class="btn" id="lshort" type="button">Shorten</button>
+          <button class="btn" id="lopen" type="button">Preview</button>
+        </div>
+      </div>
+      <div class="acts"><button class="btn" id="reset" type="button">New client (clear all)</button></div>
+    </section>
+
+    <section class="card">
+      <h2>Recent links</h2>
+      <div id="hist"></div>
     </section>
   </div>
 
   <aside id="res" class="card">
     <h2>Price</h2>
     <div id="out"></div>
-    <button class="btn" id="copy" type="button">Copy summary</button>
+    <button class="btn" id="copy" type="button" style="margin-top:12px">Copy summary</button>
   </aside>
 </main>
+<div id="bar"><div><small id="barL">Total</small><b id="barV">—</b></div><button class="btn" id="barB" type="button">Details</button></div>
 </div>
 
 <script src="/pricing.js"></script>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  /* ---- password gate ---- */
-  function unlock(){$('lg').classList.add('hide');$('app').classList.remove('hide')}
-  try{if(sessionStorage.getItem('harmonyCalc')==='1')unlock()}catch(e){}
+  function unlock(){$('lg').classList.add('hide');$('app').classList.remove('hide');renderHist()}
+  try{if(sessionStorage.getItem('harmonyCalc')==='1')setTimeout(function(){if(window.__ready)unlock();else window.__unlock=unlock},0)}catch(e){}
   $('lgf').addEventListener('submit',function(e){e.preventDefault();
     if($('lgp').value===CALC_PASSWORD){try{sessionStorage.setItem('harmonyCalc','1')}catch(x){}unlock()}
     else{$('lge').textContent='Wrong password';$('lgp').value='';$('lgp').focus()}});
 
-  /* ---- calculator ---- */
-  var CFG=null,S={first:1,svc:'standard',heavy:false,beds:'2',baths:'2',sqft:'unsure',olv:'standard',osz:'1000',hrs:3,ex:{},clutter:false};
+  var CFG=null,S={first:1,svc:'standard',heavy:false,beds:'2',baths:'2',sqft:'unsure',olv:'standard',osz:'1000',hrs:3,ex:{},clutter:false,style:null};
   var SVC=[['standard','Standard'],['deep','Deep'],['move','Move-In / Out'],['airbnb','Airbnb turnover'],['office','Office'],['organizing','Organizing']];
+  var LINKSVC={standard:'standard',deep:'deep',move:'move',airbnb:'airbnb',office:'office',organizing:'organization'};
+  var SVCNAME={standard:'Standard',deep:'Deep',move:'Move-In/Out',airbnb:'Airbnb',office:'Office',organization:'Organizing'};
   var fmt=function(n){n=Math.round(n*100)/100;return '$'+n.toLocaleString('en-US',{minimumFractionDigits:(n%1?2:0),maximumFractionDigits:2})};
+  var num=function(n){n=Math.round(n*100)/100;return n%1?n.toFixed(2):String(n)};
   var isRes=function(){return ['standard','deep','move','airbnb'].indexOf(S.svc)>-1};
+  var LAST='',O=null,OVR=null;
 
   function seg(el,items,cur,cb){el.innerHTML=items.map(function(a){return '<button type="button" data-v="'+a[0]+'" aria-pressed="'+(String(cur)===String(a[0]))+'">'+a[1]+'</button>'}).join('');
     el.onclick=function(e){var b=e.target.closest('button');if(!b)return;cb(b.dataset.v);Array.prototype.forEach.call(el.children,function(x){x.setAttribute('aria-pressed',x===b)})}}
-
   function opts(sel,list,cur){sel.innerHTML=list.map(function(a){return '<option value="'+a[0]+'"'+(String(a[0])===String(cur)?' selected':'')+'>'+a[1]+'</option>'}).join('')}
 
   function build(){
     seg($('firstSeg'),[[1,'First time with us (−15%)'],[0,'Ordered before (regular price)']],S.first,function(v){S.first=+v;calc()});
     seg($('svcSeg'),SVC,S.svc,function(v){S.svc=v;if(v==='office'||v==='organizing'){S.ex={};S.clutter=false}layout();calc()});
+    var def=(window.HARMONY_THEME==='pink')?'pink':'beige';
+    try{S.style=localStorage.getItem('hc_confirm_style')||def}catch(e){S.style=def}
+    seg($('styleSeg'),[['pink','Pink (new site)'],['beige','Beige (current site)']],S.style,function(v){S.style=v;try{localStorage.setItem('hc_confirm_style',v)}catch(e){}});
     opts($('beds'),[[0,'Studio'],[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6+ (custom)']],S.beds);
     opts($('baths'),[[1,'1'],[1.5,'1.5'],[2,'2'],[2.5,'2.5'],[3,'3'],[3.5,'3.5'],[4,'4'],[5,'5'],[6,'6+ (custom)']],S.baths);
     var sq=[['unsure','Not sure (starting price)']].concat(CFG.sqft_buckets.map(function(b){return [b.id,b.label]})).concat([['over','Over 4,000 (custom quote)']]);
     opts($('sqft'),sq,S.sqft);
-    var sz=CFG.office.sizes.map(function(x){return [x,'Up to '+x.toLocaleString()]}).concat([['over','Over '+CFG.office.sizes[CFG.office.sizes.length-1].toLocaleString()+' (custom quote)']]);
+    var sizes=CFG.office.sizes,sz=sizes.map(function(x){return [x,'Up to '+x.toLocaleString()]}).concat([['over','Over '+sizes[sizes.length-1].toLocaleString()+' (custom quote)']]);
     opts($('osz'),sz,S.osz);
     $('heavyP').textContent=CFG.heavy_percent||30;
+    var t=[];for(var h=8;h<=18;h++)['00','30'].forEach(function(m){if(h===18&&m==='30')return;t.push((h>12?h-12:h)+':'+m+' '+(h>=12?'PM':'AM'))});
+    $('times').innerHTML=t.map(function(x){return '<option value="'+x+'">'}).join('');
+    var d=new Date(),iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');$('bdate').min=iso;
     ['beds','baths','sqft','olv','osz'].forEach(function(id){$(id).addEventListener('change',function(){S[id]=$(id).value;calc()})});
     $('heavy').addEventListener('change',function(){S.heavy=$('heavy').checked;calc()});
     $('ohr').addEventListener('input',function(){S.hrs=+$('ohr').value||3;calc()});
-    layout();calc();
+    $('ovr').addEventListener('input',calc);
+    layout();calc();window.__ready=1;if(window.__unlock)window.__unlock();
   }
 
   function layout(){
@@ -184,8 +237,7 @@ select,input[type=number]{width:100%;font:inherit;padding:11px 12px;border:1.5px
   function renderEx(){
     var h='',ex=CFG.extras,svc=S.svc;
     Object.keys(ex).forEach(function(k){
-      if(k==='organizing')return;
-      if(svc==='office')return;
+      if(k==='organizing'||svc==='office')return;
       var e=ex[k],inc=e.included_in&&e.included_in.indexOf(svc)>-1,on=!!S.ex[k];
       var pr=e.from?'from '+fmt(e.price):fmt(e.price)+(e.unit&&e.unit!=='each'?' / '+e.unit:'');
       if(inc){h+='<div class="it inc"><label><span>✓</span><span>'+e.label+'</span></label><span class="tag">included · empty home</span></div>';return}
@@ -206,25 +258,27 @@ select,input[type=number]{width:100%;font:inherit;padding:11px 12px;border:1.5px
   });
   $('exl').addEventListener('input',function(e){if(e.target.classList.contains('qty')){var it=e.target.closest('.it'),k=it.dataset.k;if(S.ex[k]){S.ex[k]=Math.max(CFG.extras[k].min_qty||1,+e.target.value||1);calc()}}});
 
-  var LAST='';
   function calc(){
-    var o,first=!!S.first,pct=CFG.first_clean_discount_percent||15,svc=S.svc,html='',txt=[];
+    var first=!!S.first,pct=CFG.first_clean_discount_percent||15,svc=S.svc,o,html='',txt=[];
     if(svc==='organizing'){
       var e=CFG.extras.organizing,h=Math.max(e.min_qty||3,S.hrs),sub=h*e.price,d=first?Math.round(sub*pct)/100:0;
       o={lines:[{label:'Home organizing × '+h+' hours',amount:sub}],subtotal:sub,discount:d,total:sub-d,custom:false,from:false,included:[]};
     }else{
       o=Harmony.price(CFG,{service:svc,heavy:S.heavy,beds:+S.beds,baths:+S.baths,sqft:S.sqft,officeLevel:S.olv,officeSqft:S.osz==='over'?'over':+S.osz,extras:S.ex,clutter:S.clutter?'pickup':'',first:first});
     }
+    O=o;
+    var ovv=$('ovr').value;OVR=(ovv!==''&&+ovv>=0)?+ovv:null;
     if(o.custom){
       html='<div class="warn"><b>Custom quote.</b> '+(o.reasons[0]||'Price this one individually.')+'</div>';
-      $('out').innerHTML=html;LAST='Custom quote: '+(o.reasons[0]||'');return;
+      $('out').innerHTML=html;LAST='Custom quote: '+(o.reasons[0]||'');bar('Custom quote','—');return;
     }
     html+='<ul class="lines">'+o.lines.map(function(l){return '<li><span>'+l.label+'</span><span>'+fmt(l.amount)+'</span></li>'}).join('')+'</ul>';
     var pre=o.from?'from ':'';
     html+='<div class="tot reg"><span>Regular price</span><b>'+pre+fmt(o.subtotal)+'</b></div>';
     if(first){html+='<div class="tot dis"><span>First cleaning −'+pct+'%</span><b>−'+fmt(o.discount)+'</b></div>'}
     else{html+='<div class="tot dis"><span>No discount (returning client)</span><b>—</b></div>'}
-    html+='<div class="fin"><small>'+(first?'Total for the first cleaning':'Total')+'</small><div class="big">'+pre+fmt(o.total)+'</div></div>';
+    var shown=OVR!=null?fmt(OVR):pre+fmt(o.total);
+    html+='<div class="fin"><small>'+(OVR!=null?'Final price (set by you)':first?'Total for the first cleaning':'Total')+'</small><div class="big">'+shown+'</div></div>';
     if(o.included&&o.included.length)html+='<p class="note">Included in the price: '+o.included.join(', ')+'.</p>';
     if(isRes()&&S.sqft==='unsure')html+='<p class="note">Square footage not chosen, so this is the starting price.</p>';
     if(S.ex.shelves&&!(CFG.extras.shelves.included_in||[]).includes(svc))html+='<p class="note">Shelves inside: “from $30”, the final price depends on the number of shelves (priced from photos).</p>';
@@ -233,11 +287,85 @@ select,input[type=number]{width:100%;font:inherit;padding:11px 12px;border:1.5px
     o.lines.forEach(function(l){txt.push(l.label+': '+fmt(l.amount))});
     txt.push('Regular price: '+pre+fmt(o.subtotal));
     txt.push(first?'First cleaning −'+pct+'%: −'+fmt(o.discount):'No discount');
-    txt.push('Total: '+pre+fmt(o.total));
+    txt.push('Total: '+(OVR!=null?fmt(OVR):pre+fmt(o.total)));
     LAST=txt.join('\n');
+    bar(first?'First cleaning total':'Total',shown);
   }
-
+  function bar(l,v){$('barL').textContent=l;$('barV').textContent=v}
+  $('barB').addEventListener('click',function(){$('res').scrollIntoView({behavior:'smooth'})});
   $('copy').addEventListener('click',function(){var b=$('copy');try{navigator.clipboard.writeText(LAST);b.textContent='Copied'}catch(e){b.textContent='Select and copy manually'}setTimeout(function(){b.textContent='Copy summary'},1400)});
+
+  /* ---------- confirmation link ---------- */
+  var CUR='';
+  function buildLink(){
+    var o=O;if(!o)return null;
+    if(o.custom){alert('This is a custom quote. Set the final price yourself in "Different final price?" first.');if(OVR==null)return null}
+    var date=$('bdate').value;
+    if(!date){alert('Please choose the cleaning date.');$('bdate').focus();return null}
+    var svc=LINKSVC[S.svc],p={service:svc,date:date};
+    var t=$('btime').value.trim();if(t)p.time=t;
+    var a=$('baddr').value.trim();if(a)p.address=a;
+    if(isRes()){
+      p.beds=(+S.beds===0)?'studio':String(S.beds);p.baths=String(S.baths);
+      var b=S.sqft!=='unsure'&&S.sqft!=='over'?CFG.sqft_buckets.filter(function(x){return x.id===S.sqft})[0]:null;
+      if(b)p.size=b.label+' sq ft';
+    }else if(S.svc==='office'){p.size=(S.olv==='deep'?'Deep, ':'Standard, ')+'up to '+(+S.osz).toLocaleString()+' sq ft'}
+    else if(S.svc==='organizing'){p.size=Math.max(3,S.hrs)+' hours'}
+    var extra=(o.lines||[]).slice(1).map(function(l){return l.label+' '+fmt(l.amount)});
+    if(O&&O.included&&O.included.length&&S.svc==='airbnb')extra.push('Laundry included');
+    if(extra.length)p.addons=extra.join(', ');
+    var tot=OVR!=null?OVR:o.total;p.price=num(tot);
+    if(OVR==null){
+      if(S.first&&o.discount>0){p.reg=num(o.subtotal);p.disc=num(o.discount)}
+      if(o.from)p.from='1';
+    }
+    var nm=$('cname').value.trim();if(nm)p.client=nm;
+    var qs=Object.keys(p).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(p[k])}).join('&');
+    var base=location.origin+(S.style==='pink'?'/pink/confirm.html':'/confirm');
+    return {url:base+'?'+qs,p:p};
+  }
+  $('gen').addEventListener('click',function(){
+    var r=buildLink();if(!r)return;CUR=r.url;
+    $('lnkU').textContent=CUR;$('lnk').classList.remove('hide');
+    saveHist({name:$('cname').value.trim(),phone:$('cphone').value.trim(),service:r.p.service,date:r.p.date,time:r.p.time||'',address:r.p.address||'',beds:r.p.beds||'',baths:r.p.baths||'',price:r.p.price,addons:r.p.addons||'',link:CUR,created:new Date().toLocaleString('en-US')});
+    $('lnk').scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  $('lcopy').addEventListener('click',function(){cp(CUR,$('lcopy'),'Copy link')});
+  $('lopen').addEventListener('click',function(){if(CUR)window.open(CUR,'_blank')});
+  $('lsms').addEventListener('click',function(){sms($('cphone').value,$('cname').value,CUR)});
+  $('lshort').addEventListener('click',function(){
+    if(!CUR)return;var b=$('lshort');b.textContent='Shortening…';
+    fetch('https://tinyurl.com/api-create.php?url='+encodeURIComponent(CUR)).then(function(r){return r.text()}).then(function(s){
+      if(!/^https?:\/\//.test(s))throw 0;CUR=s;$('lnkU').textContent=s;cp(s,b,'Shorten')}).catch(function(){b.textContent='Shorten';alert('Could not shorten the link. The long link still works.')});
+  });
+  function cp(t,b,lab){try{navigator.clipboard.writeText(t);b.textContent='Copied ✓'}catch(e){b.textContent='Copy manually'}setTimeout(function(){b.textContent=lab},1600)}
+  function sms(phone,name,link){
+    if(!link)return;var d=(phone||'').replace(/\D/g,'');if(d.length===10)d='1'+d;
+    var first=(name||'').trim().split(/\s+/)[0];
+    var msg='Hi'+(first?' '+first:'')+'! Please review and confirm your Harmony Cleaning booking: '+link;
+    location.href='sms:'+(d?'+'+d:'')+'?&body='+encodeURIComponent(msg);
+  }
+  $('reset').addEventListener('click',function(){
+    if(!confirm('Clear everything for a new client?'))return;
+    ['cname','cphone','bdate','btime','baddr','ovr'].forEach(function(i){$(i).value=''});
+    S.ex={};S.clutter=false;S.heavy=false;$('heavy').checked=false;CUR='';$('lnk').classList.add('hide');renderEx();calc();window.scrollTo(0,0);
+  });
+
+  /* ---------- history (this browser only) ---------- */
+  function hist(){try{return JSON.parse(localStorage.getItem('hc_history')||'[]')}catch(e){return []}}
+  function saveHist(it){var h=hist();h.unshift(it);if(h.length>30)h.pop();try{localStorage.setItem('hc_history',JSON.stringify(h))}catch(e){}renderHist()}
+  function renderHist(){
+    var h=hist(),el=$('hist');
+    if(!h.length){el.innerHTML='<div class="note">No links yet.</div>';return}
+    el.innerHTML=h.map(function(x,i){return '<div class="h"><div><b>'+esc(x.name||'Client')+(x.phone?' · '+esc(x.phone):'')+'</b><small>'+esc(SVCNAME[x.service]||x.service)+' · '+esc(x.date)+(x.time?' '+esc(x.time):'')+'</small><small>'+esc(x.created||'')+'</small></div><div class="a"><span class="pc">$'+esc(x.price)+'</span><button data-a="c" data-i="'+i+'">Copy</button><button data-a="s" data-i="'+i+'">SMS</button><button data-a="d" data-i="'+i+'">✕</button></div></div>'}).join('');
+  }
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  $('hist').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;var h=hist(),x=h[+b.dataset.i];if(!x)return;
+    if(b.dataset.a==='c')cp(x.link,b,'Copy');
+    else if(b.dataset.a==='s')sms(x.phone,x.name,x.link);
+    else if(confirm('Delete this entry?')){h.splice(+b.dataset.i,1);try{localStorage.setItem('hc_history',JSON.stringify(h))}catch(er){}renderHist()}
+  });
 
   fetch('/prices.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){CFG=j;build()}).catch(function(){$('out').innerHTML='<div class="warn">Could not load prices.json.</div>'});
 })();

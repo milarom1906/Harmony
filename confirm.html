@@ -149,9 +149,12 @@ footer{background:#1E1C1A;padding:36px 40px;text-align:center;margin-top:60px}
       <div class="detail-row"><span class="detail-key">Date</span><span class="detail-val" id="d-date">—</span></div>
       <div class="detail-row"><span class="detail-key">Time</span><span class="detail-val" id="d-time">—</span></div>
       <div class="detail-row"><span class="detail-key">Address</span><span class="detail-val" id="d-address">—</span></div>
+      <div class="detail-row" id="size-row" style="display:none"><span class="detail-key">Size</span><span class="detail-val" id="d-size">—</span></div>
       <div class="detail-row"><span class="detail-key">Bedrooms</span><span class="detail-val" id="d-beds">—</span></div>
       <div class="detail-row"><span class="detail-key">Bathrooms</span><span class="detail-val" id="d-baths">—</span></div>
       <div class="detail-row" id="addons-row" style="display:none"><span class="detail-key">Add-ons</span><span class="detail-val" id="d-addons">—</span></div>
+      <div class="detail-row" id="reg-row" style="display:none"><span class="detail-key">Regular price</span><span class="detail-val" id="d-reg">—</span></div>
+      <div class="detail-row" id="disc-row" style="display:none"><span class="detail-key">First cleaning 15% off</span><span class="detail-val" id="d-disc">—</span></div>
       <div class="detail-row total-row">
         <span class="total-key">Total Due at Arrival</span>
         <span class="total-val" id="d-price">—</span>
@@ -181,6 +184,11 @@ footer{background:#1E1C1A;padding:36px 40px;text-align:center;margin-top:60px}
       <div class="policy-item">
         <p class="policy-item-title">🔑 Access</p>
         <p class="policy-item-text">Please ensure access to the property at the scheduled time. If you won't be home, let us know how the cleaner can get in (lockbox, key, building code, etc.).</p>
+      </div>
+
+      <div class="policy-item">
+        <p class="policy-item-title">🏠 Inside Your Home Only</p>
+        <p class="policy-item-text">We clean the <strong>inside of the home only</strong>. For safety and insurance reasons we <strong>do not wash windows from the outside</strong> and we <strong>do not clean balconies, patios or anything outside the home</strong>.</p>
       </div>
 
       <div class="policy-item">
@@ -214,7 +222,7 @@ footer{background:#1E1C1A;padding:36px 40px;text-align:center;margin-top:60px}
     <!-- AGREE CHECKBOX -->
     <label class="agree-row">
       <input type="checkbox" id="agreeCheck" onchange="toggleSubmit()">
-      <span class="agree-text">I have read and agree to the booking policies above, including the <strong>payment upon arrival</strong>, <strong>quality check notice</strong>, <strong>access requirements</strong>, and the <strong>cancellation policy</strong>. I confirm I have reviewed what is included in my selected service and understand the scope of work.</span>
+      <span class="agree-text">I have read and agree to the booking policies above, including the <strong>payment upon arrival</strong>, <strong>quality check notice</strong>, <strong>access requirements</strong>, the <strong>inside-the-home-only rule</strong>, and the <strong>cancellation policy</strong>. I confirm I have reviewed what is included in my selected service and understand the scope of work.</span>
     </label>
 
     <button class="btn-confirm" id="confirmBtn" disabled onclick="submitConfirmation()">Confirm Booking</button>
@@ -251,6 +259,9 @@ footer{background:#1E1C1A;padding:36px 40px;text-align:center;margin-top:60px}
     <p class="ms">🔑 Property Access</p>
     <p>Please ensure access to the property at the scheduled time. If you won't be home, let us know in advance how the cleaner can get in (lockbox, key, etc.). If access is not provided within 15 minutes of the start time, the appointment may be considered a no-show.</p>
 
+    <p class="ms">🏠 Inside Your Home Only</p>
+    <p>Harmony Cleaning cleans the inside of the home only. Our insurance does not cover work outside the home, so we do not wash windows from the outside and we never clean balconies, patios, terraces, railings or any other area outside the home, even on request.</p>
+
     <p class="ms">❌ Cancellation</p>
     <p>Cancellations must be made at least 24 hours in advance. Cancellations with less than 24 hours notice may be subject to a cancellation fee.</p>
 
@@ -286,7 +297,11 @@ function getParams() {
     beds: p.get('beds') || '',
     baths: p.get('baths') || '',
     price: p.get('price') || '',
-    addons: p.get('addons') || ''
+    addons: p.get('addons') || '',
+    size: p.get('size') || '',
+    reg: p.get('reg') || '',
+    disc: p.get('disc') || '',
+    from: p.get('from') || ''
   };
 }
 
@@ -329,7 +344,17 @@ window.addEventListener('DOMContentLoaded', function() {
   }
   document.getElementById('d-beds').textContent = p.beds ? (p.beds === 'studio' ? 'Studio' : p.beds + ' Bedroom(s)') : '—';
   document.getElementById('d-baths').textContent = p.baths ? p.baths + ' Bathroom(s)' : '—';
-  document.getElementById('d-price').textContent = p.price ? '$' + p.price : '—';
+  if (!p.beds) document.getElementById('d-beds').parentNode.style.display = 'none';
+  if (!p.baths) document.getElementById('d-baths').parentNode.style.display = 'none';
+  if (p.size) { document.getElementById('d-size').textContent = p.size; document.getElementById('size-row').style.display = 'flex'; }
+  const frm = p.from ? 'from ' : '';
+  document.getElementById('d-price').textContent = p.price ? frm + '$' + p.price : '—';
+  if (p.disc && p.reg) {
+    document.getElementById('d-reg').textContent = frm + '$' + p.reg;
+    document.getElementById('d-disc').textContent = '−$' + p.disc;
+    document.getElementById('reg-row').style.display = 'flex';
+    document.getElementById('disc-row').style.display = 'flex';
+  }
 
   if (p.addons) {
     document.getElementById('d-addons').textContent = decodeURIComponent(p.addons);
@@ -338,7 +363,7 @@ window.addEventListener('DOMContentLoaded', function() {
 
   // Update policy payment amount
   if (p.price) {
-    document.getElementById('policy-price').textContent = '$' + p.price;
+    document.getElementById('policy-price').textContent = (p.from ? 'from ' : '') + '$' + p.price;
   }
 
   // Fill What's Included
@@ -349,7 +374,7 @@ window.addEventListener('DOMContentLoaded', function() {
         { title: '🛀 Bathroom', items: ['Clean mirrors and glass surfaces','Clean sink and faucets','Clean bathtub or shower','Clean toilet inside and outside','Vacuum and mop floor','Wipe exterior of washing machine','Empty trash and replace bag'] },
         { title: '🛌 Bedrooms & Living Room', items: ['Dust all furniture surfaces','Make bed; fold items if left on bed','Vacuum and mop all floors','Clean glass surfaces and mirrors','Wipe window sills','Empty trash'] }
       ],
-      notIncluded: ['Inside oven — $30 standard / $50 deep clean','Inside refrigerator — $30 standard / $50 deep clean','Baseboards — $10 per bedroom / $10 per bathroom','Interior windows — $8 per window','Glass doors — $15 one side / $25 both sides','Dish washing — from $30','Laundry — $30 per load (wash & dry)','Organization — $50/hr']
+      notIncluded: ['Inside oven — $40','Inside refrigerator — $40','Inside shelves / cabinets (empty) — from $30','Inside microwave — $20','Inside air fryer — $20','Baseboards — $10 per bedroom / $10 per bathroom','Interior windows — $7 per window','Blinds — $20 per window','Dish washing — from $30','Laundry — $30 per load (wash &amp; dry)','Organization — $60/hr']
     },
     deep: {
       sections: [
@@ -357,21 +382,21 @@ window.addEventListener('DOMContentLoaded', function() {
         { title: '🛁 Bathroom', items: ['Deep clean tiles','Deep clean bathtub or shower — remove stains and limescale','Clean toilet — under rim, base and tank','Clean and polish faucets — remove limescale','Clean all cabinet surfaces and shelves (if empty)','Deep floor cleaning','Clean mirrors — streak-free','Baseboards ✓ included'] },
         { title: '🛌 Bedrooms & Living Room', items: ['Dust all furniture surfaces','Vacuum and mop floors','Clean glass surfaces and mirrors','Wipe window sills','Dust lamps and light fixtures','Wipe light switches','Empty trash','Make bed; fold items if left on bed','Baseboards ✓ included'] }
       ],
-      notIncluded: ['Inside oven — $30 standard / $50 deep clean','Inside refrigerator — $30 standard / $50 deep clean','Interior windows — $8 per window','Glass doors — $15 one side / $25 both sides','Dish washing — from $30','Laundry — $30 per load (wash & dry)','Organization — $50/hr']
+      notIncluded: ['Inside oven — $40','Inside refrigerator — $40','Inside shelves / cabinets (empty) — from $30','Inside microwave — $20','Inside air fryer — $20','Interior windows — $7 per window','Blinds — $20 per window','Dish washing — from $30','Laundry — $30 per load (wash &amp; dry)','Organization — $60/hr']
     },
     move: {
       sections: [
-        { title: '🍳 Kitchen', items: ['Clean all countertops, cabinets and shelves — inside and out','Clean all appliances: stove, oven, hood, fridge — exterior','Clean microwave interior','Clean sink thoroughly','Wet wipe window sills throughout'] },
+        { title: '🍳 Kitchen', items: ['Clean all countertops, cabinets and shelves — inside and out','Clean stove, hood and all appliance exteriors','Inside oven, inside refrigerator and inside cabinets/shelves (empty home) ✓ included','Clean microwave interior','Clean sink thoroughly','Wet wipe window sills throughout'] },
         { title: '🛁 Bathroom', items: ['Deep clean tiles','Deep clean bathtub or shower','Clean toilet — under rim, base and tank','Clean and polish faucets','Clean all cabinets and shelves inside and out','Deep floor cleaning','Clean mirrors — streak-free','Baseboards ✓ included'] },
         { title: '✅ Throughout the Home', items: ['Baseboards in every room ✓ included','Vacuum and mop all floors','Dust all accessible surfaces','Remove cobwebs from ceilings and corners','Wipe all doors, door frames and handles','Wipe all light fixtures','Spot clean walls'] }
       ],
-      notIncluded: ['Inside oven — $30 standard / $50 deep clean','Inside refrigerator — $30 standard / $50 deep clean','Interior windows — $8 per window','Glass doors — $15 one side / $25 both sides','Laundry — $30 per load (wash & dry)','Dish washing — from $30']
+      notIncluded: ['Inside microwave — $20','Inside air fryer — $20','Interior windows — $7 per window','Blinds — $20 per window','Dish washing — from $30','Laundry — $30 per load (wash &amp; dry)']
     },
     airbnb: {
       sections: [
         { title: '✅ Included', items: ['Full bathroom clean','Kitchen wipe-down — counters, sink, stovetop, appliances exterior','Vacuum and mop all floors','Change and make beds with fresh linen','Dust all surfaces and furniture','Empty all trash and replace bags','Wipe mirrors and glass surfaces','Reset property for next guest'] }
       ],
-      notIncluded: ['Inside oven — $30 standard / $50 deep clean','Inside refrigerator — $30 standard / $50 deep clean','Interior windows — $8 per window','Laundry — $30 per load (wash & dry)','Dish washing — from $30']
+      notIncluded: ['Inside oven — $40','Inside refrigerator — $40','Inside microwave — $20','Inside air fryer — $20','Interior windows — $7 per window','Blinds — $20 per window','Dish washing — from $30']
     },
     organization: {
       sections: [
@@ -382,7 +407,7 @@ window.addEventListener('DOMContentLoaded', function() {
       sections: [
         { title: '🏢 Office Cleaning', items: ['Vacuum and mop all floors','Dust all surfaces, desks and shelves','Clean and sanitize bathrooms','Empty all trash and replace bags','Wipe down common areas and kitchen','Clean glass surfaces and mirrors','Wipe light switches and door handles'] }
       ],
-      notIncluded: ['Deep carpet cleaning','Window washing — exterior','Dishes — from $30']
+      notIncluded: ['Deep carpet cleaning','Interior windows — $7 per window','Dishes — from $30']
     }
   };
 
@@ -455,6 +480,8 @@ QUALITY CHECK: About 30 minutes before the cleaner finishes, we will message you
 
 ACCESS: Please ensure access at the scheduled time. If not home, arrange entry in advance (lockbox, key, etc.). No access within 15 min = no-show.
 
+INSIDE YOUR HOME ONLY: We clean the inside of the home only. We do not wash windows from the outside and we do not clean balconies, patios or anything outside the home (insurance).
+
 CANCELLATION: Cancellations must be made at least 24 hours in advance. Late cancellations may be subject to a cancellation fee.
 
 SERVICE AGREEMENT: Client acknowledges they have reviewed the service description and understands what is included.
@@ -472,7 +499,7 @@ PLATFORM NOTICE: Harmony Cleaning connects clients with independent cleaning pro
     address: address,
     beds: p.beds ? (p.beds === 'studio' ? 'Studio' : p.beds + ' Bedroom(s)') : 'Not specified',
     baths: p.baths ? p.baths + ' Bathroom(s)' : 'Not specified',
-    price: p.price ? '$' + p.price : 'Not specified',
+    price: p.price ? (p.from ? 'from ' : '') + '$' + p.price + (p.disc ? ' (regular $' + p.reg + ', first cleaning 15% off: -$' + p.disc + ')' : '') : 'Not specified',
     addons: decodeURIComponent(p.addons || 'None'),
     agreed_to_terms: 'YES — Client checked the agreement box and clicked Confirm',
     confirmed_at: timestamp,
@@ -486,13 +513,13 @@ PLATFORM NOTICE: Harmony Cleaning connects clients with independent cleaning pro
   emailjs.send('service_gdwmgzp', 'template_zhiux7n', templateParams)
     .then(() => {
       document.getElementById('mainForm').style.display = 'none';
-      document.getElementById('successMsg').style.display = 'block';
+      document.getElementById('successMsg').style.display = 'block'; document.querySelector('.header').style.display = 'none';
       window.scrollTo(0, 0);
     })
     .catch((err) => {
       console.error('EmailJS error:', err);
       document.getElementById('mainForm').style.display = 'none';
-      document.getElementById('successMsg').style.display = 'block';
+      document.getElementById('successMsg').style.display = 'block'; document.querySelector('.header').style.display = 'none';
       window.scrollTo(0, 0);
     });
 }

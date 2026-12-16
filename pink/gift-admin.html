@@ -110,6 +110,25 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{font-size:10px;lette
     <div class="lk"><input id="txt" readonly><button class="btn sec" type="button" id="cp2">Copy</button></div>
   </div>
   <div class="card hide" id="rec"><h2>Recent gifts</h2><div id="tb"></div></div>
+  <div class="card" id="cl">
+    <h2>Find a client</h2>
+    <p class="sub" style="margin-bottom:12px">Enter the phone number to see credits, gifts and history. Uses the passcode above.</p>
+    <div class="lk"><input id="cph" type="tel" inputmode="tel" placeholder="(424) 235-7405"><button class="btn" type="button" id="cfind">Find</button></div>
+    <div id="cm"></div>
+    <div id="cres" class="hide">
+      <div style="margin-top:16px"><b id="cnm" style="font-size:20px"></b> <span class="sub" id="cph2"></span></div>
+      <div class="two" style="margin-top:10px">
+        <div><div class="lbl sub">Credits balance</div><div class="bud" id="cbal"></div></div>
+        <div><div class="lbl sub">Cleanings</div><div class="bud" id="ccnt"></div><div class="hint" id="clast"></div></div>
+      </div>
+      <h3 style="margin:18px 0 8px;font-size:15px">Add or use credits</h3>
+      <div class="two"><div class="f"><label class="l" for="camt">Amount ($)</label><input id="camt" type="number" min="1" step="1" inputmode="decimal"></div><div class="f"><label class="l" for="cnote">Note</label><input id="cnote" type="text" placeholder="e.g. Used on deep clean Dec 20"></div></div>
+      <div class="lk"><button class="btn sec" type="button" id="cuse">Use (subtract)</button><button class="btn" type="button" id="cadd">Add</button></div>
+      <h3 style="margin:22px 0 8px;font-size:15px">Gifts</h3><div id="cg"></div>
+      <h3 style="margin:22px 0 8px;font-size:15px">Credit history</h3><div id="clog"></div>
+      <h3 style="margin:22px 0 8px;font-size:15px">Last cleanings</h3><div id="ccl"></div>
+    </div>
+  </div>
 </div></div>
 <footer>
   <div class="fl-logo">Harmony <span>Cleaning</span></div>
@@ -150,6 +169,51 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{font-size:10px;lette
       $('txt').value='Hi'+(nm?' '+nm:'')+'! A gift from Harmony Cleaning is waiting for you. Open one box and see what you get: '+d.link;
       $('out').classList.remove('hide');recent();
     }).catch(function(){$('go').disabled=false;say(ERR.server,'bad')});
+  });
+  /* ---- find a client ---- */
+  var CUR=null;
+  function cmsg(t,k){$('cm').innerHTML=t?'<div class="msg '+(k||'')+'" style="margin-top:12px">'+t+'</div>':''}
+  function money(n){n=Math.round(n*100)/100;return (n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
+  var STN={Ready:'Not opened yet',Opened:'Won, not used',Exchanged:'Exchanged for credits',Used:'Used',Removed:'Removed'};
+  function showClient(d){
+    CUR=d;$('cres').classList.remove('hide');
+    $('cnm').textContent=d.name||'Client';$('cph2').textContent='('+d.phone.slice(0,3)+') '+d.phone.slice(3,6)+'-'+d.phone.slice(6);
+    $('cbal').textContent=money(d.credits);$('ccnt').textContent=d.cleanings;$('clast').textContent=d.cleans.length?'Last: '+d.cleans[0].date:'';
+    if(!d.found)cmsg('No records for this number yet. You can still add credits.');else cmsg('');
+    $('cg').innerHTML=d.gifts.length?'<table><tr><th>Date</th><th>Program</th><th>Status</th><th>Prize</th><th></th></tr>'+d.gifts.map(function(g){
+      var act=(g.status==='Ready'||g.status==='Opened')?'<button class="btn sec" type="button" data-a="Used" data-t="'+esc(g.token)+'" style="padding:6px 12px;font-size:12px">Mark used</button> <button class="btn sec" type="button" data-a="Removed" data-t="'+esc(g.token)+'" style="padding:6px 12px;font-size:12px">Remove</button>':'';
+      return '<tr><td>'+esc(g.created)+'</td><td>'+esc(g.program)+'</td><td>'+esc(STN[g.status]||g.status)+'</td><td>'+esc(g.result||(g.budget?'$'+g.budget+' gift':''))+'</td><td>'+act+'</td></tr>'}).join('')+'</table>':'<p class="sub">No gifts.</p>';
+    $('clog').innerHTML=d.log.length?'<table><tr><th>Date</th><th>Amount</th><th>Note</th></tr>'+d.log.map(function(l){return '<tr><td>'+esc(l.date)+'</td><td>'+(l.amount>0?'+':'')+money(l.amount)+'</td><td>'+esc(l.note)+'</td></tr>'}).join('')+'</table>':'<p class="sub">No credit history.</p>';
+    $('ccl').innerHTML=d.cleans.length?'<table><tr><th>Date</th><th>Service</th><th>Paid</th></tr>'+d.cleans.map(function(c){return '<tr><td>'+esc(c.date)+'</td><td>'+esc(c.service)+'</td><td>'+money(c.amount)+'</td></tr>'}).join('')+'</table>':'<p class="sub">No cleanings recorded.</p>';
+  }
+  function find(){
+    if(!API){cmsg('Not connected yet: the script address is missing in config.js.','bad');return}
+    cmsg('Searching\u2026');
+    post({action:'client',pass:$('pass').value,phone:$('cph').value}).then(function(d){
+      if(!d.ok){cmsg(ERR[d.error]||ERR.server,'bad');$('cres').classList.add('hide');return}
+      try{sessionStorage.setItem('hm_gp',$('pass').value)}catch(e){}
+      showClient(d);
+    }).catch(function(){cmsg(ERR.server,'bad')});
+  }
+  $('cfind').onclick=find;$('cph').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();find()}});
+  function adjust(sign){
+    var a=parseFloat($('camt').value);if(!(a>0)){cmsg('Enter the amount.','bad');return}
+    var label=sign>0?'Add '+money(a)+' to':'Subtract '+money(a)+' from';
+    if(!confirm(label+' this client\'s credits?'))return;
+    post({action:'credit_adjust',pass:$('pass').value,phone:CUR.phone,amount:sign*a,note:$('cnote').value}).then(function(d){
+      if(!d.ok){cmsg(ERR[d.error]||ERR.server,'bad');return}
+      $('camt').value='';$('cnote').value='';find();
+    }).catch(function(){cmsg(ERR.server,'bad')});
+  }
+  $('cadd').onclick=function(){adjust(1)};$('cuse').onclick=function(){adjust(-1)};
+  $('cg').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-t]');if(!b)return;
+    var used=b.dataset.a==='Used';
+    if(!confirm(used?'Mark this gift as used? It will disappear from the client\'s page.':'Remove this gift? It will disappear from the client\'s page.'))return;
+    post({action:'gift_set',pass:$('pass').value,token:b.dataset.t,status:b.dataset.a}).then(function(d){
+      if(!d.ok){cmsg(d.error==='state'?'This gift can no longer be changed.':(ERR[d.error]||ERR.server),'bad');return}
+      find();
+    }).catch(function(){cmsg(ERR.server,'bad')});
   });
   function copy(id,btn){var i=$(id);i.select();try{navigator.clipboard.writeText(i.value)}catch(e){document.execCommand('copy')}var t=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=t},1500)}
   $('cp').onclick=function(){copy('lnk',this)};$('cp2').onclick=function(){copy('txt',this)};

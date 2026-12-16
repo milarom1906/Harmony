@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Booking Confirmation | Harmony Cleaning</title>
+<meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -122,6 +123,7 @@ footer{background:#1E1C1A;padding:36px 40px;text-align:center;margin-top:60px}
   .mc{padding:24px 16px}
 }
 </style>
+<script src="/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>emailjs.init('f7_q1NxQNTyXMgMVr');</script>
 </head>
@@ -163,7 +165,7 @@ footer{background:#1E1C1A;padding:36px 40px;text-align:center;margin-top:60px}
 
     <!-- WHAT'S INCLUDED -->
     <div class="included-card" id="included-card">
-      <p class="included-title">✅ What's Included in Your Service</p>
+      <p class="included-title">What's Included in Your Service</p>
       <div id="included-content"></div>
     </div>
 
@@ -172,27 +174,27 @@ footer{background:#1E1C1A;padding:36px 40px;text-align:center;margin-top:60px}
       <p class="policy-title">Booking Policies</p>
 
       <div class="policy-item">
-        <p class="policy-item-title">💳 Payment</p>
+        <p class="policy-item-title">Payment</p>
         <p class="policy-item-text">Payment of <strong id="policy-price">the agreed amount</strong> is due at arrival, <strong>before cleaning begins</strong>. Work cannot start without payment.<br>Zelle: <strong>harmonycleaningla@gmail.com</strong></p>
       </div>
 
       <div class="policy-item">
-        <p class="policy-item-title">✅ Quality Check</p>
+        <p class="policy-item-title">Quality Check</p>
         <p class="policy-item-text">About <strong>30 minutes before</strong> the cleaner finishes, you will receive a message so you can check the space and request any touch-ups before the cleaner leaves.</p>
       </div>
 
       <div class="policy-item">
-        <p class="policy-item-title">🔑 Access</p>
+        <p class="policy-item-title">Access</p>
         <p class="policy-item-text">Please ensure access to the property at the scheduled time. If you won't be home, let us know how the cleaner can get in (lockbox, key, building code, etc.).</p>
       </div>
 
       <div class="policy-item">
-        <p class="policy-item-title">🏠 Inside Your Home Only</p>
+        <p class="policy-item-title">Inside Your Home Only</p>
         <p class="policy-item-text">We clean the <strong>inside of the home only</strong>. For safety and insurance reasons we <strong>do not wash windows from the outside</strong> and we <strong>do not clean balconies, patios or anything outside the home</strong>.</p>
       </div>
 
       <div class="policy-item">
-        <p class="policy-item-title">❌ Cancellation</p>
+        <p class="policy-item-title">Cancellation</p>
         <p class="policy-item-text">Cancellations must be made at least <strong>24 hours in advance</strong>. Cancellations with less than 24 hours notice may be subject to a cancellation fee.</p>
       </div>
 
@@ -248,32 +250,32 @@ footer{background:#1E1C1A;padding:36px 40px;text-align:center;margin-top:60px}
     <h2>Policies &amp; Terms</h2>
     <p style="font-size:10px;color:var(--gray);letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px">Harmony Cleaning</p>
 
-    <p class="ms">💳 Payment</p>
+    <p class="ms">Payment</p>
     <div class="mh">Payment is due at arrival, BEFORE cleaning begins. Work cannot start without payment.</div>
     <p>We accept: <strong>Zelle</strong> · harmonycleaningla@gmail.com</p>
 
-    <p class="ms">⏱ Quality Check</p>
+    <p class="ms">Quality Check</p>
     <div class="mh">About 30 minutes before the cleaner finishes, we will message you so you can check the space and request any touch-ups while they are still there.</div>
     <p>Once the cleaner leaves the property, we are unable to accept complaints or redo requests. Please make sure to inspect the space before they leave.</p>
 
-    <p class="ms">🔑 Property Access</p>
+    <p class="ms">Property Access</p>
     <p>Please ensure access to the property at the scheduled time. If you won't be home, let us know in advance how the cleaner can get in (lockbox, key, etc.). If access is not provided within 15 minutes of the start time, the appointment may be considered a no-show.</p>
 
-    <p class="ms">🏠 Inside Your Home Only</p>
+    <p class="ms">Inside Your Home Only</p>
     <p>Harmony Cleaning cleans the inside of the home only. Our insurance does not cover work outside the home, so we do not wash windows from the outside and we never clean balconies, patios, terraces, railings or any other area outside the home, even on request.</p>
 
-    <p class="ms">❌ Cancellation</p>
+    <p class="ms">Cancellation</p>
     <p>Cancellations must be made at least 24 hours in advance. Cancellations with less than 24 hours notice may be subject to a cancellation fee.</p>
 
 
 
-    <p class="ms">📋 Service Agreement</p>
+    <p class="ms">Service Agreement</p>
     <p>By confirming, you acknowledge that you have reviewed the service descriptions and understand what is and is not included in your chosen service type. Services are performed as described. Tasks not included require prior agreement and may incur additional charges.</p>
 
-    <p class="ms">ℹ️ Platform Notice</p>
+    <p class="ms">Platform Notice</p>
     <p>Harmony Cleaning operates as a platform connecting clients with independent cleaning professionals. Each cleaner operates independently. Harmony Cleaning is not liable for the actions of independent cleaners beyond the agreed scope of service.</p>
 
-    <p class="ms">🔒 Privacy</p>
+    <p class="ms">Privacy</p>
     <p>Your personal information is used solely for scheduling and communication and is never shared with third parties.</p>
 
     <p style="margin-top:20px;font-size:11px;color:var(--gray)">Questions? harmonycleaningla@gmail.com · (424) 235-7405</p>
@@ -288,8 +290,10 @@ footer{background:#1E1C1A;padding:36px 40px;text-align:center;margin-top:60px}
 <script>
 // Parse URL parameters
 function getParams() {
+  if (window.__P) return window.__P;
   const p = new URLSearchParams(window.location.search);
   return {
+    client: p.get('client') || '',
     service: p.get('service') || '',
     date: p.get('date') || '',
     time: p.get('time') || '',
@@ -330,8 +334,9 @@ function formatDate(d) {
 }
 
 // Fill in details from URL
-window.addEventListener('DOMContentLoaded', function() {
-  const p = getParams();
+function initPage(p) {
+  window.__P = p;
+  if (p.client) document.getElementById('client-name').value = p.client;
 
   document.getElementById('d-service').textContent = formatService(p.service) || '—';
   document.getElementById('d-date').textContent = formatDate(p.date) || '—';
@@ -370,42 +375,42 @@ window.addEventListener('DOMContentLoaded', function() {
   const included = {
     standard: {
       sections: [
-        { title: '🍳 Kitchen', items: ['Wipe countertops — remove crumbs, stains and dirt','Clean sink and dry thoroughly','Wipe kitchen cabinets exterior','Clean stovetop — remove food residue and grease','Wipe exterior of appliances — fridge, oven, dishwasher','Wipe dining table and chairs','Vacuum and mop floors','Empty trash and replace bags'] },
-        { title: '🛀 Bathroom', items: ['Clean mirrors and glass surfaces','Clean sink and faucets','Clean bathtub or shower','Clean toilet inside and outside','Vacuum and mop floor','Wipe exterior of washing machine','Empty trash and replace bag'] },
-        { title: '🛌 Bedrooms & Living Room', items: ['Dust all furniture surfaces','Make bed; fold items if left on bed','Vacuum and mop all floors','Clean glass surfaces and mirrors','Wipe window sills','Empty trash'] }
+        { title: 'Kitchen', items: ['Wipe countertops — remove crumbs, stains and dirt','Clean sink and dry thoroughly','Wipe kitchen cabinets exterior','Clean stovetop — remove food residue and grease','Wipe exterior of appliances — fridge, oven, dishwasher','Wipe dining table and chairs','Vacuum and mop floors','Empty trash and replace bags'] },
+        { title: 'Bathroom', items: ['Clean mirrors and glass surfaces','Clean sink and faucets','Clean bathtub or shower','Clean toilet inside and outside','Vacuum and mop floor','Wipe exterior of washing machine','Empty trash and replace bag'] },
+        { title: 'Bedrooms & Living Room', items: ['Dust all furniture surfaces','Make bed; fold items if left on bed','Vacuum and mop all floors','Clean glass surfaces and mirrors','Wipe window sills','Empty trash'] }
       ],
       notIncluded: ['Inside oven — $40','Inside refrigerator — $40','Inside shelves / cabinets (empty) — from $30','Inside microwave — $20','Inside air fryer — $20','Baseboards — $10 per bedroom / $10 per bathroom','Interior windows — $7 per window','Blinds — $20 per window','Dish washing — from $30','Laundry — $30 per load (wash &amp; dry)','Organization — $60/hr']
     },
     deep: {
       sections: [
-        { title: '🍳 Kitchen', items: ['Deep clean countertops and cabinets including interior (if empty)','Deep clean stovetop and oven exterior','Clean microwave, fridge and all appliances exterior','Vacuum and mop floors','Clean and polish sink — remove limescale','Wash doors and handles','Empty trash','Baseboards ✓ included'] },
-        { title: '🛁 Bathroom', items: ['Deep clean tiles','Deep clean bathtub or shower — remove stains and limescale','Clean toilet — under rim, base and tank','Clean and polish faucets — remove limescale','Clean all cabinet surfaces and shelves (if empty)','Deep floor cleaning','Clean mirrors — streak-free','Baseboards ✓ included'] },
-        { title: '🛌 Bedrooms & Living Room', items: ['Dust all furniture surfaces','Vacuum and mop floors','Clean glass surfaces and mirrors','Wipe window sills','Dust lamps and light fixtures','Wipe light switches','Empty trash','Make bed; fold items if left on bed','Baseboards ✓ included'] }
+        { title: 'Kitchen', items: ['Deep clean countertops and cabinets including interior (if empty)','Deep clean stovetop and oven exterior','Clean microwave, fridge and all appliances exterior','Vacuum and mop floors','Clean and polish sink — remove limescale','Wash doors and handles','Empty trash','Baseboards ✓ included'] },
+        { title: 'Bathroom', items: ['Deep clean tiles','Deep clean bathtub or shower — remove stains and limescale','Clean toilet — under rim, base and tank','Clean and polish faucets — remove limescale','Clean all cabinet surfaces and shelves (if empty)','Deep floor cleaning','Clean mirrors — streak-free','Baseboards ✓ included'] },
+        { title: 'Bedrooms & Living Room', items: ['Dust all furniture surfaces','Vacuum and mop floors','Clean glass surfaces and mirrors','Wipe window sills','Dust lamps and light fixtures','Wipe light switches','Empty trash','Make bed; fold items if left on bed','Baseboards ✓ included'] }
       ],
       notIncluded: ['Inside oven — $40','Inside refrigerator — $40','Inside shelves / cabinets (empty) — from $30','Inside microwave — $20','Inside air fryer — $20','Interior windows — $7 per window','Blinds — $20 per window','Dish washing — from $30','Laundry — $30 per load (wash &amp; dry)','Organization — $60/hr']
     },
     move: {
       sections: [
-        { title: '🍳 Kitchen', items: ['Clean all countertops, cabinets and shelves — inside and out','Clean stove, hood and all appliance exteriors','Inside oven, inside refrigerator and inside cabinets/shelves (empty home) ✓ included','Clean microwave interior','Clean sink thoroughly','Wet wipe window sills throughout'] },
-        { title: '🛁 Bathroom', items: ['Deep clean tiles','Deep clean bathtub or shower','Clean toilet — under rim, base and tank','Clean and polish faucets','Clean all cabinets and shelves inside and out','Deep floor cleaning','Clean mirrors — streak-free','Baseboards ✓ included'] },
-        { title: '✅ Throughout the Home', items: ['Baseboards in every room ✓ included','Vacuum and mop all floors','Dust all accessible surfaces','Remove cobwebs from ceilings and corners','Wipe all doors, door frames and handles','Wipe all light fixtures','Spot clean walls'] }
+        { title: 'Kitchen', items: ['Clean all countertops, cabinets and shelves — inside and out','Clean stove, hood and all appliance exteriors','Inside oven, inside refrigerator and inside cabinets/shelves (empty home) ✓ included','Clean microwave interior','Clean sink thoroughly','Wet wipe window sills throughout'] },
+        { title: 'Bathroom', items: ['Deep clean tiles','Deep clean bathtub or shower','Clean toilet — under rim, base and tank','Clean and polish faucets','Clean all cabinets and shelves inside and out','Deep floor cleaning','Clean mirrors — streak-free','Baseboards ✓ included'] },
+        { title: 'Throughout the Home', items: ['Baseboards in every room ✓ included','Vacuum and mop all floors','Dust all accessible surfaces','Remove cobwebs from ceilings and corners','Wipe all doors, door frames and handles','Wipe all light fixtures','Spot clean walls'] }
       ],
       notIncluded: ['Inside microwave — $20','Inside air fryer — $20','Interior windows — $7 per window','Blinds — $20 per window','Dish washing — from $30','Laundry — $30 per load (wash &amp; dry)']
     },
     airbnb: {
       sections: [
-        { title: '✅ Included', items: ['Full bathroom clean','Kitchen wipe-down — counters, sink, stovetop, appliances exterior','Vacuum and mop all floors','Change and make beds with fresh linen','Dust all surfaces and furniture','Empty all trash and replace bags','Wipe mirrors and glass surfaces','Reset property for next guest'] }
+        { title: 'Included', items: ['Full bathroom clean','Kitchen wipe-down — counters, sink, stovetop, appliances exterior','Vacuum and mop all floors','Change and make beds with fresh linen','Dust all surfaces and furniture','Empty all trash and replace bags','Wipe mirrors and glass surfaces','Reset property for next guest'] }
       ],
       notIncluded: ['Inside oven — $40','Inside refrigerator — $40','Inside microwave — $20','Inside air fryer — $20','Interior windows — $7 per window','Blinds — $20 per window','Dish washing — from $30']
     },
     organization: {
       sections: [
-        { title: '🗂 What We Do', items: ['Go through everything with you — fully sorting and organizing a space','Arrange items by category, color, or your preference','Organize closets, drawers, cabinets, shelves beautifully','Create systems that are easy to maintain','Kitchen pantry, wardrobe, home office, kids rooms and more','Everything gets a home — nothing left out of place'] }
+        { title: 'What We Do', items: ['Go through everything with you — fully sorting and organizing a space','Arrange items by category, color, or your preference','Organize closets, drawers, cabinets, shelves beautifully','Create systems that are easy to maintain','Kitchen pantry, wardrobe, home office, kids rooms and more','Everything gets a home — nothing left out of place'] }
       ]
     },
     office: {
       sections: [
-        { title: '🏢 Office Cleaning', items: ['Vacuum and mop all floors','Dust all surfaces, desks and shelves','Clean and sanitize bathrooms','Empty all trash and replace bags','Wipe down common areas and kitchen','Clean glass surfaces and mirrors','Wipe light switches and door handles'] }
+        { title: 'Office Cleaning', items: ['Vacuum and mop all floors','Dust all surfaces, desks and shelves','Clean and sanitize bathrooms','Empty all trash and replace bags','Wipe down common areas and kitchen','Clean glass surfaces and mirrors','Wipe light switches and door handles'] }
       ],
       notIncluded: ['Deep carpet cleaning','Interior windows — $7 per window','Dishes — from $30']
     }
@@ -420,7 +425,7 @@ window.addEventListener('DOMContentLoaded', function() {
     });
     if (data.notIncluded) {
       html += `<div class="included-section">
-        <p class="included-section-title" style="color:var(--char)">➕ Available as Add-on</p>
+        <p class="included-section-title" style="color:var(--char)">Available as Add-on</p>
         <ul class="included-list not-included-list">${data.notIncluded.map(i=>`<li>${i}</li>`).join('')}</ul>
         <p style="font-size:11px;color:var(--gold);margin-top:12px;line-height:1.6">Interested in any add-ons? Text us at <strong>(424) 235-7405</strong> before your appointment and we'll add it to your booking.</p>
       </div>`;
@@ -429,6 +434,45 @@ window.addEventListener('DOMContentLoaded', function() {
   } else {
     document.getElementById('included-card').style.display = 'none';
   }
+}
+
+const API = window.HARMONY_API || '';
+function showMsg(title, text, icon) {
+  const m = document.getElementById('successMsg');
+  const ps = m.querySelectorAll('p');
+  m.querySelector('h2').textContent = title;
+  ps[0].textContent = text; ps[1].textContent = '';
+  m.querySelector('.checkmark').textContent = icon || '✓';
+  document.getElementById('mainForm').style.display = 'none';
+  const h = document.querySelector('.header'); if (h) h.style.display = 'none';
+  m.style.display = 'block';
+  window.scrollTo(0, 0);
+}
+const BOOK_ERR = {
+  used: ['This link was already used', 'This booking has already been confirmed. If you need to change something, text us at (424) 235-7405.'],
+  expired: ['This link has expired', 'Please text us at (424) 235-7405 and we will send you a new one.'],
+  notfound: ['This link is not valid', 'Please check the link, or text us at (424) 235-7405 and we will send you a new one.']
+};
+window.addEventListener('DOMContentLoaded', function() {
+  const code = (new URLSearchParams(location.search).get('b') || '').trim();
+  if (!code) { initPage(getParams()); return; }
+  const mf = document.getElementById('mainForm');
+  mf.style.visibility = 'hidden';
+  if (!API) { mf.style.visibility = ''; showMsg('Link unavailable', 'Please text us at (424) 235-7405.', '!'); return; }
+  fetch(API + '?booking=' + encodeURIComponent(code)).then(r => r.json()).then(r => {
+    if (!r.ok) {
+      if (r.style === 'pink' && location.pathname.indexOf('/pink/') < 0) { location.replace('/pink/confirm.html?b=' + encodeURIComponent(code)); return; }
+      const e = BOOK_ERR[r.error] || BOOK_ERR.notfound;
+      mf.style.visibility = ''; showMsg(e[0], e[1], '!'); return;
+    }
+    const d = r.data || {};
+    if (d.style === 'pink' && location.pathname.indexOf('/pink/') < 0) { location.replace('/pink/confirm.html?b=' + encodeURIComponent(code)); return; }
+    d.code = r.code || code;
+    if (d.address) d.address = encodeURIComponent(d.address);
+    if (d.addons) d.addons = encodeURIComponent(d.addons);
+    initPage(d);
+    mf.style.visibility = '';
+  }).catch(() => { mf.style.visibility = ''; showMsg('Could not load your booking', 'Please check your connection and try again, or text us at (424) 235-7405.', '!'); });
 });
 
 function toggleSubmit() {
@@ -472,6 +516,25 @@ function submitConfirmation() {
       return;
     }
   }
+  const btn0 = document.getElementById('confirmBtn');
+  if (p.code) {
+    btn0.textContent = 'Confirming...'; btn0.disabled = true;
+    fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({action: 'booking_confirm', code: p.code, name: name, phone: phone, address: address})})
+      .then(r => r.json()).then(res => {
+        if (res.ok) { sendConfirmation(p, name, phone, address); return; }
+        if (BOOK_ERR[res.error]) { showMsg(BOOK_ERR[res.error][0], BOOK_ERR[res.error][1], '!'); return; }
+        alert('We could not confirm your booking. Please check your name, phone and address, or text us at (424) 235-7405.');
+        btn0.textContent = 'Confirm Booking'; btn0.disabled = false;
+      }).catch(() => {
+        alert('Connection problem. Please try again, or text us at (424) 235-7405.');
+        btn0.textContent = 'Confirm Booking'; btn0.disabled = false;
+      });
+    return;
+  }
+  sendConfirmation(p, name, phone, address);
+}
+
+function sendConfirmation(p, name, phone, address) {
   const timestamp = new Date().toLocaleString('en-US', {timeZone:'America/Los_Angeles'});
 
   const POLICY_TEXT = `PAYMENT: Payment is due at arrival, BEFORE cleaning begins. Zelle: harmonycleaningla@gmail.com
@@ -501,7 +564,7 @@ PLATFORM NOTICE: Harmony Cleaning connects clients with independent cleaning pro
     baths: p.baths ? p.baths + ' Bathroom(s)' : 'Not specified',
     price: p.price ? (p.from ? 'from ' : '') + '$' + p.price + (p.disc ? ' (regular $' + p.reg + ', first cleaning 15% off: -$' + p.disc + ')' : '') : 'Not specified',
     addons: decodeURIComponent(p.addons || 'None'),
-    agreed_to_terms: 'YES — Client checked the agreement box and clicked Confirm',
+    agreed_to_terms: 'YES — Client checked the agreement box and clicked Confirm' + (p.code ? ' (booking ' + p.code + ')' : ''),
     confirmed_at: timestamp,
     policy_snapshot: POLICY_TEXT
   };
@@ -527,5 +590,31 @@ PLATFORM NOTICE: Harmony Cleaning connects clients with independent cleaning pro
 
 
 
+<style>
+.page{padding-top:112px!important}
+.eyebrow{color:#C93A62!important;font-weight:600!important;letter-spacing:.2em!important}
+.title{font-family:Kalnia,Georgia,serif!important;font-weight:400!important}
+.divider{width:44px!important;height:3px!important;border-radius:2px;background:#E94F73!important}
+.subtitle{font-weight:400!important;color:#4B5F58!important;font-size:15px!important}
+.details-card{border-radius:26px!important;background:linear-gradient(160deg,#185746,#0D3D31)!important;box-shadow:0 24px 50px -26px rgba(13,61,49,.6)}
+.details-label,.total-key{color:#F3D4DB!important}
+.total-val{color:#fff!important;font-family:Kalnia,Georgia,serif!important}
+.total-row{border-top:1px solid rgba(243,212,219,.6)!important}
+.policy-visible,.included-card,.card-section,.agree-row{border-radius:22px!important;border:0!important;background:rgba(255,255,255,.78)!important;box-shadow:0 20px 50px -34px rgba(13,61,49,.4)}
+.policy-title,.included-title{color:#C93A62!important;font-weight:600!important}
+.policy-item-title,.included-section-title{font-weight:600!important;letter-spacing:.08em!important}
+.policy-item-text,.included-list li,.agree-text,.mc p{font-weight:400!important;color:#3d524b!important}
+.included-list li::before{color:#E94F73!important}
+.policy-link{color:#C93A62!important;font-weight:600!important}
+.btn-confirm{border-radius:999px!important;background:#E94F73!important;border:0!important;color:#fff!important;text-transform:none!important;letter-spacing:.01em!important;font:700 17px "Schibsted Grotesk",sans-serif!important;padding:16px!important;box-shadow:0 14px 30px -14px rgba(233,79,115,.8)}
+.btn-confirm:hover{background:#DA3F64!important;color:#fff!important}
+.btn-confirm:disabled{background:#E94F73!important;opacity:.4!important}
+.success{border-radius:26px!important;border:0!important;background:#fff!important;box-shadow:0 24px 50px -30px rgba(13,61,49,.4)}
+.success .checkmark{color:#fff;background:#E94F73;width:76px;height:76px;border-radius:50%;display:grid!important;place-items:center;margin:0 auto 20px!important;font-size:40px!important}
+.mc{border-radius:26px!important}.mh{border-radius:14px!important;border-left:0!important;background:#FBEBEF!important}
+.ms{color:#C93A62!important}
+.cinput-light,.cinput{border-radius:14px!important}
+</style>
+<script src="/pink/pink-theme.js"></script>
 </body>
 </html>

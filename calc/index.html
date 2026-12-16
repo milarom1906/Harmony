@@ -8,7 +8,7 @@
 <script>
 /* ============================ PASSWORD ============================
    Change the password here, then upload this file again. */
-var CALC_PASSWORD = 'harmony-calc';
+var CALC_PASSWORD = 'Harmony1995';
 </script>
 <script src="/config.js"></script>
 <style>
@@ -149,7 +149,9 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
         <div><label class="l">Page style for the client</label><div class="seg p" id="styleSeg"></div></div>
         <div><label class="l" for="ovr">Different final price? (optional)</label><div class="ov"><span>$</span><input id="ovr" type="number" min="0" step="1" placeholder="auto"></div></div>
       </div>
+      <div class="row"><div><label class="l" for="mpass">Manager passcode <span style="color:var(--mute)">(from the Rewards sheet, Settings tab; saved on this device)</span></label><input id="mpass" type="password" placeholder="Needed once for short one-time links" autocomplete="off"></div></div>
       <button class="btn main" id="gen" type="button">Generate confirmation link</button>
+      <p class="note" id="gnote"></p>
       <div id="lnk" class="hide">
         <b>Link for the client</b>
         <div class="u" id="lnkU"></div>
@@ -324,11 +326,27 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
     var base=location.origin+(S.style==='pink'?'/pink/confirm.html':'/confirm');
     return {url:base+'?'+qs,p:p};
   }
-  $('gen').addEventListener('click',function(){
-    var r=buildLink();if(!r)return;CUR=r.url;
-    $('lnkU').textContent=CUR;$('lnk').classList.remove('hide');
+  try{$('mpass').value=localStorage.getItem('hc_pass')||''}catch(e){}
+  function showLink(r,url,short){
+    CUR=url;$('lnkU').textContent=CUR;$('lnk').classList.remove('hide');
+    $('gnote').textContent=short?'Short one-time link: it works once and expires in 30 days. The booking is saved in your Rewards sheet (Bookings tab).':'Long link (not one-time). Short links need the manager passcode and an internet connection to the script.';
     saveHist({name:$('cname').value.trim(),phone:$('cphone').value.trim(),service:r.p.service,date:r.p.date,time:r.p.time||'',address:r.p.address||'',beds:r.p.beds||'',baths:r.p.baths||'',price:r.p.price,addons:r.p.addons||'',link:CUR,created:new Date().toLocaleString('en-US')});
     $('lnk').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  $('gen').addEventListener('click',function(){
+    var r=buildLink();if(!r)return;
+    var API=window.HARMONY_API||'',pc=$('mpass').value.trim(),b=$('gen');
+    if(!API||!pc){if(API&&!pc)alert('Enter the manager passcode to get a short one-time link. For now here is the long link.');showLink(r,r.url,false);return}
+    b.disabled=true;b.textContent='Creating link…';
+    var data={};Object.keys(r.p).forEach(function(k){data[k]=r.p[k]});data.style=S.style;
+    fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'booking_create',pass:pc,data:data})})
+      .then(function(x){return x.json()}).then(function(res){
+        if(res.ok){try{localStorage.setItem('hc_pass',pc)}catch(e){}showLink(r,location.origin+'/confirm?b='+res.code,true)}
+        else if(res.error==='passcode'){alert('Wrong manager passcode.')}
+        else if(res.error==='busy'){alert('Too many wrong attempts. Try again in 15 minutes.')}
+        else{alert('Could not create a short link ('+(res.error||'error')+'). Here is the long link.');showLink(r,r.url,false)}
+      }).catch(function(){alert('No connection to the script. Here is the long link.');showLink(r,r.url,false)})
+      .then(function(){b.disabled=false;b.textContent='Generate confirmation link'});
   });
   $('lcopy').addEventListener('click',function(){cp(CUR,$('lcopy'),'Copy link')});
   $('lopen').addEventListener('click',function(){if(CUR)window.open(CUR,'_blank')});

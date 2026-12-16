@@ -81,13 +81,14 @@ footer{background:#1E1C1A;padding:44px 40px;text-align:center}
 .res .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 @media(max-width:420px){.bx .gb{width:52px;height:52px}.boxes{gap:8px}}
 </style>
-<script src="config.js"></script>
-<script src="theme.js"></script>
+<script src="/pink/mode.js"></script>
+<script src="/config.js"></script>
+<script src="/pink/pink-theme.js"></script>
 </head>
 <body>
 <nav>
   <a href="/" class="nav-logo">Harmony <span>Cleaning</span></a>
-  <div class="nav-r"><a class="tel" href="tel:+14242357405">&#128222; (424) 235-7405</a><a class="rw" href="/my-rewards.html">Check Rewards</a><a class="cta" href="/#quote">Get a Quote</a></div>
+  <div class="nav-r"><a class="tel" href="tel:+14242357405">&#128222; (424) 235-7405</a><a class="rw" href="/pink/my-rewards.html">Check Rewards</a><a class="cta" href="/#quote">Get a Quote</a></div>
 </nav>
 <div class="pg"><div class="rc">
   <p class="ey">Harmony Gift</p>
@@ -101,9 +102,9 @@ footer{background:#1E1C1A;padding:44px 40px;text-align:center}
 <footer>
   <div class="fl-logo">Harmony <span>Cleaning</span></div>
   <p class="fl-sub">Professional Cleaning Services &middot; Los Angeles, CA</p>
-  <div class="fl-lnks"><a href="/">Home</a><a href="/my-rewards.html">My Rewards</a><a href="tel:+14242357405">(424) 235-7405</a></div>
+  <div class="fl-lnks"><a href="/">Home</a><a href="/pink/my-rewards.html">My Rewards</a><a href="tel:+14242357405">(424) 235-7405</a></div>
 </footer>
-<script src="config.js"></script>
+<script src="/config.js"></script>
 <script>
 (function(){
   var API=window.HARMONY_API||'',$=function(i){return document.getElementById(i)};
@@ -126,9 +127,9 @@ footer{background:#1E1C1A;padding:44px 40px;text-align:center}
     if(r){
       var cr='<b>'+(+r.credits)+' Harmony Credits</b>';
       if(s.status==='Credited'){
-        h='<h2>Congratulations!</h2><div class="gift">'+(+r.credits)+' Harmony Credits</div><p class="sub">Added to your balance. We\'ll apply them to your next cleaning.</p><div class="row"><a class="btn gold" href="my-rewards.html">See my rewards</a></div>';
+        h='<h2>Congratulations!</h2><div class="gift">'+(+r.credits)+' Harmony Credits</div><p class="sub">Added to your balance. We\'ll apply them to your next cleaning.</p><div class="row"><a class="btn gold" href="/pink/my-rewards.html">See my rewards</a></div>';
       }else if(s.status==='Exchanged'){
-        h='<h2>Exchanged</h2><div class="gift">'+(+r.credits)+' Harmony Credits</div><p class="sub">Your gift was exchanged and the credits are in your balance. We\'ll apply them to your next cleaning.</p><div class="row"><a class="btn gold" href="my-rewards.html">See my rewards</a></div>';
+        h='<h2>Exchanged</h2><div class="gift">'+(+r.credits)+' Harmony Credits</div><p class="sub">Your gift was exchanged and the credits are in your balance. We\'ll apply them to your next cleaning.</p><div class="row"><a class="btn gold" href="/pink/my-rewards.html">See my rewards</a></div>';
       }else{
         h='<h2>Congratulations!</h2><div class="gift">'+esc(r.text)+'</div><p class="sub">Tell us when you book and we\'ll add it to your cleaning at no charge. Or exchange it for credits to use on any future cleaning.</p><div class="row" id="act"><button class="btn gold" id="ex">Exchange for '+(+r.credits)+' Harmony Credits</button></div>';
       }

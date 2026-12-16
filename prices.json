@@ -228,6 +228,25 @@
         "move"
       ]
     },
+    "shelves": {
+      "label": "Inside shelves / cabinets",
+      "price": 30,
+      "unit": "from",
+      "from": true,
+      "included_in": [
+        "move"
+      ]
+    },
+    "microwave": {
+      "label": "Inside microwave",
+      "price": 20,
+      "unit": "each"
+    },
+    "airfryer": {
+      "label": "Inside air fryer",
+      "price": 20,
+      "unit": "each"
+    },
     "laundry": {
       "label": "Laundry (wash, dry, fold)",
       "price": 30,

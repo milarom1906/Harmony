@@ -56,7 +56,8 @@
       var e=ex[k],q=+s.extras[k];if(!e||!q)return;
       if(e.included_in&&e.included_in.indexOf(svc)>-1){out.included.push(e.label);return}
       if(e.min_qty&&q<e.min_qty)q=e.min_qty;
-      line(e.label+(e.qty?' × '+q+(e.unit&&e.unit!=='each'?' '+e.unit+(q>1&&e.unit!=='hour'?'s':q>1?'s':''):''):''),e.price*q,'extra');
+      if(e.from)out.from=true;
+      line(e.label+(e.from?' (from)':'')+(e.qty?' × '+q+(e.unit&&e.unit!=='each'?' '+e.unit+(q>1&&e.unit!=='hour'?'s':q>1?'s':''):''):''),e.price*q,'extra');
     });
     if(s.clutter==='pickup'&&cfg.clutter&&svc!=='office'){var cp=clutterPrice(cfg,s.sqft);if(cp!=null)line('Clutter pickup',cp,'extra')}
     out.subtotal=money(out.subtotal);

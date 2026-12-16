@@ -832,8 +832,9 @@ footer{margin-top:40px}
 #qz .qg.cc .qo b{font-size:14px!important;line-height:1.2}
 #qz .qg.cc .qo small{font-size:12px!important;line-height:1.3}
 #qz .qg.cc .qo.im span{padding:0 4px!important}
-.qg.ex .qopts{display:flex!important;flex-wrap:wrap;gap:8px!important}
-.qg.ex .qo.im{flex:none;min-height:44px!important;padding:4px 14px 4px 4px!important;border-radius:999px!important;gap:8px!important;flex-direction:row!important;align-items:center!important}
+.qg.inc .qopts{display:flex!important;flex-wrap:wrap;gap:8px!important}.qinc{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:#EEF4F1;border:1px solid #B9CFC6;color:var(--green);font:600 14px/1 "Schibsted Grotesk",sans-serif;cursor:default}.qinc i{font-style:normal;color:var(--green2);font-weight:700}
+#qz .qg.ex .qopts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}@media(min-width:700px){#qz .qg.ex .qopts{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.qg.ex .qo.im{flex:none;width:100%;box-sizing:border-box;justify-content:flex-start;min-height:44px!important;padding:4px 14px 4px 4px!important;border-radius:999px!important;gap:8px!important;flex-direction:row!important;align-items:center!important}
 .qg.ex .qo.im img{width:36px!important;height:36px!important;aspect-ratio:1!important;border-radius:50%!important;object-fit:cover}
 .qg.ex .qo b{font-size:14px!important}
 .qg.sv .qopts{display:flex!important;flex-wrap:wrap}
@@ -1209,7 +1210,7 @@ const render=()=>{
  if(qs==2){
   if(Q.svc!=='Move-In/Out')h+=seg('How often?','freq',FR);
   h+=seg('Products','scent',SC);
-  const ex=EXS[Q.svc];if(ex)h+=grp('Extras <small>(optional)</small>',(INC[Q.svc]||[]).map(v=>{const im=(EX.find(x=>x[0]===v)||[])[1];return `<div class="qo im qi" aria-disabled="true"><img src="${iu(im)}" alt="" loading="lazy"><span><b>${exLab(v)}</b><small>Included · empty home</small></span><i class="qck" aria-hidden="true">✓</i></div>`}).join('')+EX.filter(x=>ex.includes(x[0])).map(([v,im])=>chip('extras',v,exLab(v),exSub(v),im,1)).join(''),'ex');h+=`<div id="qcnt">${cntHtml()}</div>`;
+  const ex=EXS[Q.svc];if(ex){if((INC[Q.svc]||[]).length)h+=grp('Already included <small>(empty home)</small>',INC[Q.svc].map(v=>`<span class="qinc" aria-disabled="true"><i aria-hidden="true">✓</i>${exLab(v)}</span>`).join(''),'inc');h+=grp('Extras <small>(optional)</small>',EX.filter(x=>ex.includes(x[0])).map(([v,im])=>chip('extras',v,exLab(v),exSub(v),im,1)).join(''),'ex')}h+=`<div id="qcnt">${cntHtml()}</div>`;
   if(Q.svc==='Home Cleaning')h+=grp('Before we arrive',[['Cleaning Only','Cleaning only','tidy-clean'],['Cleaning + Clutter Pickup','+ Clutter pickup','ex-clutter']].map(([v,s,im])=>chip('tidy',v,s,'',im)).join(''),'ex');
   h+=`<label class="qt">Allergies or sensitivities <small>(optional)</small><input id="qallergy" value="${esc(Q.allergy)}" placeholder="e.g. no bleach, sensitive to strong smells" data-1p-ignore data-lpignore="true" data-form-type="other"></label>`;
  }

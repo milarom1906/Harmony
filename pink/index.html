@@ -482,6 +482,13 @@ footer .legal a{color:var(--mute)}
 @media(min-width:900px){footer .legal{padding-left:var(--pad);padding-right:var(--pad)}}
 .pane::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(120px,22vh,240px);background:linear-gradient(180deg,rgba(245,239,240,0),rgba(245,239,240,.55) 45%,#F5EFF0);z-index:-2;pointer-events:none}
 .ba .pair.real{aspect-ratio:4/3;background:#F4EFF0}
+.ba .pair.real img{cursor:zoom-in}
+.lbx{position:fixed;inset:0;z-index:10000;background:rgba(13,30,26,.92);display:none;align-items:center;justify-content:center;padding:56px 64px;touch-action:pan-y}
+.lbx.on{display:flex}.lbx img{max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.lbx button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#0D3D31;font:600 24px/1 "Schibsted Grotesk",sans-serif;cursor:pointer;display:grid;place-items:center}
+.lbx .x{top:14px;right:14px}.lbx .p{left:14px;top:50%;transform:translateY(-50%)}.lbx .n{right:14px;top:50%;transform:translateY(-50%)}
+.lbx .c{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#fff;font:600 13px "Schibsted Grotesk",sans-serif;letter-spacing:.08em}
+@media(max-width:599px){.lbx{padding:64px 10px}.lbx .p,.lbx .n{top:auto;bottom:10px;transform:none}.lbx .c{bottom:26px}}
 .ba .pair.real.fit{background:#fff;border:1px solid #EADFE2}.ba .pair.real.fit img{object-fit:contain}
 @media(min-width:600px) and (max-width:899px){.ba{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* ===== Round 3 ===== */
@@ -1125,6 +1132,18 @@ const bcur=()=>{const w=bael.children[0].offsetWidth;return Math.round(bael.scro
 bael.addEventListener('scroll',()=>{const i=bcur();bdots.forEach((d,j)=>d.classList.toggle('on',j==i))},{passive:true});
 $('#bprev').onclick=()=>bgo(bcur()-1);$('#bnext').onclick=()=>bgo(bcur()+1);
 $('#bdots').onclick=e=>{const d=e.target.closest('i');if(d)bgo(+d.dataset.i)};
+/* photo viewer: tap a photo to open it large, then flip through with arrows, keys or swipe */
+{const lb=document.createElement('div');lb.className='lbx';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Photo viewer');lb.innerHTML='<button class="x" aria-label="Close">&times;</button><button class="p" aria-label="Previous photo">&#8249;</button><img alt=""><button class="n" aria-label="Next photo">&#8250;</button><div class="c"></div>';document.body.appendChild(lb);
+let li=0,sx=null;const pics=()=>[...bael.querySelectorAll('img')];
+const show=i=>{const L=pics();if(!L.length)return;li=(i+L.length)%L.length;const im=L[li];lb.querySelector('img').src=im.currentSrc||im.src;lb.querySelector('img').alt=im.alt;lb.querySelector('.c').textContent=(li+1)+' / '+L.length;bgo(li)};
+const open=i=>{lb.classList.add('on');document.documentElement.style.overflow='hidden';show(i);lb.querySelector('.x').focus()};
+const close=()=>{lb.classList.remove('on');document.documentElement.style.overflow=''};
+bael.addEventListener('click',e=>{const im=e.target.closest('img');if(im)open(pics().indexOf(im))});
+lb.querySelector('.x').onclick=close;lb.querySelector('.p').onclick=()=>show(li-1);lb.querySelector('.n').onclick=()=>show(li+1);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(li-1);else if(e.key==='ArrowRight')show(li+1)});
+lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)show(li+(d<0?1:-1))},{passive:true})}
 if($('#apt')){const t=$('#apt'),n=t.children.length;$('#adots').innerHTML=[...t.children].map((x,i)=>`<i data-i="${i}"></i>`).join('');const ds=[...$('#adots').children];
 const cur=()=>Math.round(t.scrollLeft/(t.children[0].offsetWidth+parseFloat(getComputedStyle(t).columnGap||0)));
 const go=i=>{i=Math.max(0,Math.min(n-1,i));t.scrollTo({left:t.children[i].offsetLeft-t.offsetLeft,behavior:reduce?'auto':'smooth'})};

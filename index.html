@@ -1,6 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+if (['harmonycleaningla.com', 'www.harmonycleaningla.com'].includes(location.hostname)) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', 'G-42SGN7B24X', {
+    page_location: location.origin + location.pathname,
+    page_referrer: document.referrer.split(/[?#]/)[0],
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-42SGN7B24X';
+  document.head.appendChild(tag);
+}
+</script>
 <script src="/pink/mode.js"></script>
 <script src="/pricing.js"></script>
 <script src="/config.js"></script>
@@ -1300,7 +1317,7 @@ $('#qnext').onclick=()=>{sync();const m=need();if(m){$('#qerr').textContent=m;tr
  const done=preview=>{sending=false;b.disabled=false;b.textContent='Send';$('#qf').hidden=true;$('#qsteps').hidden=true;const d=$('#qdone');d.hidden=false;
   d.innerHTML=`<div class="okc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Thank you, ${esc(Q.name.trim().split(' ')[0])}!</h3><p>Your request is in. A Harmony manager will contact you by ${Q.contact==='SMS'?'text':'phone'} shortly with your personalized quote.</p><p class="sm">Questions now? Call or text <a href="tel:+14242357405">${PHONE}</a>.</p><button type="button" class="btn gs" id="qagain">Request another quote</button>${preview?'<p class="pv">Preview only: this request was not sent. Sending works on the live site once the EmailJS keys are added.</p>':''}`;top()};
  sendMail('New Quote Request — Harmony Cleaning ('+Q.svc+')',msg,{client_name:Q.name.trim(),client_phone:Q.phone.trim(),client_email:'Not provided',service:Q.svc,beds:Q.beds||'N/A',baths:Q.baths||'N/A',price:'Estimate (internal): '+EST.short,addons:msg,confirmed_at:stamp()})
-  .then(()=>done(false),e=>{sending=false;b.disabled=false;b.textContent='Send';if(e==='preview'&&!EJ.publicKey)done(true);else $('#qerr').textContent='Sorry, we couldn’t send your request. Please try again, or call us at '+PHONE+'.'})};
+  .then(()=>{done(false);window.gtag?.('event','generate_lead',{method:'quote'})},e=>{sending=false;b.disabled=false;b.textContent='Send';if(e==='preview'&&!EJ.publicKey)done(true);else $('#qerr').textContent='Sorry, we couldn’t send your request. Please try again, or call us at '+PHONE+'.'})};
 $('#qdone').addEventListener('click',e=>{if(!e.target.closest('#qagain'))return;Object.assign(Q,{svc:'',otype:'',hours:'3',cond:'',beds:'',baths:'',sqft:'',pets:'',freq:'',extras:[],cnt:{},tidy:'',allergy:'',scent:'',area:''});qs=0;$('#qdone').hidden=true;$('#qdone').innerHTML='';$('#qf').hidden=false;$('#qsteps').hidden=false;render();top()});
 render();
 /* Get My Code: on phones open the messages app; on a computer show the number instead of a confusing app prompt */
@@ -1314,7 +1331,7 @@ $('#cbf').addEventListener('submit',e=>{e.preventDefault();const f=e.target,n=f.
  if(!n)return er.textContent='Please enter your name.';if(!phoneOk(p))return er.textContent='Please enter a valid phone number.';if(!f.cbok.checked)return er.textContent='Please check the box so we can call you.';er.textContent='';
  const msg='CALLBACK REQUEST\nName: '+n+'\nPhone: '+p+'\nBest time: '+f.cbtime.value+'\nConsent to be contacted: Yes\n\nSubmitted: '+stamp();
  const ok=pv=>{f.classList.add('done');$('#cbsent').textContent=pv?'Preview only: not sent. Sending works on the live site once the EmailJS keys are added.':'Thank you! We will call you back '+f.cbtime.value.toLowerCase()+'.'};
- sendMail('Callback Request — Harmony Cleaning',msg,{client_name:n,client_phone:p,client_email:'Not provided',service:'Callback',addons:msg,confirmed_at:stamp()}).then(()=>ok(false),e2=>{if(e2==='preview'&&!EJ.publicKey)ok(true);else er.textContent='Sorry, we couldn’t send it. Please call us at '+PHONE+'.'})});
+ sendMail('Callback Request — Harmony Cleaning',msg,{client_name:n,client_phone:p,client_email:'Not provided',service:'Callback',addons:msg,confirmed_at:stamp()}).then(()=>{ok(false);window.gtag?.('event','generate_lead',{method:'callback'})},e2=>{if(e2==='preview'&&!EJ.publicKey)ok(true);else er.textContent='Sorry, we couldn’t send it. Please call us at '+PHONE+'.'})});
 
 
 /* reveal */

@@ -5,12 +5,30 @@
 if (['harmonycleaningla.com', 'www.harmonycleaningla.com'].includes(location.hostname)) {
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+  });
   gtag('js', new Date());
-  gtag('config', 'G-42SGN7B24X', {
-    page_location: location.origin + location.pathname,
+  const landing = new URL(location.origin + location.pathname);
+  const query = new URLSearchParams(location.search);
+  for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id']) {
+    if (query.has(key)) landing.searchParams.set(key, query.get(key));
+  }
+  gtag('set', {
+    page_location: landing.href,
     page_referrer: document.referrer.split(/[?#]/)[0],
     allow_google_signals: false,
     allow_ad_personalization_signals: false
+  });
+  gtag('config', 'G-42SGN7B24X');
+  gtag('config', 'AW-18294489170');
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href]');
+    if (link && ['tel:', 'sms:'].includes(link.protocol)) {
+      gtag('event', link.protocol === 'tel:' ? 'phone_click' : 'sms_click', {
+        send_to: 'G-42SGN7B24X'
+      });
+    }
   });
   const tag = document.createElement('script');
   tag.async = true;

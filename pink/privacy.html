@@ -1,6 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+if (['harmonycleaningla.com', 'www.harmonycleaningla.com'].includes(location.hostname)) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', 'G-42SGN7B24X', {
+    page_location: location.origin + location.pathname,
+    page_referrer: document.referrer.split(/[?#]/)[0],
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-42SGN7B24X';
+  document.head.appendChild(tag);
+}
+</script>
 <script src="/pink/mode.js"></script>
 <script src="/pink/gate.js"></script>
 <meta charset="utf-8">

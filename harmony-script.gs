@@ -46,6 +46,7 @@ function doGet(e) {
   try {
     if (p.gallery) return out(galleryList());
     if (p.booking) return out(bookingPublic(p.booking));
+    if (p.slug) return out(bookingBySlug(p.slug));
     if (p.t) return out(giftPublic(p.t));
     if (p.phone) return out(rewardsLookup(p.phone));
   } catch (err) { return out({ ok: false, error: 'server' }); }
@@ -479,9 +480,10 @@ function giftSet(b) {
 /* A code works once, and expires after BOOK_DAYS days.                */
 /* ------------------------------------------------------------------ */
 var BOOK_HEAD = ['Code', 'Created', 'Status', 'Client name (manager)', 'Service', 'Date', 'Time', 'Price ($)',
-  'Confirmed at', 'Confirmed by (name)', 'Confirmed phone', 'Confirmed address', 'Booking data (do not edit)'];
+  'Confirmed at', 'Confirmed by (name)', 'Confirmed phone', 'Confirmed address', 'Booking data (do not edit)',
+  'Link name', 'Client estimate: date', 'Client estimate: time'];
 var BOOK_DAYS = 30;
-var BOOK_KEYS = ['service', 'date', 'time', 'address', 'beds', 'baths', 'size', 'price', 'reg', 'disc', 'from', 'addons', 'client', 'style'];
+var BOOK_KEYS = ['service', 'date', 'time', 'address', 'beds', 'baths', 'size', 'price', 'reg', 'disc', 'from', 'addons', 'client', 'style', 'pct'];
 
 function bookingSheet() {
   var sh = sheet(TAB.bookings);
@@ -491,7 +493,33 @@ function bookingSheet() {
     r.setValues([BOOK_HEAD]);
     try { r.setFontWeight('bold').setBackground('#2A2826').setFontColor('#FFFFFF'); sh.setFrozenRows(1); sh.setColumnWidths(1, BOOK_HEAD.length, 150); } catch (e) {}
   }
+  /* older sheets: add the new columns on the right */
+  try {
+    var have = sh.getRange(1, 1, 1, BOOK_HEAD.length).getValues()[0];
+    for (var c = 13; c < BOOK_HEAD.length; c++) {
+      if (!have[c]) sh.getRange(1, c + 1).setValue(BOOK_HEAD[c]).setFontWeight('bold').setBackground('#2A2826').setFontColor('#FFFFFF');
+    }
+  } catch (e) {}
   return sh;
+}
+
+/* Short readable link name: "olga-4245550123" (name + phone) or "olga-482913" (random digits when no phone). */
+var TRANSLIT = { 'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'h','ц':'c','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya' };
+function slugName(n) {
+  var f = (n || '').toString().trim().toLowerCase().split(/\s+/)[0] || '', o = '';
+  for (var i = 0; i < f.length; i++) { var ch = f.charAt(i); o += TRANSLIT[ch] != null ? TRANSLIT[ch] : ch; }
+  o = o.normalize ? o.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : o;
+  o = o.replace(/[^a-z]/g, '').slice(0, 16);
+  return o || 'quote';
+}
+function makeSlug(name, phone, given) {
+  var g = (given || '').toString().toLowerCase().trim();
+  if (/^[a-z]{1,16}-\d{4,10}$/.test(g)) return g;
+  var ph = digits(phone);
+  if (ph.length >= 10) return slugName(name) + '-' + ph.slice(-10);
+  var r = '';
+  for (var i = 0; i < 6; i++) r += Math.floor(Math.random() * 10);
+  return slugName(name) + '-' + r;
 }
 
 function newBookingCode(existing) {
@@ -518,14 +546,15 @@ function bookingCreate(b) {
   var pc = checkPass(b.pass, S);
   if (pc !== 'ok') return { ok: false, error: pc === 'busy' ? 'busy' : 'passcode' };
   var d = cleanBooking(b.data);
-  if (!d.service || !d.price || !d.date) return { ok: false, error: 'data' };
+  if (!d.service || !d.price) return { ok: false, error: 'data' };
   var sh = bookingSheet(), t = table(TAB.bookings), ex = {};
   t.rows.forEach(function (r) { if (r[0]) ex[r[0].toString()] = 1; });
   var code = newBookingCode(ex);
   if (!code) return { ok: false, error: 'server' };
-  sh.appendRow([code, new Date(), 'Pending', d.client || '', d.service, d.date, d.time || '', d.price,
-    '', '', '', '', JSON.stringify(d)]);
-  return { ok: true, code: code, link: S.site + '/confirm?b=' + code };
+  var slug = makeSlug(d.client, b.phone, b.slug);
+  sh.appendRow([code, new Date(), 'Pending', d.client || '', d.service, d.date || '', d.time || '', d.price,
+    '', '', '', '', JSON.stringify(d), slug, '', '']);
+  return { ok: true, code: code, slug: slug, link: S.site + '/' + slug };
 }
 
 function findBooking(code) {
@@ -538,6 +567,18 @@ function findBooking(code) {
     if ((t.rows[i][0] || '').toString() === code) return { t: t, i: i, row: t.rows[i], rowNum: i + 2, code: code };
   }
   return null;
+}
+
+/* newest booking with this link name; the page itself reports used/expired */
+function bookingBySlug(slug) {
+  slug = (slug || '').toString().toLowerCase().trim();
+  if (!/^[a-z]{1,16}-\d{4,10}$/.test(slug)) return { ok: false, error: 'notfound' };
+  if (!sheet(TAB.bookings)) return { ok: false, error: 'notfound' };
+  var t = table(TAB.bookings);
+  for (var i = t.rows.length - 1; i >= 0; i--) {
+    if ((t.rows[i][13] || '').toString() === slug && t.rows[i][0]) return { ok: true, code: t.rows[i][0].toString() };
+  }
+  return { ok: false, error: 'notfound' };
 }
 
 function bookingStatus(f) {
@@ -574,6 +615,9 @@ function bookingConfirm(b) {
   var sh = bookingSheet();
   sh.getRange(f.rowNum, 3).setValue('Confirmed');
   sh.getRange(f.rowNum, 9, 1, 4).setValues([[new Date(), name, phone, addr]]);
+  var pd = d.date ? '' : (b.pref_date || '').toString().trim().slice(0, 12);
+  var pt = d.time ? '' : (b.pref_time || '').toString().trim().slice(0, 40);
+  if (pd || pt) sh.getRange(f.rowNum, 15, 1, 2).setValues([[pd, pt]]);
   return { ok: true };
 }
 

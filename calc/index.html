@@ -99,6 +99,11 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
         <div><label class="l" for="cname">Name</label><input id="cname" type="text" placeholder="Client name" autocomplete="off"></div>
         <div><label class="l" for="cphone">Phone</label><input id="cphone" type="tel" placeholder="(xxx) xxx-xxxx" autocomplete="off"></div>
       </div>
+      <div class="row two" style="margin-top:14px">
+        <div><label class="l" for="dpct">Discount, % <span style="color:var(--mute)">(shown to the client as a crossed-out price)</span></label>
+          <div class="ov"><input id="dpct" type="number" min="0" max="90" step="1" value="15"><span>%</span></div>
+          <div class="seg dq" id="dq" style="margin-top:8px"></div></div>
+      </div>
     </section>
 
     <section class="card">
@@ -135,7 +140,7 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
     </section>
 
     <section class="card">
-      <h2>Booking</h2>
+      <h2>Booking <small style="text-transform:none;letter-spacing:0;color:var(--mute);font-weight:400">· date and time are optional: if empty, the client suggests an estimate</small></h2>
       <div class="row two">
         <div><label class="l" for="bdate">Date</label><input id="bdate" type="date"></div>
         <div><label class="l" for="btime">Time</label><input id="btime" type="text" list="times" placeholder="e.g. 10:00 AM" autocomplete="off"><datalist id="times"></datalist></div>
@@ -145,11 +150,10 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
 
     <section class="card">
       <h2>Confirmation link</h2>
-      <div class="row two">
-        <div><label class="l">Page style for the client</label><div class="seg p" id="styleSeg"></div></div>
+      <div class="row">
         <div><label class="l" for="ovr">Different final price? (optional)</label><div class="ov"><span>$</span><input id="ovr" type="number" min="0" step="1" placeholder="auto"></div></div>
       </div>
-      <div class="row"><div><label class="l" for="mpass">Manager passcode <span style="color:var(--mute)">(from the Rewards sheet, Settings tab; saved on this device)</span></label><input id="mpass" type="password" placeholder="Needed once for short one-time links" autocomplete="off"></div></div>
+      <div class="row"><div><label class="l" for="mpass">Manager passcode <span style="color:var(--mute)">(saved on this device)</span></label><input id="mpass" type="password" placeholder="Needed once for short one-time links" autocomplete="off"></div></div>
       <button class="btn main" id="gen" type="button">Generate confirmation link</button>
       <p class="note" id="gnote"></p>
       <div id="lnk" class="hide">
@@ -158,7 +162,6 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
         <div class="acts">
           <button class="btn" id="lcopy" type="button">Copy link</button>
           <button class="btn" id="lsms" type="button">Send by SMS</button>
-          <button class="btn" id="lshort" type="button">Shorten</button>
           <button class="btn" id="lopen" type="button">Preview</button>
         </div>
       </div>
@@ -190,7 +193,7 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
     if($('lgp').value===CALC_PASSWORD){try{sessionStorage.setItem('harmonyCalc','1')}catch(x){}unlock()}
     else{$('lge').textContent='Wrong password';$('lgp').value='';$('lgp').focus()}});
 
-  var CFG=null,S={first:1,svc:'standard',heavy:false,beds:'2',baths:'2',sqft:'unsure',olv:'standard',osz:'1000',hrs:3,ex:{},clutter:false,style:null};
+  var CFG=null,S={first:1,pct:15,svc:'standard',heavy:false,beds:'2',baths:'2',sqft:'unsure',olv:'standard',osz:'1000',hrs:3,ex:{},clutter:false,style:null};
   var SVC=[['standard','Standard'],['deep','Deep'],['move','Move-In / Out'],['airbnb','Airbnb turnover'],['office','Office'],['organizing','Organizing']];
   var LINKSVC={standard:'standard',deep:'deep',move:'move',airbnb:'airbnb',office:'office',organizing:'organization'};
   var SVCNAME={standard:'Standard',deep:'Deep',move:'Move-In/Out',airbnb:'Airbnb',office:'Office',organization:'Organizing'};
@@ -204,11 +207,9 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
   function opts(sel,list,cur){sel.innerHTML=list.map(function(a){return '<option value="'+a[0]+'"'+(String(a[0])===String(cur)?' selected':'')+'>'+a[1]+'</option>'}).join('')}
 
   function build(){
-    seg($('firstSeg'),[[1,'First time with us (−15%)'],[0,'Ordered before (regular price)']],S.first,function(v){S.first=+v;calc()});
+    seg($('firstSeg'),[[1,'First time with us (−15%)'],[0,'Ordered before (regular price)']],S.first,function(v){S.first=+v;S.pct=S.first?(CFG.first_clean_discount_percent||15):0;$('dpct').value=S.pct;calc()});
     seg($('svcSeg'),SVC,S.svc,function(v){S.svc=v;if(v==='office'||v==='organizing'){S.ex={};S.clutter=false}layout();calc()});
-    var def=(window.HARMONY_THEME==='pink')?'pink':'beige';
-    try{S.style=localStorage.getItem('hc_confirm_style')||def}catch(e){S.style=def}
-    seg($('styleSeg'),[['pink','Pink (new site)'],['beige','Beige (current site)']],S.style,function(v){S.style=v;try{localStorage.setItem('hc_confirm_style',v)}catch(e){}});
+    S.style='pink';
     opts($('beds'),[[0,'Studio'],[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6+ (custom)']],S.beds);
     opts($('baths'),[[1,'1'],[1.5,'1.5'],[2,'2'],[2.5,'2.5'],[3,'3'],[3.5,'3.5'],[4,'4'],[5,'5'],[6,'6+ (custom)']],S.baths);
     var sq=[['unsure','Not sure (starting price)']].concat(CFG.sqft_buckets.map(function(b){return [b.id,b.label]})).concat([['over','Over 4,000 (custom quote)']]);
@@ -223,6 +224,9 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
     $('heavy').addEventListener('change',function(){S.heavy=$('heavy').checked;calc()});
     $('ohr').addEventListener('input',function(){S.hrs=+$('ohr').value||3;calc()});
     $('ovr').addEventListener('input',calc);
+    S.pct=CFG.first_clean_discount_percent||15;$('dpct').value=S.pct;
+    seg($('dq'),[[0,'No discount'],[5,'5%'],[10,'10%'],[15,'15%'],[20,'20%']],-1,function(v){S.pct=+v;$('dpct').value=v;calc();var el=$('dq');Array.prototype.forEach.call(el.children,function(x){x.setAttribute('aria-pressed','false')})});
+    $('dpct').addEventListener('input',function(){var v=parseFloat($('dpct').value);S.pct=isNaN(v)?0:Math.max(0,Math.min(90,v));calc()});
     layout();calc();window.__ready=1;if(window.__unlock)window.__unlock();
   }
 
@@ -268,13 +272,14 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
   $('exl').addEventListener('input',function(e){if(e.target.classList.contains('qty')){var it=e.target.closest('.it'),k=it.dataset.k;if(S.ex[k]){S.ex[k]=Math.max(CFG.extras[k].min_qty||1,+e.target.value||1);calc()}}});
 
   function calc(){
-    var first=!!S.first,pct=CFG.first_clean_discount_percent||15,svc=S.svc,o,html='',txt=[];
+    var pct=S.pct||0,first=pct>0,svc=S.svc,o,html='',txt=[];
     if(svc==='organizing'){
-      var e=CFG.extras.organizing,h=Math.max(e.min_qty||3,S.hrs),sub=h*e.price,d=first?Math.round(sub*pct)/100:0;
-      o={lines:[{label:'Home organizing × '+h+' hours',amount:sub}],subtotal:sub,discount:d,total:sub-d,custom:false,from:false,included:[]};
+      var e=CFG.extras.organizing,h=Math.max(e.min_qty||3,S.hrs),sub=h*e.price;
+      o={lines:[{label:'Home organizing × '+h+' hours',amount:sub}],subtotal:sub,discount:0,total:sub,custom:false,from:false,included:[]};
     }else{
-      o=Harmony.price(CFG,{service:svc,heavy:S.heavy,beds:+S.beds,baths:+S.baths,sqft:S.sqft,officeLevel:S.olv,officeSqft:S.osz==='over'?'over':+S.osz,extras:S.ex,clutter:S.clutter?'pickup':'',first:first});
+      o=Harmony.price(CFG,{service:svc,heavy:S.heavy,beds:+S.beds,baths:+S.baths,sqft:S.sqft,officeLevel:S.olv,officeSqft:S.osz==='over'?'over':+S.osz,extras:S.ex,clutter:S.clutter?'pickup':'',first:false});
     }
+    if(!o.custom){o.discount=Math.round(o.subtotal*pct)/100;o.total=Math.round((o.subtotal-o.discount)*100)/100}
     O=o;
     var ovv=$('ovr').value;OVR=(ovv!==''&&+ovv>=0)?+ovv:null;
     if(o.custom){
@@ -284,10 +289,10 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
     html+='<ul class="lines">'+o.lines.map(function(l){return '<li><span>'+l.label+'</span><span>'+fmt(l.amount)+'</span></li>'}).join('')+'</ul>';
     var pre=o.from?'from ':'';
     html+='<div class="tot reg"><span>Regular price</span><b>'+pre+fmt(o.subtotal)+'</b></div>';
-    if(first){html+='<div class="tot dis"><span>First cleaning −'+pct+'%</span><b>−'+fmt(o.discount)+'</b></div>'}
-    else{html+='<div class="tot dis"><span>No discount (returning client)</span><b>—</b></div>'}
+    if(first){html+='<div class="tot dis"><span>Discount −'+pct+'%</span><b>−'+fmt(o.discount)+'</b></div>'}
+    else{html+='<div class="tot dis"><span>No discount</span><b>—</b></div>'}
     var shown=OVR!=null?fmt(OVR):pre+fmt(o.total);
-    html+='<div class="fin"><small>'+(OVR!=null?'Final price (set by you)':first?'Total for the first cleaning':'Total')+'</small><div class="big">'+shown+'</div></div>';
+    html+='<div class="fin"><small>'+(OVR!=null?'Final price (set by you)':first?'Total after '+pct+'% discount':'Total')+'</small><div class="big">'+shown+'</div></div>';
     if(o.included&&o.included.length)html+='<p class="note">Included in the price: '+o.included.join(', ')+'.</p>';
     if(isRes()&&S.sqft==='unsure')html+='<p class="note">Square footage not chosen, so this is the starting price.</p>';
     if(S.ex.shelves&&!(CFG.extras.shelves.included_in||[]).includes(svc))html+='<p class="note">Shelves inside: “from $30”, the final price depends on the number of shelves (priced from photos).</p>';
@@ -295,10 +300,10 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
     txt.push(SVC.filter(function(x){return x[0]===svc})[0][1]+(S.heavy?' (heavy build-up)':''));
     o.lines.forEach(function(l){txt.push(l.label+': '+fmt(l.amount))});
     txt.push('Regular price: '+pre+fmt(o.subtotal));
-    txt.push(first?'First cleaning −'+pct+'%: −'+fmt(o.discount):'No discount');
+    txt.push(first?'Discount −'+pct+'%: −'+fmt(o.discount):'No discount');
     txt.push('Total: '+(OVR!=null?fmt(OVR):pre+fmt(o.total)));
     LAST=txt.join('\n');
-    bar(first?'First cleaning total':'Total',shown);
+    bar(first?'Total after '+pct+'% off':'Total',shown);
   }
   function bar(l,v){$('barL').textContent=l;$('barV').textContent=v}
   $('barB').addEventListener('click',function(){$('res').scrollIntoView({behavior:'smooth'})});
@@ -310,8 +315,8 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
     var o=O;if(!o)return null;
     if(o.custom){alert('This is a custom quote. Set the final price yourself in "Different final price?" first.');if(OVR==null)return null}
     var date=$('bdate').value;
-    if(!date){alert('Please choose the cleaning date.');$('bdate').focus();return null}
-    var svc=LINKSVC[S.svc],p={service:svc,date:date};
+    var svc=LINKSVC[S.svc],p={service:svc};
+    if(date)p.date=date;
     var t=$('btime').value.trim();if(t)p.time=t;
     var a=$('baddr').value.trim();if(a)p.address=a;
     if(isRes()){
@@ -320,35 +325,35 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
       if(b)p.size=b.label+' sq ft';
     }else if(S.svc==='office'){p.size=(S.olv==='deep'?'Deep, ':'Standard, ')+'up to '+(+S.osz).toLocaleString()+' sq ft'}
     else if(S.svc==='organizing'){p.size=Math.max(3,S.hrs)+' hours'}
-    var extra=(o.lines||[]).slice(1).map(function(l){return l.label+' '+fmt(l.amount)});
-    if(O&&O.included&&O.included.length&&S.svc==='airbnb')extra.push('Laundry included');
+    var extra=(o.lines||[]).filter(function(l){return l.kind==='extra'}).map(function(l){return l.label.replace(/ \(from\)/,'')});
+    if(O&&O.included&&O.included.length&&S.svc==='airbnb')extra.push('Laundry');
     if(extra.length)p.addons=extra.join(', ');
     var tot=OVR!=null?OVR:o.total;p.price=num(tot);
     if(OVR==null){
-      if(S.first&&o.discount>0){p.reg=num(o.subtotal);p.disc=num(o.discount)}
+      if(S.pct>0&&o.discount>0){p.reg=num(o.subtotal);p.disc=num(o.discount);p.pct=num(S.pct)}
       if(o.from)p.from='1';
     }
     var nm=$('cname').value.trim();if(nm)p.client=nm;
     var qs=Object.keys(p).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(p[k])}).join('&');
-    var base=location.origin+(S.style==='pink'?'/pink/confirm.html':'/confirm');
+    var base=location.origin+'/confirm.html';
     return {url:base+'?'+qs,p:p};
   }
   try{$('mpass').value=localStorage.getItem('hc_pass')||''}catch(e){}
   function showLink(r,url,short){
     CUR=url;$('lnkU').textContent=CUR;$('lnk').classList.remove('hide');
-    $('gnote').textContent=short?'Short one-time link: it works once and expires in 30 days. The booking is saved in your Rewards sheet (Bookings tab).':'Long link (not one-time). Short links need the manager passcode and an internet connection to the script.';
+    $('gnote').textContent=short?'Short link: it works until the client confirms, and expires in 30 days. The booking is saved in your Rewards sheet (Bookings tab).':'Long link (not one-time). The short link needs the manager passcode and a connection to the script.';
     saveHist({name:$('cname').value.trim(),phone:$('cphone').value.trim(),service:r.p.service,date:r.p.date,time:r.p.time||'',address:r.p.address||'',beds:r.p.beds||'',baths:r.p.baths||'',price:r.p.price,addons:r.p.addons||'',link:CUR,created:new Date().toLocaleString('en-US')});
     $('lnk').scrollIntoView({behavior:'smooth',block:'nearest'});
   }
   $('gen').addEventListener('click',function(){
     var r=buildLink();if(!r)return;
     var API=window.HARMONY_API||'',pc=$('mpass').value.trim(),b=$('gen');
-    if(!API||!pc){if(API&&!pc)alert('Enter the manager passcode to get a short one-time link. For now here is the long link.');showLink(r,r.url,false);return}
+    if(!API||!pc){if(API&&!pc)alert('Enter the manager passcode to get the short link. For now here is the long link.');showLink(r,r.url,false);return}
     b.disabled=true;b.textContent='Creating link…';
     var data={};Object.keys(r.p).forEach(function(k){data[k]=r.p[k]});data.style=S.style;
-    fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'booking_create',pass:pc,data:data})})
+    fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'booking_create',pass:pc,phone:$('cphone').value.trim(),data:data})})
       .then(function(x){return x.json()}).then(function(res){
-        if(res.ok){try{localStorage.setItem('hc_pass',pc)}catch(e){}showLink(r,location.origin+'/confirm?b='+res.code,true)}
+        if(res.ok){try{localStorage.setItem('hc_pass',pc)}catch(e){}showLink(r,location.origin+'/'+res.slug,true)}
         else if(res.error==='passcode'){alert('Wrong manager passcode.')}
         else if(res.error==='busy'){alert('Too many wrong attempts. Try again in 15 minutes.')}
         else{alert('Could not create a short link ('+(res.error||'error')+'). Here is the long link.');showLink(r,r.url,false)}
@@ -358,11 +363,6 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
   $('lcopy').addEventListener('click',function(){cp(CUR,$('lcopy'),'Copy link')});
   $('lopen').addEventListener('click',function(){if(CUR)window.open(CUR,'_blank')});
   $('lsms').addEventListener('click',function(){sms($('cphone').value,$('cname').value,CUR)});
-  $('lshort').addEventListener('click',function(){
-    if(!CUR)return;var b=$('lshort');b.textContent='Shortening…';
-    fetch('https://tinyurl.com/api-create.php?url='+encodeURIComponent(CUR)).then(function(r){return r.text()}).then(function(s){
-      if(!/^https?:\/\//.test(s))throw 0;CUR=s;$('lnkU').textContent=s;cp(s,b,'Shorten')}).catch(function(){b.textContent='Shorten';alert('Could not shorten the link. The long link still works.')});
-  });
   function cp(t,b,lab){try{navigator.clipboard.writeText(t);b.textContent='Copied ✓'}catch(e){b.textContent='Copy manually'}setTimeout(function(){b.textContent=lab},1600)}
   function sms(phone,name,link){
     if(!link)return;var d=(phone||'').replace(/\D/g,'');if(d.length===10)d='1'+d;
@@ -382,7 +382,7 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
   function renderHist(){
     var h=hist(),el=$('hist');
     if(!h.length){el.innerHTML='<div class="note">No links yet.</div>';return}
-    el.innerHTML=h.map(function(x,i){return '<div class="h"><div><b>'+esc(x.name||'Client')+(x.phone?' · '+esc(x.phone):'')+'</b><small>'+esc(SVCNAME[x.service]||x.service)+' · '+esc(x.date)+(x.time?' '+esc(x.time):'')+'</small><small>'+esc(x.created||'')+'</small></div><div class="a"><span class="pc">$'+esc(x.price)+'</span><button data-a="c" data-i="'+i+'">Copy</button><button data-a="s" data-i="'+i+'">SMS</button><button data-a="d" data-i="'+i+'">✕</button></div></div>'}).join('');
+    el.innerHTML=h.map(function(x,i){return '<div class="h"><div><b>'+esc(x.name||'Client')+(x.phone?' · '+esc(x.phone):'')+'</b><small>'+esc(SVCNAME[x.service]||x.service)+' · '+esc(x.date||'date not set')+(x.time?' '+esc(x.time):'')+'</small><small>'+esc(x.created||'')+'</small></div><div class="a"><span class="pc">$'+esc(x.price)+'</span><button data-a="c" data-i="'+i+'">Copy</button><button data-a="s" data-i="'+i+'">SMS</button><button data-a="d" data-i="'+i+'">✕</button></div></div>'}).join('');
   }
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   $('hist').addEventListener('click',function(e){

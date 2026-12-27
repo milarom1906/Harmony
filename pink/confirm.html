@@ -155,11 +155,13 @@ footer{background:#1E1C1A;padding:36px 40px;text-align:center;margin-top:60px}
       <div class="detail-row"><span class="detail-key">Bedrooms</span><span class="detail-val" id="d-beds">—</span></div>
       <div class="detail-row"><span class="detail-key">Bathrooms</span><span class="detail-val" id="d-baths">—</span></div>
       <div class="detail-row" id="addons-row" style="display:none"><span class="detail-key">Add-ons</span><span class="detail-val" id="d-addons">—</span></div>
-      <div class="detail-row" id="reg-row" style="display:none"><span class="detail-key">Regular price</span><span class="detail-val" id="d-reg">—</span></div>
-      <div class="detail-row" id="disc-row" style="display:none"><span class="detail-key">First cleaning 15% off</span><span class="detail-val" id="d-disc">—</span></div>
       <div class="detail-row total-row">
         <span class="total-key">Total Due at Arrival</span>
-        <span class="total-val" id="d-price">—</span>
+        <span class="total-box">
+          <span class="old-line" id="old-line" style="display:none"><s id="d-old"></s><em id="d-badge"></em></span>
+          <span class="total-val" id="d-price">—</span>
+          <span class="save-line" id="save-line" style="display:none"></span>
+        </span>
       </div>
     </div>
 
@@ -201,6 +203,17 @@ footer{background:#1E1C1A;padding:36px 40px;text-align:center;margin-top:60px}
       <div class="policy-link-row">
         <button class="policy-link" onclick="openModal()">View Full Terms &amp; Conditions →</button>
       </div>
+    </div>
+
+    <!-- PREFERRED DATE / TIME (only when the manager did not set them) -->
+    <div class="when-card" id="when-card" style="display:none">
+      <p class="when-title">When would you like us to come?</p>
+      <div class="client-fields">
+        <div class="cf-light" id="pd-wrap"><label class="clbl" for="pref-date">Preferred date</label><input class="cinput-light" type="date" id="pref-date"></div>
+        <div class="cf-light" id="pt-wrap"><label class="clbl" for="pref-time">Preferred time</label>
+          <select class="cinput-light" id="pref-time"><option value="">Flexible</option><option>Morning (8–11 AM)</option><option>Midday (11 AM–2 PM)</option><option>Afternoon (2–5 PM)</option></select></div>
+      </div>
+      <p class="when-note">This is an <strong>estimated date</strong>. We will call you to confirm that it is available.</p>
     </div>
 
     <!-- CLIENT INFO -->
@@ -355,16 +368,34 @@ function initPage(p) {
   const frm = p.from ? 'from ' : '';
   document.getElementById('d-price').textContent = p.price ? frm + '$' + p.price : '—';
   if (p.disc && p.reg) {
-    document.getElementById('d-reg').textContent = frm + '$' + p.reg;
-    document.getElementById('d-disc').textContent = '−$' + p.disc;
-    document.getElementById('reg-row').style.display = 'flex';
-    document.getElementById('disc-row').style.display = 'flex';
+    const regN = parseFloat(p.reg), discN = parseFloat(p.disc);
+    const pct = p.pct ? Math.round(parseFloat(p.pct) * 10) / 10 : Math.round(discN / regN * 1000) / 10;
+    document.getElementById('d-old').textContent = frm + '$' + p.reg;
+    document.getElementById('d-badge').textContent = '−' + pct + '% discount';
+    document.getElementById('old-line').style.display = 'flex';
+    const sv = document.getElementById('save-line');
+    sv.textContent = 'You save $' + (discN % 1 ? discN.toFixed(2) : discN);
+    sv.style.display = 'block';
   }
 
   if (p.addons) {
-    document.getElementById('d-addons').textContent = decodeURIComponent(p.addons);
-    document.getElementById('addons-row').style.display = 'flex';
+    const names = decodeURIComponent(p.addons).replace(/\s*\(?(from\s*)?\$\s?\d+(?:[.,]\d+)*(\s*(\/|per)\s*[a-z]+)?\)?/gi, '').replace(/\s*,\s*,/g, ',').replace(/^[\s,]+|[\s,]+$/g, '');
+    if (names) {
+      document.getElementById('d-addons').textContent = names;
+      document.getElementById('addons-row').style.display = 'flex';
+      document.querySelector('#addons-row .detail-key').textContent = 'Included add-ons';
+    }
   }
+
+  /* no date or time from the manager: the client suggests an estimate */
+  if (!p.date || !p.time) {
+    document.getElementById('when-card').style.display = 'block';
+    if (p.date) document.getElementById('pd-wrap').style.display = 'none';
+    else { const t = new Date(); document.getElementById('pref-date').min = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
+    if (p.time) document.getElementById('pt-wrap').style.display = 'none';
+  }
+  if (!p.date) document.getElementById('d-date').parentNode.style.display = 'none';
+  if (!p.time) document.getElementById('d-time').parentNode.style.display = 'none';
 
   // Update policy payment amount
   if (p.price) {
@@ -377,31 +408,31 @@ function initPage(p) {
       sections: [
         { title: 'Kitchen', items: ['Wipe countertops — remove crumbs, stains and dirt','Clean sink and dry thoroughly','Wipe kitchen cabinets exterior','Clean stovetop — remove food residue and grease','Wipe exterior of appliances — fridge, oven, dishwasher','Wipe dining table and chairs','Vacuum and mop floors','Empty trash and replace bags'] },
         { title: 'Bathroom', items: ['Clean mirrors and glass surfaces','Clean sink and faucets','Clean bathtub or shower','Clean toilet inside and outside','Vacuum and mop floor','Wipe exterior of washing machine','Empty trash and replace bag'] },
-        { title: 'Bedrooms & Living Room', items: ['Dust all furniture surfaces','Make bed; fold items if left on bed','Vacuum and mop all floors','Clean glass surfaces and mirrors','Wipe window sills','Empty trash'] }
+        { title: 'Bedrooms & Living Room', items: ['Dust all furniture surfaces','Dust ceiling fans','Make bed; fold items if left on bed','Vacuum and mop all floors','Clean glass surfaces and mirrors','Wipe window sills','Empty trash'] }
       ],
       notIncluded: ['Inside oven — $40','Inside refrigerator — $40','Inside shelves / cabinets (empty) — from $30','Inside microwave — $20','Inside air fryer — $20','Baseboards — $10 per bedroom / $10 per bathroom','Interior windows — $7 per window','Blinds — $20 per window','Dish washing — from $30','Laundry — $30 per load (wash &amp; dry)','Organization — $60/hr']
     },
     deep: {
       sections: [
-        { title: 'Kitchen', items: ['Deep clean countertops and cabinets including interior (if empty)','Deep clean stovetop and oven exterior','Clean microwave, fridge and all appliances exterior','Vacuum and mop floors','Clean and polish sink — remove limescale','Wash doors and handles','Empty trash','Baseboards ✓ included'] },
-        { title: 'Bathroom', items: ['Deep clean tiles','Deep clean bathtub or shower — remove stains and limescale','Clean toilet — under rim, base and tank','Clean and polish faucets — remove limescale','Clean all cabinet surfaces and shelves (if empty)','Deep floor cleaning','Clean mirrors — streak-free','Baseboards ✓ included'] },
-        { title: 'Bedrooms & Living Room', items: ['Dust all furniture surfaces','Vacuum and mop floors','Clean glass surfaces and mirrors','Wipe window sills','Dust lamps and light fixtures','Wipe light switches','Empty trash','Make bed; fold items if left on bed','Baseboards ✓ included'] }
+        { title: 'Kitchen', items: ['Deep clean countertops and cabinets including interior (if empty)','Deep clean stovetop and oven exterior','Clean microwave, fridge and all appliances exterior','Vacuum and mop floors','Clean and polish sink — remove limescale','Wash doors and handles','Empty trash','Baseboards'] },
+        { title: 'Bathroom', items: ['Deep clean tiles','Deep clean bathtub or shower — remove stains and limescale','Clean toilet — under rim, base and tank','Clean and polish faucets — remove limescale','Clean all cabinet surfaces and shelves (if empty)','Deep floor cleaning','Clean mirrors — streak-free','Baseboards'] },
+        { title: 'Bedrooms & Living Room', items: ['Dust all furniture surfaces','Dust ceiling fans','Vacuum and mop floors','Clean glass surfaces and mirrors','Wipe window sills','Dust lamps and light fixtures','Wipe light switches','Empty trash','Make bed; fold items if left on bed','Baseboards'] }
       ],
       notIncluded: ['Inside oven — $40','Inside refrigerator — $40','Inside shelves / cabinets (empty) — from $30','Inside microwave — $20','Inside air fryer — $20','Interior windows — $7 per window','Blinds — $20 per window','Dish washing — from $30','Laundry — $30 per load (wash &amp; dry)','Organization — $60/hr']
     },
     move: {
       sections: [
-        { title: 'Kitchen', items: ['Clean all countertops, cabinets and shelves — inside and out','Clean stove, hood and all appliance exteriors','Inside oven, inside refrigerator and inside cabinets/shelves (empty home) ✓ included','Clean microwave interior','Clean sink thoroughly','Wet wipe window sills throughout'] },
-        { title: 'Bathroom', items: ['Deep clean tiles','Deep clean bathtub or shower','Clean toilet — under rim, base and tank','Clean and polish faucets','Clean all cabinets and shelves inside and out','Deep floor cleaning','Clean mirrors — streak-free','Baseboards ✓ included'] },
-        { title: 'Throughout the Home', items: ['Baseboards in every room ✓ included','Vacuum and mop all floors','Dust all accessible surfaces','Remove cobwebs from ceilings and corners','Wipe all doors, door frames and handles','Wipe all light fixtures','Spot clean walls'] }
+        { title: 'Kitchen', items: ['Clean all countertops, cabinets and shelves — inside and out','Clean stove, hood and all appliance exteriors','Inside oven, inside refrigerator and inside cabinets/shelves (empty home)','Clean microwave interior','Clean sink thoroughly','Wet wipe window sills throughout'] },
+        { title: 'Bathroom', items: ['Deep clean tiles','Deep clean bathtub or shower','Clean toilet — under rim, base and tank','Clean and polish faucets','Clean all cabinets and shelves inside and out','Deep floor cleaning','Clean mirrors — streak-free','Baseboards'] },
+        { title: 'Throughout the Home', items: ['Baseboards in every room','Vacuum and mop all floors','Dust all accessible surfaces','Dust ceiling fans','Remove cobwebs from ceilings and corners','Wipe all doors, door frames and handles','Wipe all light fixtures','Spot clean walls'] }
       ],
       notIncluded: ['Inside microwave — $20','Inside air fryer — $20','Interior windows — $7 per window','Blinds — $20 per window','Dish washing — from $30','Laundry — $30 per load (wash &amp; dry)']
     },
     airbnb: {
       sections: [
-        { title: 'Included', items: ['Full bathroom clean','Kitchen wipe-down — counters, sink, stovetop, appliances exterior','Vacuum and mop all floors','Change and make beds with fresh linen','Dust all surfaces and furniture','Empty all trash and replace bags','Wipe mirrors and glass surfaces','Reset property for next guest'] }
+        { title: 'Included', items: ['Full bathroom clean','Kitchen wipe-down — counters, sink, stovetop, appliances exterior','Vacuum and mop all floors','Change and make beds with fresh linen','Dust all surfaces and furniture','Dust ceiling fans','Baseboards','Inside oven and inside refrigerator','Laundry — wash and dry linens','Empty all trash and replace bags','Wipe mirrors and glass surfaces','Reset property for next guest'] }
       ],
-      notIncluded: ['Inside oven — $40','Inside refrigerator — $40','Inside microwave — $20','Inside air fryer — $20','Interior windows — $7 per window','Blinds — $20 per window','Dish washing — from $30']
+      notIncluded: ['Inside microwave — $20','Inside air fryer — $20','Interior windows — $7 per window','Blinds — $20 per window','Dish washing — from $30']
     },
     organization: {
       sections: [
@@ -423,11 +454,18 @@ function initPage(p) {
     data.sections.forEach(sec => {
       html += `<div class="included-section"><p class="included-section-title">${sec.title}</p><ul class="included-list">${sec.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`;
     });
-    if (data.notIncluded) {
+    const chosen = decodeURIComponent(p.addons || '').toLowerCase();
+    const chosenNoBlind = chosen.replace(/blinds?[^,]*/g, '');
+    const TOPICS = [['oven', /oven/], ['refrigerator', /refrigerator|fridge/], ['shel', /shel|cabinet/], ['microwave', /microwave/], ['air fryer', /air\s*fryer/], ['baseboard', /baseboard/], ['blind', /blind/], ['interior window', /window/], ['dish', /dish/], ['laundry', /laundry/], ['organiz', /organiz/]];
+    const left = (data.notIncluded || []).filter(item => {
+      const low = item.toLowerCase();
+      return !TOPICS.some(t => low.indexOf(t[0]) > -1 && t[1].test(t[0] === 'blind' ? chosen : chosenNoBlind));
+    });
+    if (data.notIncluded && left.length) {
       html += `<div class="included-section">
         <p class="included-section-title" style="color:var(--char)">Available as Add-on</p>
-        <ul class="included-list not-included-list">${data.notIncluded.map(i=>`<li>${i}</li>`).join('')}</ul>
-        <p style="font-size:11px;color:var(--gold);margin-top:12px;line-height:1.6">Interested in any add-ons? Text us at <strong>(424) 235-7405</strong> before your appointment and we'll add it to your booking.</p>
+        <ul class="included-list not-included-list">${left.map(i=>`<li>${i}</li>`).join('')}</ul>
+        <p style="font-size:14px;color:#C93A62;margin-top:12px;line-height:1.6">Interested in any add-ons? Text us at <strong>(424) 235-7405</strong> before your appointment and we'll add it to your booking.</p>
       </div>`;
     }
     document.getElementById('included-content').innerHTML = html;
@@ -461,12 +499,10 @@ window.addEventListener('DOMContentLoaded', function() {
   if (!API) { mf.style.visibility = ''; showMsg('Link unavailable', 'Please text us at (424) 235-7405.', '!'); return; }
   fetch(API + '?booking=' + encodeURIComponent(code)).then(r => r.json()).then(r => {
     if (!r.ok) {
-      if (r.style === 'pink' && location.pathname.indexOf('/pink/') < 0) { location.replace('/pink/confirm.html?b=' + encodeURIComponent(code)); return; }
       const e = BOOK_ERR[r.error] || BOOK_ERR.notfound;
       mf.style.visibility = ''; showMsg(e[0], e[1], '!'); return;
     }
     const d = r.data || {};
-    if (d.style === 'pink' && location.pathname.indexOf('/pink/') < 0) { location.replace('/pink/confirm.html?b=' + encodeURIComponent(code)); return; }
     d.code = r.code || code;
     if (d.address) d.address = encodeURIComponent(d.address);
     if (d.addons) d.addons = encodeURIComponent(d.addons);
@@ -516,10 +552,13 @@ function submitConfirmation() {
       return;
     }
   }
+  const prefDate = p.date ? '' : (document.getElementById('pref-date').value || '');
+  const prefTime = p.time ? '' : (document.getElementById('pref-time').value || '');
+  window.__pref = {date: prefDate, time: prefTime};
   const btn0 = document.getElementById('confirmBtn');
   if (p.code) {
     btn0.textContent = 'Confirming...'; btn0.disabled = true;
-    fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({action: 'booking_confirm', code: p.code, name: name, phone: phone, address: address})})
+    fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({action: 'booking_confirm', code: p.code, name: name, phone: phone, address: address, pref_date: prefDate, pref_time: prefTime})})
       .then(r => r.json()).then(res => {
         if (res.ok) { sendConfirmation(p, name, phone, address); return; }
         if (BOOK_ERR[res.error]) { showMsg(BOOK_ERR[res.error][0], BOOK_ERR[res.error][1], '!'); return; }
@@ -557,12 +596,12 @@ PLATFORM NOTICE: Harmony Cleaning connects clients with independent cleaning pro
     client_email: 'Not provided',
     client_phone: phone,
     service: formatService(p.service),
-    date: formatDate(p.date),
-    time: p.time || 'Not specified',
+    date: p.date ? formatDate(p.date) : (window.__pref && window.__pref.date ? 'ESTIMATE, please call to confirm: ' + formatDate(window.__pref.date) : 'Not chosen. Please call the client to agree on a date'),
+    time: p.time || (window.__pref && window.__pref.time ? window.__pref.time + ' (estimate)' : 'Not specified'),
     address: address,
     beds: p.beds ? (p.beds === 'studio' ? 'Studio' : p.beds + ' Bedroom(s)') : 'Not specified',
     baths: p.baths ? p.baths + ' Bathroom(s)' : 'Not specified',
-    price: p.price ? (p.from ? 'from ' : '') + '$' + p.price + (p.disc ? ' (regular $' + p.reg + ', first cleaning 15% off: -$' + p.disc + ')' : '') : 'Not specified',
+    price: p.price ? (p.from ? 'from ' : '') + '$' + p.price + (p.disc ? ' (regular $' + p.reg + ', discount ' + (p.pct || Math.round(parseFloat(p.disc) / parseFloat(p.reg) * 1000) / 10) + '%: -$' + p.disc + ')' : '') : 'Not specified',
     addons: decodeURIComponent(p.addons || 'None'),
     agreed_to_terms: 'YES — Client checked the agreement box and clicked Confirm' + (p.code ? ' (booking ' + p.code + ')' : ''),
     confirmed_at: timestamp,
@@ -614,6 +653,33 @@ PLATFORM NOTICE: Harmony Cleaning connects clients with independent cleaning pro
 .mc{border-radius:26px!important}.mh{border-radius:14px!important;border-left:0!important;background:#FBEBEF!important}
 .ms{color:#C93A62!important}
 .cinput-light,.cinput{border-radius:14px!important}
+
+html body *:not(#_x){font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important}
+body{font-size:16px!important;line-height:1.55!important}
+.title{font-size:clamp(30px,6vw,42px)!important;font-weight:700!important;letter-spacing:-.01em!important;line-height:1.1!important}
+.eyebrow{font-size:12px!important}
+.subtitle{font-size:16px!important;max-width:460px!important}
+.detail-key{font-size:12px!important;letter-spacing:.08em!important;color:rgba(255,255,255,.72)!important}
+.detail-val{font-size:17px!important;font-weight:600!important;color:#fff!important;line-height:1.35}
+.details-label,.total-key{font-size:12px!important;font-weight:600!important}
+.total-row{align-items:flex-end!important}
+.total-box{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.total-val{font-size:40px!important;font-weight:700!important;letter-spacing:-.02em}
+.old-line{display:flex;align-items:center;gap:10px}
+.old-line s{font-size:22px;color:rgba(255,255,255,.7);text-decoration-thickness:2px;text-decoration-color:#F3D4DB}
+.old-line em{font-style:normal;font-size:13px;font-weight:700;background:#E94F73;color:#fff;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.save-line{font-size:14px;font-weight:600;color:#F3D4DB}
+.policy-title,.included-title,.when-title{font-size:13px!important;font-weight:700!important;letter-spacing:.14em!important;color:#C93A62;text-transform:uppercase}
+.policy-item-title,.included-section-title{font-size:14px!important}
+.policy-item-text,.included-list li,.agree-text,.mc p,.card-note{font-size:15px!important;line-height:1.6!important}
+.included-list{gap:6px!important}
+.clbl{font-size:12px!important;font-weight:600!important}
+.cinput,.cinput-light{font-size:16px!important;padding:13px 14px!important}
+.btn-confirm{font-size:17px!important}
+.submit-note{font-size:13px!important}
+.when-card{background:rgba(255,255,255,.78);border-radius:22px;padding:22px 24px;margin-bottom:20px;box-shadow:0 20px 50px -34px rgba(13,61,49,.4)}
+.when-title{margin-bottom:14px}
+.when-note{font-size:14px;color:#3d524b;margin-top:12px}
 </style>
 <script src="/pink/pink-theme.js"></script>
 </body>

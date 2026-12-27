@@ -370,7 +370,8 @@ function initPage(p) {
   document.getElementById('d-price').innerHTML = p.price ? frm + '$' + p.price : '—';
   if (p.disc && p.reg) {
     const regN = parseFloat(p.reg), discN = parseFloat(p.disc);
-    const pct = p.pct ? Math.round(parseFloat(p.pct) * 10) / 10 : 0;
+    let pct = p.pct ? Math.round(parseFloat(p.pct) * 10) / 10 : 0;
+    if (!pct && regN > 0) { const r = discN / regN * 100, h = Math.round(r * 2) / 2; if (Math.abs(r - h) < 0.06 && h >= 1) pct = h; }
     const dd = discN % 1 ? discN.toFixed(2) : discN;
     document.getElementById('d-old').innerHTML = frm + '$' + p.reg;
     document.getElementById('d-badge').textContent = pct ? '−' + pct + '% discount' : '−$' + dd + ' discount';

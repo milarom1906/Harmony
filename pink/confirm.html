@@ -178,6 +178,7 @@ footer{background:#1E1C1A;padding:36px 40px;text-align:center;margin-top:60px}
       <div class="policy-item">
         <p class="policy-item-title">Payment</p>
         <p class="policy-item-text">Payment of <strong id="policy-price">the agreed amount</strong> is due at arrival, <strong>before cleaning begins</strong>. Work cannot start without payment.<br>Zelle: <strong>harmonycleaningla@gmail.com</strong></p>
+        <p class="policy-item-text" id="from-policy" style="display:none;margin-top:10px"><strong>Why “from”?</strong> The price is based on the details you gave us (home size, rooms, condition). It will not go up if everything matches. It can change only if the home is much dirtier than described, the square footage is different, or you add extra services.</p>
       </div>
 
       <div class="policy-item">
@@ -365,13 +366,14 @@ function initPage(p) {
   if (!p.beds) document.getElementById('d-beds').parentNode.style.display = 'none';
   if (!p.baths) document.getElementById('d-baths').parentNode.style.display = 'none';
   if (p.size) { document.getElementById('d-size').textContent = p.size; document.getElementById('size-row').style.display = 'flex'; }
-  const frm = p.from ? 'from ' : '';
-  document.getElementById('d-price').textContent = p.price ? frm + '$' + p.price : '—';
+  const frm = p.from ? '<span class="frm">from</span> ' : '';
+  document.getElementById('d-price').innerHTML = p.price ? frm + '$' + p.price : '—';
   if (p.disc && p.reg) {
     const regN = parseFloat(p.reg), discN = parseFloat(p.disc);
-    const pct = p.pct ? Math.round(parseFloat(p.pct) * 10) / 10 : Math.round(discN / regN * 1000) / 10;
-    document.getElementById('d-old').textContent = frm + '$' + p.reg;
-    document.getElementById('d-badge').textContent = '−' + pct + '% discount';
+    const pct = p.pct ? Math.round(parseFloat(p.pct) * 10) / 10 : 0;
+    const dd = discN % 1 ? discN.toFixed(2) : discN;
+    document.getElementById('d-old').innerHTML = frm + '$' + p.reg;
+    document.getElementById('d-badge').textContent = pct ? '−' + pct + '% discount' : '−$' + dd + ' discount';
     document.getElementById('old-line').style.display = 'flex';
     const sv = document.getElementById('save-line');
     sv.textContent = 'You save $' + (discN % 1 ? discN.toFixed(2) : discN);
@@ -400,6 +402,7 @@ function initPage(p) {
   // Update policy payment amount
   if (p.price) {
     document.getElementById('policy-price').textContent = (p.from ? 'from ' : '') + '$' + p.price;
+    if (p.from) document.getElementById('from-policy').style.display = 'block';
   }
 
   // Fill What's Included
@@ -601,7 +604,7 @@ PLATFORM NOTICE: Harmony Cleaning connects clients with independent cleaning pro
     address: address,
     beds: p.beds ? (p.beds === 'studio' ? 'Studio' : p.beds + ' Bedroom(s)') : 'Not specified',
     baths: p.baths ? p.baths + ' Bathroom(s)' : 'Not specified',
-    price: p.price ? (p.from ? 'from ' : '') + '$' + p.price + (p.disc ? ' (regular $' + p.reg + ', discount ' + (p.pct || Math.round(parseFloat(p.disc) / parseFloat(p.reg) * 1000) / 10) + '%: -$' + p.disc + ')' : '') : 'Not specified',
+    price: p.price ? (p.from ? 'from ' : '') + '$' + p.price + (p.disc ? ' (regular $' + p.reg + ', discount ' + (p.pct ? p.pct + '%' : '') + ': -$' + p.disc + ')' : '') : 'Not specified',
     addons: decodeURIComponent(p.addons || 'None'),
     agreed_to_terms: 'YES — Client checked the agreement box and clicked Confirm' + (p.code ? ' (booking ' + p.code + ')' : ''),
     confirmed_at: timestamp,
@@ -680,6 +683,7 @@ body{font-size:16px!important;line-height:1.55!important}
 .when-card{background:rgba(255,255,255,.78);border-radius:22px;padding:22px 24px;margin-bottom:20px;box-shadow:0 20px 50px -34px rgba(13,61,49,.4)}
 .when-title{margin-bottom:14px}
 .when-note{font-size:14px;color:#3d524b;margin-top:12px}
+.frm{font-size:.38em;font-weight:500;letter-spacing:.04em;text-transform:lowercase;opacity:.75;vertical-align:baseline}
 </style>
 <script src="/pink/pink-theme.js"></script>
 </body>

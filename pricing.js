@@ -1,7 +1,7 @@
 /* Harmony Pricing Engine — one shared module used by the website quote form and the manager calculator.
    All numbers come from prices.json. Usage: Harmony.price(cfg, state) */
 (function(root){
-  function ceilBaths(b){return Math.max(1,Math.ceil(+b||1))}
+  function ceilBaths(b){return Math.max(1,Math.ceil((+b||1)*2)/2)}
   function rowFor(rows,beds,baths){
     var best=null,bb=-1;
     Object.keys(rows).forEach(function(k){
@@ -34,20 +34,27 @@
       var tbl=svc==='airbnb'?cfg.airbnb:cfg.residential;
       var fee=svc==='airbnb'?tbl.extra_bath:tbl.extra_bath[svc];
       var rate=svc==='airbnb'?tbl.sqft_per_100:tbl.sqft_per_100[svc];
+      var lastSub=0,sq=cfg.sqft_surcharge,minP=svc==='airbnb'?tbl.min:(tbl.min||{})[svc];
       if(s.sqft==='unsure')out.from=true;
       var bk=s.sqft==='unsure'?null:bucket(cfg,s.sqft);
       function calc(bd){
         var r=rowFor(tbl.rows,bd,baths);if(!r)return null;
         var base=svc==='airbnb'?r.row.price:r.row[svc],extraB=Math.max(0,baths-r.baths),sur=0;
-        if(bk&&bk.mid>r.row.sqft)sur=Math.ceil((bk.mid-r.row.sqft)/100)*rate;
-        return base+extraB*fee+sur;
+        var sub=base+extraB*fee;lastSub=sub;
+        if(bk&&bk.mid>r.row.sqft){
+          if(sq)sur=money(Math.ceil((bk.mid-r.row.sqft)/sq.step_sqft)*sub*sq.percent/100);
+          else sur=Math.ceil((bk.mid-r.row.sqft)/100)*rate;
+        }
+        return Math.max(minP||0,sub+sur);
       }
-      var best=calc(beds);
+      var best=calc(beds),bestSub=lastSub;
       if(best==null){out.custom=true;out.reasons.push('We\'ll price this one individually');return out}
       /* a smaller home is never priced above a bigger one (e.g. a studio never costs more than a 1-bedroom) */
-      for(var bd=beds+1;bd<=c.bedrooms;bd++){var alt=calc(bd);if(alt!=null&&alt<best)best=alt}
+      for(var bd=beds+1;bd<=c.bedrooms;bd++){var alt=calc(bd);if(alt!=null&&alt<best){best=alt;bestSub=lastSub}}
       var name={standard:'Standard Cleaning',deep:'Deep Cleaning',move:'Move In / Out Cleaning',airbnb:'Airbnb Turnover'}[svc];
+      var fl=Math.max(1,Math.floor(+s.floors||1));
       line(name+' · '+(beds===0?'Studio':beds+' bed')+' / '+baths+' bath',best);
+      if(fl>1&&cfg.floor_surcharge_percent)line('Additional floor'+(fl>2?'s ('+(fl-1)+')':'')+' (+'+cfg.floor_surcharge_percent+'% each)',money(bestSub*(fl-1)*cfg.floor_surcharge_percent/100),'extra');
       if(svc==='deep'&&s.heavy&&cfg.heavy_percent){line('Heavy buildup surcharge',Math.round(best*cfg.heavy_percent/100/5)*5,'extra')}
       if(svc==='airbnb')out.included.push('Laundry');
     }

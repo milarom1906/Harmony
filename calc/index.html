@@ -31,8 +31,8 @@ main{max-width:1060px;margin:0 auto;padding:18px 16px 110px;display:grid;gap:18p
 .card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 8px 30px -18px rgba(13,61,49,.35);margin-bottom:18px}
 .card h2{margin:0 0 12px;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--green2)}
 .row{display:grid;gap:12px;margin-bottom:14px}.row:last-child{margin-bottom:0}
-.row.two{grid-template-columns:1fr 1fr}.row.three{grid-template-columns:1fr 1fr 1fr}
-@media(max-width:520px){.row.three{grid-template-columns:1fr 1fr}.row.two{grid-template-columns:1fr}}
+.row.four{grid-template-columns:repeat(4,1fr)}.row.two{grid-template-columns:1fr 1fr}.row.three{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:520px){.row.four{grid-template-columns:1fr 1fr}.row.three{grid-template-columns:1fr 1fr}.row.two{grid-template-columns:1fr}}
 label.l{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 select,input[type=number],input[type=text],input[type=tel],input[type=date]{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
@@ -115,7 +115,8 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
 
     <section class="card" id="resBox">
       <h2>Home</h2>
-      <div class="row three">
+      <div class="row four">
+        <div><label class="l" for="floors">Floors</label><select id="floors"><option value="1">1 floor</option><option value="2">2 floors</option><option value="3">3 floors</option></select></div>
         <div><label class="l" for="beds">Bedrooms</label><select id="beds"></select></div>
         <div><label class="l" for="baths">Bathrooms</label><select id="baths"></select></div>
         <div><label class="l" for="sqft">Square footage</label><select id="sqft"></select></div>
@@ -194,7 +195,7 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
     if($('lgp').value===CALC_PASSWORD){try{sessionStorage.setItem('harmonyCalc','1')}catch(x){}unlock()}
     else{$('lge').textContent='Wrong password';$('lgp').value='';$('lgp').focus()}});
 
-  var CFG=null,S={first:1,pct:15,dmode:'pct',svc:'standard',heavy:false,beds:'2',baths:'2',sqft:'unsure',olv:'standard',osz:'1000',hrs:3,ex:{},clutter:false,style:null};
+  var CFG=null,S={floors:'1',first:1,pct:15,dmode:'pct',svc:'standard',heavy:false,beds:'2',baths:'2',sqft:'unsure',olv:'standard',osz:'1000',hrs:3,ex:{},clutter:false,style:null};
   var SVC=[['standard','Standard'],['deep','Deep'],['move','Move-In / Out'],['airbnb','Airbnb turnover'],['office','Office'],['organizing','Organizing']];
   var LINKSVC={standard:'standard',deep:'deep',move:'move',airbnb:'airbnb',office:'office',organizing:'organization'};
   var SVCNAME={standard:'Standard',deep:'Deep',move:'Move-In/Out',airbnb:'Airbnb',office:'Office',organization:'Organizing'};
@@ -217,8 +218,8 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
     seg($('firstSeg'),[[1,'First time with us (−15%)'],[0,'Ordered before (regular price)']],S.first,function(v){S.first=+v;S.dmode='pct';S.pct=S.first?(CFG.first_clean_discount_percent||15):0;setDisc();calc()});
     seg($('svcSeg'),SVC,S.svc,function(v){S.svc=v;if(v==='office'||v==='organizing'){S.ex={};S.clutter=false}layout();calc()});
     S.style='pink';
-    opts($('beds'),[[0,'Studio'],[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6+ (custom)']],S.beds);
-    opts($('baths'),[[1,'1'],[1.5,'1.5'],[2,'2'],[2.5,'2.5'],[3,'3'],[3.5,'3.5'],[4,'4'],[5,'5'],[6,'6+ (custom)']],S.baths);
+    opts($('beds'),[[0,'Studio'],[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6']],S.beds);
+    opts($('baths'),[[1,'1'],[1.5,'1.5'],[2,'2'],[2.5,'2.5'],[3,'3'],[3.5,'3.5'],[4,'4'],[4.5,'4.5'],[5,'5'],[5.5,'5.5'],[6,'6']],S.baths);
     var sq=[['unsure','Not sure (starting price)']].concat(CFG.sqft_buckets.map(function(b){return [b.id,b.label]})).concat([['over','Over 4,000 (custom quote)']]);
     opts($('sqft'),sq,S.sqft);
     var sizes=CFG.office.sizes,sz=sizes.map(function(x){return [x,'Up to '+x.toLocaleString()]}).concat([['over','Over '+sizes[sizes.length-1].toLocaleString()+' (custom quote)']]);
@@ -227,7 +228,7 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
     var t=[];for(var h=8;h<=18;h++)['00','30'].forEach(function(m){if(h===18&&m==='30')return;t.push((h>12?h-12:h)+':'+m+' '+(h>=12?'PM':'AM'))});
     $('times').innerHTML=t.map(function(x){return '<option value="'+x+'">'}).join('');
     var d=new Date(),iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');$('bdate').min=iso;
-    ['beds','baths','sqft','olv','osz'].forEach(function(id){$(id).addEventListener('change',function(){S[id]=$(id).value;calc()})});
+    ['floors','beds','baths','sqft','olv','osz'].forEach(function(id){$(id).addEventListener('change',function(){S[id]=$(id).value;calc()})});
     $('heavy').addEventListener('change',function(){S.heavy=$('heavy').checked;calc()});
     $('ohr').addEventListener('input',function(){S.hrs=+$('ohr').value||3;calc()});
     $('ovr').addEventListener('input',calc);
@@ -286,7 +287,7 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
       var e=CFG.extras.organizing,h=Math.max(e.min_qty||3,S.hrs),sub=h*e.price;
       o={lines:[{label:'Home organizing × '+h+' hours',amount:sub}],subtotal:sub,discount:0,total:sub,custom:false,from:false,included:[]};
     }else{
-      o=Harmony.price(CFG,{service:svc,heavy:S.heavy,beds:+S.beds,baths:+S.baths,sqft:S.sqft,officeLevel:S.olv,officeSqft:S.osz==='over'?'over':+S.osz,extras:S.ex,clutter:S.clutter?'pickup':'',first:false});
+      o=Harmony.price(CFG,{service:svc,heavy:S.heavy,beds:+S.beds,baths:+S.baths,floors:+S.floors,sqft:S.sqft,officeLevel:S.olv,officeSqft:S.osz==='over'?'over':+S.osz,extras:S.ex,clutter:S.clutter?'pickup':'',first:false});
     }
     var ovv=$('ovr').value;OVR=(ovv!==''&&+ovv>=0)?+ovv:null;
     if(OVR!=null){o.subtotal=OVR;o.from=false;o.lines=o.lines||[]}

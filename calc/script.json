@@ -1,0 +1,259 @@
+{
+  "_help": "Manager call script shown inside the calculator (internal, never shown to clients). Edit the text freely. Placeholders: {manager} {client} {disc} {svc} {beds} {baths} {regular} {total} {save}. Item fields: t = say (words to say) or tip (note for the manager); when = first | repeat; svc = list of services where it shows.",
+  "client": [
+    {
+      "t": "say",
+      "x": "Hi, thank you for calling Harmony Cleaning, this is {manager}. Who do I have the pleasure of speaking with?"
+    },
+    {
+      "t": "say",
+      "x": "Nice to meet you, {client}! Is this your first time with us, or have we cleaned for you before?"
+    },
+    {
+      "t": "tip",
+      "x": "Pick “First time with us” or “Ordered before” above. The discount changes by itself."
+    },
+    {
+      "t": "say",
+      "when": "first",
+      "x": "Wonderful! As a welcome, new clients get {disc} off the first cleaning."
+    },
+    {
+      "t": "say",
+      "when": "repeat",
+      "x": "Welcome back, great to have you with us again!"
+    },
+    {
+      "t": "say",
+      "x": "What’s the best number to text your confirmation to?"
+    }
+  ],
+  "service": [
+    {
+      "t": "say",
+      "x": "What kind of cleaning are you looking for: a regular refresh, a deeper first-time clean, a move-in/move-out, or an Airbnb turnover?"
+    },
+    {
+      "t": "tip",
+      "svc": [
+        "standard",
+        "deep"
+      ],
+      "x": "First time with us, or not professionally cleaned for a while? Recommend Deep. It resets the home, and after that Standard is easy to maintain."
+    },
+    {
+      "t": "say",
+      "svc": [
+        "standard"
+      ],
+      "x": "Standard is our regular clean: kitchen counters, sink, stovetop and appliance exteriors, full bathrooms, dusting, ceiling fans, vacuuming and mopping all floors, and trash. Inside the oven, fridge and microwave can be added."
+    },
+    {
+      "t": "say",
+      "svc": [
+        "deep"
+      ],
+      "x": "Deep is a top-to-bottom reset. It includes everything in Standard plus baseboards, limescale on faucets and showers, tiles, light fixtures and switches, doors and handles, and more detail work. Inside the oven and fridge can be added."
+    },
+    {
+      "t": "say",
+      "svc": [
+        "move"
+      ],
+      "x": "Move-in/out includes inside the oven, fridge and empty cabinets, baseboards in every room, cobwebs, doors and frames, and light fixtures. It’s best when the home is empty."
+    },
+    {
+      "t": "say",
+      "svc": [
+        "airbnb"
+      ],
+      "x": "Airbnb turnover is a full clean plus fresh beds and laundry of the linens, inside oven and fridge, so the place is ready for the next guest."
+    },
+    {
+      "t": "say",
+      "svc": [
+        "office"
+      ],
+      "x": "For offices we clean floors, desks and surfaces, bathrooms, common areas and the kitchen, glass and trash. It’s priced by size."
+    },
+    {
+      "t": "say",
+      "svc": [
+        "organizing"
+      ],
+      "x": "Organizing is $60 an hour with a 3-hour minimum. We sort, arrange by category and set up a system that’s easy to keep."
+    },
+    {
+      "t": "tip",
+      "svc": [
+        "deep"
+      ],
+      "x": "Very dirty or neglected home? Tick “Heavy build-up” and ask for photos."
+    }
+  ],
+  "home": [
+    {
+      "t": "say",
+      "x": "How many bedrooms and bathrooms are there? Roughly how big is the home, and how many floors?"
+    },
+    {
+      "t": "tip",
+      "x": "If they don’t know the square footage, leave “not sure”. The price shows as “from” and we confirm it from photos or on arrival."
+    },
+    {
+      "t": "say",
+      "svc": [
+        "move"
+      ],
+      "x": "Is this a move-in or a move-out, and will the home be empty when we come?"
+    },
+    {
+      "t": "say",
+      "svc": [
+        "airbnb"
+      ],
+      "x": "How many turnovers a month do you have, and is there laundry on site?"
+    },
+    {
+      "t": "tip",
+      "svc": [
+        "airbnb"
+      ],
+      "x": "Airbnb hosts often book weekly or more. Ask about the monthly volume, this is the client you want."
+    },
+    {
+      "t": "say",
+      "svc": [
+        "standard",
+        "deep"
+      ],
+      "x": "Any pets, and anything you’d like us to focus on?"
+    }
+  ],
+  "extras": [
+    {
+      "t": "say",
+      "svc": [
+        "standard",
+        "deep"
+      ],
+      "x": "Would you like to add anything? Most clients take the inside of the oven or fridge, since they’re not part of the regular clean."
+    },
+    {
+      "t": "tip",
+      "svc": [
+        "standard",
+        "deep"
+      ],
+      "x": "Oven and fridge are $40 each. Easy to offer, and they raise the average order."
+    },
+    {
+      "t": "tip",
+      "svc": [
+        "move",
+        "airbnb"
+      ],
+      "x": "Inside oven and fridge are already included here, so don’t offer them again."
+    },
+    {
+      "t": "say",
+      "x": "We clean the inside of the home only: interior windows are available, but no exterior windows or balconies."
+    }
+  ],
+  "price": [
+    {
+      "t": "say",
+      "when": "first",
+      "x": "For your {beds} bed / {baths} bath, the {svc} is {regular}. With your new-client discount it comes to {total}, so you save {save}."
+    },
+    {
+      "t": "say",
+      "when": "repeat",
+      "x": "For your {beds} bed / {baths} bath, the {svc} is {total}."
+    },
+    {
+      "t": "say",
+      "x": "That covers everything we just went over, and we’re fully insured."
+    },
+    {
+      "t": "say",
+      "x": "What day works better for you, this week or next? Morning or afternoon?"
+    },
+    {
+      "t": "say",
+      "x": "I’ll text you a confirmation link right now. It takes a minute to fill in, and it shows exactly what’s included."
+    },
+    {
+      "t": "tip",
+      "x": "Fill in the Booking date and time, tap “Generate confirmation link”, then “Send by SMS”."
+    },
+    {
+      "t": "say",
+      "svc": [
+        "standard",
+        "deep"
+      ],
+      "x": "And if you decide to clean regularly, every 5th cleaning comes with a gift from us: an oven, fridge, microwave or air fryer cleaning, or up to $60 in Harmony Credits."
+    }
+  ],
+  "objections": [
+    {
+      "q": "“It’s too expensive”",
+      "a": "I understand. May I ask what you were expecting? [listen] The price covers everything we went over and a fully insured team. If you’d like to lower it, we can skip add-ons or start with Standard instead of Deep. Which would you prefer?",
+      "tip": "Don’t drop the price right away. Change the scope first. A manual discount only if you’re sure."
+    },
+    {
+      "q": "“I’ll think about it”",
+      "a": "Of course! So I can help you decide: is it the price, the timing, or something else I can answer? [listen] I’ll text you the quote link so you can look at it without pressure. Would it be okay if I check in tomorrow?",
+      "tip": "Always ask what exactly they’re thinking about, then send the link. A fixed check-in time beats “call us”."
+    },
+    {
+      "q": "“I need to talk to my husband / wife / partner”",
+      "a": "Of course. I’ll text you the link so you can show them what’s included and the price. Would it help if I check in tomorrow around this time?"
+    },
+    {
+      "q": "“Another company is cheaper”",
+      "a": "That’s fair to compare. Could you tell me what’s included in their price? Base prices differ a lot: inside the oven, baseboards and fans are often extra. I can send you our exact list so you can compare like for like.",
+      "tip": "Don’t badmouth competitors and don’t match a price without checking the scope."
+    },
+    {
+      "q": "“Can you do a better price?”",
+      "when": "first",
+      "a": "New clients already get {disc} off the first cleaning. If the budget is tight, I can adjust the scope, for example a Standard clean now, or skip the add-ons. What would work best for you?"
+    },
+    {
+      "q": "“Can you do a better price?”",
+      "when": "repeat",
+      "a": "The price already covers everything we went over. If the budget is tight, I can adjust the scope, for example a Standard clean now, or skip the add-ons. What would work best for you?",
+      "tip": "Any manual discount only if you’re sure it still leaves margin (see the “who gets what” box)."
+    },
+    {
+      "q": "“Do you do weekly or every two weeks?”",
+      "a": "Yes, we do weekly, every two weeks and monthly. Every 5th cleaning also comes with a gift: an oven, fridge, microwave or air fryer cleaning, or up to $60 in Harmony Credits. Which schedule suits you?"
+    },
+    {
+      "q": "“Are you insured?”",
+      "a": "Yes, we’re fully insured."
+    },
+    {
+      "q": "“How long will it take?”",
+      "a": "It depends on the size and condition of the home. For your {beds} bed / {baths} bath we’ll confirm the arrival window when you book."
+    },
+    {
+      "q": "“Do I need to be home?”",
+      "a": "Not at all, many clients aren’t. We just need the access instructions, and you can add them on the confirmation page. Some people like to be there for the first visit, and either way works."
+    },
+    {
+      "q": "“What should I prepare?”",
+      "a": "Not much. Just put away personal items and anything fragile that you don’t want us to move. We take care of the rest."
+    },
+    {
+      "q": "“How do I pay?”",
+      "a": "We accept Zelle, Venmo and Cash App. The details are on your confirmation page."
+    },
+    {
+      "q": "“Do you clean outside windows or the balcony?”",
+      "a": "We clean the inside of the home only: interior windows are available, but no exterior windows or balconies."
+    }
+  ]
+}

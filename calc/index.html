@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Harmony manager calculator (internal)</title>
@@ -55,6 +59,16 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
 .tot{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0}
 .tot.reg b{font-size:20px}.tot.reg span,.tot.dis span{color:var(--mute)}
 .tot.dis b{color:var(--green2);font-size:20px}
+.mg{margin-top:14px;border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px;background:#fff}.mg h3{margin:0 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}.mg .r{display:flex;justify-content:space-between;padding:3px 0;font-size:15px}.mg .r b{font-weight:600}.mg .h{border-top:1px solid var(--line);margin-top:4px;padding-top:6px;font-size:17px}.mg .h b{color:var(--green2)}.mg.low .h b{color:#c0392b}.mg small{display:block;color:var(--mute);font-size:12px;margin-top:6px}
+.say{background:#FFF7F9;border:1.5px solid var(--blush);border-radius:14px;padding:10px 12px;margin:0 0 14px;font-size:14px}.say:empty{display:none}
+.say h4{margin:0 0 4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dpink)}
+.say .q{font-style:italic;border-left:3px solid var(--pink);padding-left:9px;margin:7px 0;color:var(--ink)}
+.say .tp{color:var(--mute);font-size:13px;margin:6px 0}.say .tp:before{content:"Tip: ";font-weight:600}
+.objs{margin-top:14px}.objs h3{margin:0 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dpink)}
+.objs details{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:6px;background:#fff}.objs summary{cursor:pointer;font-weight:600;font-size:14px}
+.objs details[open]{background:#FFF7F9;border-color:var(--blush)}.objs .a{font-style:italic;border-left:3px solid var(--pink);padding-left:9px;margin:8px 0 4px;font-size:14px}.objs .tp{color:var(--mute);font-size:13px;margin:4px 0 0}.objs .tp:before{content:"Tip: ";font-weight:600}
+body.nosay .say,body.nosay .objs{display:none}
+.sayT{font-size:13px;color:#fff;display:flex;align-items:center;gap:6px;cursor:pointer}
 .fin{background:var(--green);color:#fff;border-radius:16px;padding:16px 18px;margin-top:10px}
 .fin small{display:block;opacity:.8}.fin .big{color:#fff}
 .note{font-size:13px;color:var(--mute);margin:8px 0 0}
@@ -89,16 +103,18 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
 </div>
 
 <div id="app" class="hide">
-<header><h1>Harmony <span>manager calculator</span></h1><small>internal · not for clients</small></header>
+<header><h1>Harmony <span>manager calculator</span></h1><label class="sayT"><input type="checkbox" id="sayOn" checked> Script hints</label><small>internal · not for clients</small></header>
 <main>
   <div>
     <section class="card">
       <h2>Client</h2>
+      <div class="say" id="say-client"></div>
       <div class="seg p" id="firstSeg"></div>
       <div class="row two" style="margin-top:14px">
         <div><label class="l" for="cname">Name</label><input id="cname" type="text" placeholder="Client name" autocomplete="off"></div>
         <div><label class="l" for="cphone">Phone</label><input id="cphone" type="tel" placeholder="(xxx) xxx-xxxx" autocomplete="off"></div>
       </div>
+      <div class="row" style="margin-top:14px"><div><label class="l" for="mname">Your name <span style="color:var(--mute)">(for the greeting in the script, saved on this device)</span></label><input id="mname" type="text" placeholder="e.g. Anna" autocomplete="off"></div></div>
       <div class="row two" style="margin-top:14px">
         <div><label class="l">Discount <span style="color:var(--mute)">(shown to the client as a crossed-out price)</span></label>
           <div class="seg" id="dmode"></div>
@@ -109,12 +125,14 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
 
     <section class="card">
       <h2>Service</h2>
+      <div class="say" id="say-service"></div>
       <div class="seg" id="svcSeg"></div>
       <label class="l hide" id="heavyW" style="margin-top:12px"><input type="checkbox" id="heavy"> Heavy build-up (+<span id="heavyP">25</span>%)</label>
     </section>
 
     <section class="card" id="resBox">
       <h2>Home</h2>
+      <div class="say" id="say-home"></div>
       <div class="row four">
         <div><label class="l" for="floors">Floors</label><select id="floors"><option value="1">1 floor</option><option value="2">2 floors</option><option value="3">3 floors</option></select></div>
         <div><label class="l" for="beds">Bedrooms</label><select id="beds"></select></div>
@@ -138,6 +156,7 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
 
     <section class="card" id="exBox">
       <h2>Extras <small style="text-transform:none;letter-spacing:0;color:var(--mute);font-weight:400">· inside the home only</small></h2>
+      <div class="say" id="say-extras"></div>
       <div class="ex" id="exl"></div>
     </section>
 
@@ -179,7 +198,9 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
   <aside id="res" class="card">
     <h2>Price</h2>
     <div id="out"></div>
+    <div class="say" id="say-price" style="margin-top:14px"></div>
     <button class="btn" id="copy" type="button" style="margin-top:12px">Copy summary</button>
+    <div class="objs" id="objs"></div>
   </aside>
 </main>
 <div id="bar"><div><small id="barL">Total</small><b id="barV">—</b></div><button class="btn" id="barB" type="button">Details</button></div>
@@ -280,6 +301,57 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
   });
   $('exl').addEventListener('input',function(e){if(e.target.classList.contains('qty')){var it=e.target.closest('.it'),k=it.dataset.k;if(S.ex[k]){S.ex[k]=Math.max(CFG.extras[k].min_qty||1,+e.target.value||1);calc()}}});
 
+  function margin(o,svc){
+    var pay=CFG.pay;if(!pay||['standard','deep','airbnb','move'].indexOf(svc)<0||!o.lines||!o.lines.length)return '';
+    var rt=pay.round_to||5,r5=function(n){return Math.round(n/rt)*rt};
+    var cl=Math.max(pay.cleaner_min||0,r5(o.lines[0].amount*(pay.cleaner_percent[svc]||50)/100));
+    o.lines.slice(1).forEach(function(l){
+      if(l.label.indexOf('Additional floor')===0||l.label.indexOf('Heavy')===0){cl+=r5(l.amount*(pay.cleaner_extra_percent||60)/100);return}
+      var hit=null;Object.keys(CFG.extras).forEach(function(k){if(l.label.indexOf(CFG.extras[k].label)===0)hit=k});
+      var q=1,m=l.label.match(/\u00d7\s*(\d+)/);if(m)q=+m[1];
+      if(hit&&pay.extras[hit]!=null)cl+=pay.extras[hit]*q;else cl+=Math.round(l.amount*(pay.extras_default_percent||50)/100);
+    });
+    var mp=S.first?pay.manager_new_percent:pay.manager_repeat_percent,tot=o.total,mg=Math.round(tot*mp)/100,hm=Math.round((tot-cl-mg)*100)/100,pc=tot>0?Math.round(hm/tot*100):0;
+    return '<div class="mg'+(pc<(pay.warn_below_percent||30)?' low':'')+'"><h3>Internal only: who gets what</h3>'+
+      '<div class="r"><span>Cleaner</span><b>'+fmt(cl)+'</b></div>'+
+      '<div class="r"><span>Manager ('+mp+'%, '+(S.first?'new':'repeat')+' client)</span><b>'+fmt(mg)+'</b></div>'+
+      '<div class="r h"><span>Harmony keeps</span><b>'+fmt(hm)+' ('+pc+'%)</b></div>'+
+      '<small>Before ads, supplies, insurance and taxes. Cleaner pay is based on the list price, so a discount comes out of Harmony\u2019s share.'+(OVR!=null?' Your own price is used for the total.':'')+(o.from?' Starting price.':'')+'</small></div>';
+  }
+  /* ---------- manager call script (calc/script.json) ---------- */
+  var SAY=null;
+  try{$('mname').value=localStorage.getItem('hc_mname')||''}catch(e){}
+  try{if(localStorage.getItem('hc_say')==='0'){$('sayOn').checked=false;document.body.classList.add('nosay')}}catch(e){}
+  $('sayOn').addEventListener('change',function(){document.body.classList.toggle('nosay',!this.checked);try{localStorage.setItem('hc_say',this.checked?'1':'0')}catch(e){}});
+  $('mname').addEventListener('input',function(){try{localStorage.setItem('hc_mname',this.value)}catch(e){}renderSay()});
+  $('cname').addEventListener('input',function(){renderSay()});
+  fetch('/calc/script.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){SAY=j;renderSay()}).catch(function(){});
+  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function sayVars(){
+    var o=O||{},usd=S.dmode==='usd',nm=SVC.filter(function(x){return x[0]===S.svc})[0];
+    var reg=o.from?'from '+fmt(o.subtotal||0):fmt(o.subtotal||0),tot=(o.from?'from ':'')+fmt(o.total||0);
+    return {manager:($('mname').value||'').trim()||'[your name]',client:($('cname').value||'').trim().split(' ')[0]||'[name]',
+      disc:usd?fmt(S.pct||0):(S.pct||0)+'%',svc:(nm?nm[1]:'cleaning').replace(/ cleaning$/i,'')+' cleaning',beds:+S.beds===0?'studio':S.beds,baths:S.baths,
+      regular:reg,total:tot,save:fmt(o.discount||0)};
+  }
+  function fillT(t,v){return t.replace(/\{(\w+)\}/g,function(m,k){return v[k]!=null?v[k]:m})}
+  function sayBox(id,items,v){
+    var el=$(id);if(!el)return;var first=(S.pct||0)>0;
+    var h=(items||[]).filter(function(i){
+      if(i.when==='first'&&!first)return false;if(i.when==='repeat'&&first)return false;
+      if(i.svc&&i.svc.indexOf(S.svc)<0)return false;return true}).map(function(i){
+      return i.t==='tip'?'<p class="tp">'+esc(fillT(i.x,v))+'</p>':'<p class="q">“'+esc(fillT(i.x,v))+'”</p>'}).join('');
+    el.innerHTML=h?'<h4>Say</h4>'+h:'';
+  }
+  function renderSay(){
+    if(!SAY)return;var v=sayVars(),hasPrice=O&&!O.custom&&O.total>0;
+    sayBox('say-client',SAY.client,v);sayBox('say-service',SAY.service,v);
+    sayBox('say-home',isRes()?SAY.home:[],v);sayBox('say-extras',SAY.extras,v);
+    sayBox('say-price',hasPrice?SAY.price:[],v);
+    var ob=$('objs'),op=[];if(ob){[].forEach.call(ob.querySelectorAll('details'),function(d,i){if(d.open)op.push(i)})}
+    if(ob)ob.innerHTML='<h3>If the client says…</h3>'+(SAY.objections||[]).filter(function(x){var f=(S.pct||0)>0;return !(x.when==='first'&&!f)&&!(x.when==='repeat'&&f)}).map(function(x){return '<details><summary>'+esc(x.q)+'</summary><p class="a">“'+esc(fillT(x.a,v))+'”</p>'+(x.tip?'<p class="tp">'+esc(x.tip)+'</p>':'')+'</details>'}).join('');
+    if(ob)op.forEach(function(i){var d=ob.querySelectorAll('details')[i];if(d)d.open=true});
+  }
   function calc(){
     var pct=S.pct||0,first=pct>0,svc=S.svc,o,html='',txt=[];
     var usd=S.dmode==='usd',dlab=usd?'−'+fmt(pct):'−'+pct+'%';
@@ -295,7 +367,7 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
     O=o;
     if(o.custom&&OVR==null){
       html='<div class="warn"><b>Custom quote.</b> '+(o.reasons[0]||'Price this one individually.')+'</div>';
-      $('out').innerHTML=html;LAST='Custom quote: '+(o.reasons[0]||'');bar('Custom quote','—');return;
+      $('out').innerHTML=html;LAST='Custom quote: '+(o.reasons[0]||'');bar('Custom quote','—');renderSay();return;
     }
     html+='<ul class="lines">'+o.lines.map(function(l){return '<li><span>'+l.label+'</span><span>'+fmt(l.amount)+'</span></li>'}).join('')+'</ul>';
     var pre=o.from?'from ':'';
@@ -307,6 +379,7 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
     if(o.included&&o.included.length)html+='<p class="note">Included in the price: '+o.included.join(', ')+'.</p>';
     if(isRes()&&S.sqft==='unsure')html+='<p class="note">Square footage not chosen, so this is the starting price.</p>';
     if(S.ex.shelves&&!(CFG.extras.shelves.included_in||[]).includes(svc))html+='<p class="note">Shelves inside: “from $30”, the final price depends on the number of shelves (priced from photos).</p>';
+    html+=margin(o,svc);
     $('out').innerHTML=html;
     txt.push(SVC.filter(function(x){return x[0]===svc})[0][1]+(S.heavy?' (heavy build-up)':''));
     o.lines.forEach(function(l){txt.push(l.label+': '+fmt(l.amount))});
@@ -315,6 +388,7 @@ select,input[type=number],input[type=text],input[type=tel],input[type=date]{widt
     txt.push('Total: '+pre+fmt(o.total));
     LAST=txt.join('\n');
     bar(first?'Total after discount':'Total',shown);
+    renderSay();
   }
   function bar(l,v){$('barL').textContent=l;$('barV').textContent=v}
   $('barB').addEventListener('click',function(){$('res').scrollIntoView({behavior:'smooth'})});

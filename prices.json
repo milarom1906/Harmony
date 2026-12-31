@@ -1,411 +1,411 @@
 {
   "_help": "Harmony price list. Edit numbers only. Used by the website calculator, quote form and manager calculator.",
-  "version": 2,
+  "version": 3,
   "first_clean_discount_percent": 15,
   "residential": {
-    "_note": "Key = bedrooms/bathrooms (studio = 0, half baths allowed). sqft = home size the base price covers. Source: Woodland Hills market research, Dec 2026.",
+    "_note": "Key = bedrooms/bathrooms (studio = 0, half baths allowed). sqft = home size the base price covers. Source: Harmony 2027 Base Prices Proposal (market quotes, Dec 30 2026). Move-in and move-out use the same price.",
     "rows": {
       "0/1": {
         "sqft": 450,
         "standard": 150,
         "deep": 220,
-        "move": 320
+        "move": 250
       },
       "1/1": {
         "sqft": 650,
-        "standard": 160,
-        "deep": 250,
-        "move": 320
+        "standard": 185,
+        "deep": 290,
+        "move": 335
       },
       "1/1.5": {
         "sqft": 750,
-        "standard": 175,
-        "deep": 260,
-        "move": 335
+        "standard": 190,
+        "deep": 300,
+        "move": 345
       },
       "1/2": {
         "sqft": 800,
-        "standard": 190,
-        "deep": 270,
-        "move": 350
+        "standard": 200,
+        "deep": 310,
+        "move": 360
       },
       "1/2.5": {
         "sqft": 900,
-        "standard": 210,
-        "deep": 295,
-        "move": 380
+        "standard": 220,
+        "deep": 320,
+        "move": 385
       },
       "1/3": {
         "sqft": 1000,
-        "standard": 230,
-        "deep": 320,
-        "move": 410
+        "standard": 240,
+        "deep": 330,
+        "move": 415
       },
       "1/3.5": {
         "sqft": 1100,
-        "standard": 250,
-        "deep": 345,
-        "move": 440
+        "standard": 260,
+        "deep": 360,
+        "move": 445
       },
       "1/4": {
         "sqft": 1200,
-        "standard": 270,
-        "deep": 370,
-        "move": 470
+        "standard": 280,
+        "deep": 385,
+        "move": 475
       },
       "1/4.5": {
         "sqft": 1300,
-        "standard": 290,
-        "deep": 395,
-        "move": 500
+        "standard": 300,
+        "deep": 410,
+        "move": 505
       },
       "1/5": {
         "sqft": 1400,
-        "standard": 310,
-        "deep": 420,
-        "move": 530
+        "standard": 320,
+        "deep": 435,
+        "move": 535
       },
       "1/5.5": {
         "sqft": 1500,
-        "standard": 330,
-        "deep": 445,
-        "move": 560
+        "standard": 340,
+        "deep": 460,
+        "move": 570
       },
       "1/6": {
         "sqft": 1600,
-        "standard": 350,
-        "deep": 470,
-        "move": 590
+        "standard": 360,
+        "deep": 485,
+        "move": 600
       },
       "2/1": {
         "sqft": 850,
-        "standard": 190,
-        "deep": 280,
-        "move": 360
+        "standard": 220,
+        "deep": 325,
+        "move": 380
       },
       "2/1.5": {
         "sqft": 950,
-        "standard": 205,
-        "deep": 300,
-        "move": 380
+        "standard": 230,
+        "deep": 340,
+        "move": 400
       },
       "2/2": {
         "sqft": 1050,
-        "standard": 215,
-        "deep": 320,
-        "move": 395
+        "standard": 245,
+        "deep": 360,
+        "move": 420
       },
       "2/2.5": {
         "sqft": 1150,
-        "standard": 235,
-        "deep": 350,
-        "move": 425
+        "standard": 250,
+        "deep": 370,
+        "move": 440
       },
       "2/3": {
         "sqft": 1300,
-        "standard": 250,
-        "deep": 375,
+        "standard": 260,
+        "deep": 380,
         "move": 450
       },
       "2/3.5": {
         "sqft": 1400,
-        "standard": 270,
-        "deep": 400,
-        "move": 480
+        "standard": 285,
+        "deep": 415,
+        "move": 490
       },
       "2/4": {
         "sqft": 1500,
-        "standard": 290,
-        "deep": 425,
-        "move": 510
+        "standard": 310,
+        "deep": 450,
+        "move": 535
       },
       "2/4.5": {
         "sqft": 1600,
-        "standard": 310,
-        "deep": 450,
-        "move": 540
+        "standard": 335,
+        "deep": 480,
+        "move": 570
       },
       "2/5": {
         "sqft": 1700,
-        "standard": 330,
-        "deep": 475,
-        "move": 570
+        "standard": 355,
+        "deep": 505,
+        "move": 600
       },
       "2/5.5": {
         "sqft": 1800,
-        "standard": 350,
-        "deep": 500,
-        "move": 600
+        "standard": 375,
+        "deep": 530,
+        "move": 635
       },
       "2/6": {
         "sqft": 1900,
-        "standard": 370,
-        "deep": 525,
-        "move": 630
+        "standard": 395,
+        "deep": 555,
+        "move": 665
       },
       "3/1": {
         "sqft": 1300,
-        "standard": 225,
+        "standard": 230,
         "deep": 355,
         "move": 415
       },
       "3/1.5": {
         "sqft": 1400,
-        "standard": 245,
-        "deep": 375,
-        "move": 445
+        "standard": 265,
+        "deep": 400,
+        "move": 465
       },
       "3/2": {
         "sqft": 1500,
-        "standard": 260,
-        "deep": 390,
-        "move": 470
+        "standard": 295,
+        "deep": 440,
+        "move": 510
       },
       "3/2.5": {
         "sqft": 1650,
-        "standard": 275,
-        "deep": 415,
-        "move": 495
+        "standard": 315,
+        "deep": 455,
+        "move": 525
       },
       "3/3": {
         "sqft": 1750,
-        "standard": 285,
-        "deep": 435,
-        "move": 520
+        "standard": 340,
+        "deep": 470,
+        "move": 540
       },
       "3/3.5": {
         "sqft": 1850,
-        "standard": 305,
-        "deep": 460,
-        "move": 550
+        "standard": 350,
+        "deep": 490,
+        "move": 570
       },
       "3/4": {
         "sqft": 1950,
-        "standard": 325,
-        "deep": 485,
-        "move": 580
+        "standard": 365,
+        "deep": 535,
+        "move": 635
       },
       "3/4.5": {
         "sqft": 2050,
-        "standard": 345,
-        "deep": 510,
-        "move": 610
+        "standard": 385,
+        "deep": 560,
+        "move": 665
       },
       "3/5": {
         "sqft": 2150,
-        "standard": 365,
-        "deep": 535,
-        "move": 640
+        "standard": 425,
+        "deep": 595,
+        "move": 705
       },
       "3/5.5": {
         "sqft": 2250,
-        "standard": 385,
-        "deep": 560,
-        "move": 670
+        "standard": 445,
+        "deep": 620,
+        "move": 735
       },
       "3/6": {
         "sqft": 2350,
-        "standard": 405,
-        "deep": 585,
-        "move": 700
+        "standard": 465,
+        "deep": 645,
+        "move": 765
       },
       "4/1": {
         "sqft": 1700,
-        "standard": 245,
-        "deep": 380,
-        "move": 455
+        "standard": 255,
+        "deep": 395,
+        "move": 465
       },
       "4/1.5": {
         "sqft": 1800,
-        "standard": 265,
-        "deep": 405,
-        "move": 485
+        "standard": 280,
+        "deep": 420,
+        "move": 495
       },
       "4/2": {
         "sqft": 1900,
-        "standard": 285,
-        "deep": 430,
-        "move": 515
+        "standard": 305,
+        "deep": 455,
+        "move": 530
       },
       "4/2.5": {
         "sqft": 2050,
-        "standard": 305,
-        "deep": 460,
-        "move": 550
+        "standard": 330,
+        "deep": 490,
+        "move": 575
       },
       "4/3": {
         "sqft": 2200,
-        "standard": 325,
-        "deep": 485,
-        "move": 580
+        "standard": 370,
+        "deep": 525,
+        "move": 600
       },
       "4/3.5": {
         "sqft": 2350,
-        "standard": 340,
-        "deep": 520,
-        "move": 605
+        "standard": 380,
+        "deep": 575,
+        "move": 665
       },
       "4/4": {
         "sqft": 2500,
-        "standard": 355,
-        "deep": 555,
-        "move": 625
+        "standard": 400,
+        "deep": 645,
+        "move": 755
       },
       "4/4.5": {
         "sqft": 2600,
-        "standard": 375,
-        "deep": 580,
-        "move": 655
+        "standard": 430,
+        "deep": 660,
+        "move": 765
       },
       "4/5": {
         "sqft": 2700,
-        "standard": 395,
-        "deep": 605,
-        "move": 685
+        "standard": 460,
+        "deep": 685,
+        "move": 785
       },
       "4/5.5": {
         "sqft": 2800,
-        "standard": 415,
-        "deep": 630,
-        "move": 715
+        "standard": 480,
+        "deep": 710,
+        "move": 810
       },
       "4/6": {
         "sqft": 2900,
-        "standard": 435,
-        "deep": 655,
-        "move": 745
+        "standard": 500,
+        "deep": 730,
+        "move": 840
       },
       "5/1": {
         "sqft": 2200,
-        "standard": 275,
-        "deep": 445,
-        "move": 520
+        "standard": 290,
+        "deep": 460,
+        "move": 545
       },
       "5/1.5": {
         "sqft": 2300,
-        "standard": 295,
-        "deep": 470,
-        "move": 550
-      },
-      "5/2": {
-        "sqft": 2400,
         "standard": 315,
         "deep": 495,
         "move": 580
       },
+      "5/2": {
+        "sqft": 2400,
+        "standard": 335,
+        "deep": 515,
+        "move": 610
+      },
       "5/2.5": {
         "sqft": 2500,
-        "standard": 335,
-        "deep": 520,
-        "move": 610
+        "standard": 345,
+        "deep": 535,
+        "move": 630
       },
       "5/3": {
         "sqft": 2650,
-        "standard": 355,
+        "standard": 380,
         "deep": 545,
-        "move": 640
+        "move": 645
       },
       "5/3.5": {
         "sqft": 2800,
-        "standard": 375,
-        "deep": 570,
-        "move": 670
+        "standard": 420,
+        "deep": 620,
+        "move": 745
       },
       "5/4": {
         "sqft": 2900,
-        "standard": 390,
-        "deep": 595,
-        "move": 700
+        "standard": 465,
+        "deep": 690,
+        "move": 845
       },
       "5/4.5": {
         "sqft": 3050,
-        "standard": 410,
-        "deep": 630,
-        "move": 735
+        "standard": 485,
+        "deep": 705,
+        "move": 855
       },
       "5/5": {
         "sqft": 3200,
-        "standard": 425,
-        "deep": 660,
-        "move": 765
+        "standard": 530,
+        "deep": 735,
+        "move": 865
       },
       "5/5.5": {
         "sqft": 3300,
-        "standard": 445,
-        "deep": 685,
-        "move": 795
+        "standard": 535,
+        "deep": 765,
+        "move": 880
       },
       "5/6": {
         "sqft": 3400,
-        "standard": 465,
-        "deep": 710,
-        "move": 825
+        "standard": 545,
+        "deep": 790,
+        "move": 910
       },
       "6/1": {
         "sqft": 3000,
-        "standard": 340,
-        "deep": 565,
-        "move": 645
+        "standard": 365,
+        "deep": 580,
+        "move": 665
       },
       "6/1.5": {
         "sqft": 3100,
-        "standard": 360,
-        "deep": 590,
-        "move": 675
+        "standard": 395,
+        "deep": 630,
+        "move": 715
       },
       "6/2": {
         "sqft": 3200,
-        "standard": 380,
-        "deep": 615,
-        "move": 705
+        "standard": 415,
+        "deep": 655,
+        "move": 745
       },
       "6/2.5": {
         "sqft": 3300,
-        "standard": 400,
-        "deep": 640,
-        "move": 735
+        "standard": 450,
+        "deep": 695,
+        "move": 805
       },
       "6/3": {
         "sqft": 3400,
-        "standard": 420,
-        "deep": 665,
-        "move": 765
+        "standard": 470,
+        "deep": 720,
+        "move": 830
       },
       "6/3.5": {
         "sqft": 3500,
-        "standard": 440,
-        "deep": 690,
-        "move": 795
+        "standard": 505,
+        "deep": 755,
+        "move": 875
       },
       "6/4": {
         "sqft": 3600,
-        "standard": 460,
-        "deep": 715,
-        "move": 825
+        "standard": 545,
+        "deep": 770,
+        "move": 895
       },
       "6/4.5": {
         "sqft": 3800,
-        "standard": 485,
-        "deep": 750,
-        "move": 865
+        "standard": 550,
+        "deep": 835,
+        "move": 955
       },
       "6/5": {
         "sqft": 4000,
-        "standard": 505,
-        "deep": 785,
-        "move": 905
+        "standard": 560,
+        "deep": 895,
+        "move": 1005
       },
       "6/5.5": {
         "sqft": 4100,
-        "standard": 525,
-        "deep": 810,
-        "move": 935
+        "standard": 590,
+        "deep": 905,
+        "move": 1030
       },
       "6/6": {
         "sqft": 4200,
-        "standard": 545,
-        "deep": 835,
-        "move": 965
+        "standard": 610,
+        "deep": 925,
+        "move": 1060
       }
     },
     "extra_bath": {
@@ -432,267 +432,267 @@
       },
       "1/1": {
         "sqft": 650,
-        "price": 215
+        "price": 200
       },
       "1/1.5": {
         "sqft": 750,
-        "price": 245
+        "price": 225
       },
       "1/2": {
         "sqft": 800,
-        "price": 270
+        "price": 245
       },
       "1/2.5": {
         "sqft": 900,
-        "price": 295
+        "price": 270
       },
       "1/3": {
         "sqft": 1000,
-        "price": 320
+        "price": 295
       },
       "1/3.5": {
         "sqft": 1100,
-        "price": 345
+        "price": 320
       },
       "1/4": {
         "sqft": 1200,
-        "price": 370
+        "price": 345
       },
       "1/4.5": {
         "sqft": 1300,
-        "price": 395
+        "price": 370
       },
       "1/5": {
         "sqft": 1400,
-        "price": 420
+        "price": 395
       },
       "1/5.5": {
         "sqft": 1500,
-        "price": 445
+        "price": 420
       },
       "1/6": {
         "sqft": 1600,
-        "price": 470
+        "price": 445
       },
       "2/1": {
         "sqft": 850,
-        "price": 265
+        "price": 245
       },
       "2/1.5": {
         "sqft": 950,
-        "price": 280
+        "price": 250
       },
       "2/2": {
         "sqft": 1050,
-        "price": 295
+        "price": 250
       },
       "2/2.5": {
         "sqft": 1150,
-        "price": 330
+        "price": 285
       },
       "2/3": {
         "sqft": 1300,
-        "price": 360
+        "price": 320
       },
       "2/3.5": {
         "sqft": 1400,
-        "price": 385
+        "price": 345
       },
       "2/4": {
         "sqft": 1500,
-        "price": 410
+        "price": 370
       },
       "2/4.5": {
         "sqft": 1600,
-        "price": 435
+        "price": 395
       },
       "2/5": {
         "sqft": 1700,
-        "price": 460
+        "price": 420
       },
       "2/5.5": {
         "sqft": 1800,
-        "price": 485
+        "price": 445
       },
       "2/6": {
         "sqft": 1900,
-        "price": 510
+        "price": 470
       },
       "3/1": {
         "sqft": 1300,
-        "price": 330
+        "price": 295
       },
       "3/1.5": {
         "sqft": 1400,
-        "price": 360
+        "price": 315
       },
       "3/2": {
         "sqft": 1500,
-        "price": 385
+        "price": 335
       },
       "3/2.5": {
         "sqft": 1650,
-        "price": 410
+        "price": 355
       },
       "3/3": {
         "sqft": 1750,
-        "price": 430
+        "price": 370
       },
       "3/3.5": {
         "sqft": 1850,
-        "price": 455
+        "price": 395
       },
       "3/4": {
         "sqft": 1950,
-        "price": 480
+        "price": 420
       },
       "3/4.5": {
         "sqft": 2050,
-        "price": 505
+        "price": 445
       },
       "3/5": {
         "sqft": 2150,
-        "price": 530
+        "price": 470
       },
       "3/5.5": {
         "sqft": 2250,
-        "price": 555
+        "price": 495
       },
       "3/6": {
         "sqft": 2350,
-        "price": 580
+        "price": 520
       },
       "4/1": {
         "sqft": 1700,
-        "price": 410
+        "price": 330
       },
       "4/1.5": {
         "sqft": 1800,
-        "price": 435
+        "price": 350
       },
       "4/2": {
         "sqft": 1900,
-        "price": 460
+        "price": 370
       },
       "4/2.5": {
         "sqft": 2050,
-        "price": 475
+        "price": 405
       },
       "4/3": {
         "sqft": 2200,
-        "price": 485
+        "price": 445
       },
       "4/3.5": {
         "sqft": 2350,
-        "price": 530
+        "price": 470
       },
       "4/4": {
         "sqft": 2500,
-        "price": 575
+        "price": 495
       },
       "4/4.5": {
         "sqft": 2600,
-        "price": 600
+        "price": 515
       },
       "4/5": {
         "sqft": 2700,
-        "price": 625
+        "price": 530
       },
       "4/5.5": {
         "sqft": 2800,
-        "price": 650
+        "price": 550
       },
       "4/6": {
         "sqft": 2900,
-        "price": 675
+        "price": 575
       },
       "5/1": {
         "sqft": 2200,
-        "price": 485
+        "price": 365
       },
       "5/1.5": {
         "sqft": 2300,
-        "price": 510
+        "price": 385
       },
       "5/2": {
         "sqft": 2400,
-        "price": 535
+        "price": 405
       },
       "5/2.5": {
         "sqft": 2500,
-        "price": 560
+        "price": 425
       },
       "5/3": {
         "sqft": 2650,
-        "price": 585
+        "price": 450
       },
       "5/3.5": {
         "sqft": 2800,
-        "price": 600
+        "price": 475
       },
       "5/4": {
         "sqft": 2900,
-        "price": 615
+        "price": 500
       },
       "5/4.5": {
         "sqft": 3050,
-        "price": 640
+        "price": 520
       },
       "5/5": {
         "sqft": 3200,
-        "price": 665
+        "price": 535
       },
       "5/5.5": {
         "sqft": 3300,
-        "price": 690
+        "price": 565
       },
       "5/6": {
         "sqft": 3400,
-        "price": 715
+        "price": 600
       },
       "6/1": {
         "sqft": 3000,
-        "price": 495
+        "price": 400
       },
       "6/1.5": {
         "sqft": 3100,
-        "price": 520
+        "price": 425
       },
       "6/2": {
         "sqft": 3200,
-        "price": 545
+        "price": 450
       },
       "6/2.5": {
         "sqft": 3300,
-        "price": 570
+        "price": 480
       },
       "6/3": {
         "sqft": 3400,
-        "price": 595
+        "price": 510
       },
       "6/3.5": {
         "sqft": 3500,
-        "price": 620
+        "price": 535
       },
       "6/4": {
         "sqft": 3600,
-        "price": 645
+        "price": 565
       },
       "6/4.5": {
         "sqft": 3800,
-        "price": 705
+        "price": 590
       },
       "6/5": {
         "sqft": 4000,
-        "price": 760
+        "price": 615
       },
       "6/5.5": {
         "sqft": 4100,
-        "price": 785
+        "price": 645
       },
       "6/6": {
         "sqft": 4200,
-        "price": 810
+        "price": 675
       }
     },
     "extra_bath": 40,
@@ -863,5 +863,30 @@
     "percent": 5,
     "_note": "Each started step of sqft above the covered size adds this % of the base price"
   },
-  "floor_surcharge_percent": 10
+  "floor_surcharge_percent": 10,
+  "pay": {
+    "_note": "INTERNAL ONLY, never shown to clients. Cleaner pay is a share of the list price (a discount does not reduce it). Source: Harmony Master Pricing 2027, Rules sheet.",
+    "cleaner_percent": {
+      "standard": 48,
+      "deep": 50,
+      "airbnb": 50,
+      "move": 52
+    },
+    "cleaner_extra_percent": 60,
+    "cleaner_min": 70,
+    "round_to": 5,
+    "manager_new_percent": 10,
+    "manager_repeat_percent": 5,
+    "extras": {
+      "oven": 20,
+      "fridge": 20,
+      "microwave": 10,
+      "airfryer": 10,
+      "dishes": 15,
+      "laundry": 15,
+      "windows": 4
+    },
+    "extras_default_percent": 50,
+    "warn_below_percent": 30
+  }
 }

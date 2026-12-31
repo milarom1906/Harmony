@@ -1,9 +1,6 @@
-/* Harmony: colour theme for the rewards / gift pages.
-   "beige" = current site, "pink" = new pink-and-green site.
-   The pink site links here with ?s=pink (remembered for the visit).
-   When the pink site goes live, set  window.HARMONY_THEME='pink'  in config.js. */
+/* Harmony: pink-and-green theme for the rewards, gift and confirmation pages. */
 (function () {
-  var HOME = window.HARMONY_TEST === false ? '/' : '/pink/';
+  var HOME = '/';
 
   /* 1. fonts */
   var l = document.createElement('link');
@@ -94,7 +91,7 @@
     }
     var fl = document.querySelector('.fl-lnks');
     if (fl) {
-      fl.innerHTML = '<a href="' + HOME + '">Home</a><a href="/pink/rewards.html">Offers &amp; Terms</a><a href="/pink/my-rewards.html">My Rewards</a><a href="tel:+14242357405">(424) 235-7405</a>';
+      fl.innerHTML = '<a href="' + HOME + '">Home</a><a href="/rewards.html">Offers &amp; Terms</a><a href="/my-rewards.html">My Rewards</a><a href="tel:+14242357405">(424) 235-7405</a>';
     }
   });
 })();

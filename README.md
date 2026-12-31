@@ -23,8 +23,6 @@ python -m http.server 8080 --bind 127.0.0.1
 | Путь | Назначение |
 | --- | --- |
 | [index.html](index.html) | Главная страница, многошаговый запрос цены и форма обратного звонка |
-| [pink/index.html](pink/index.html) | Вторая копия главной по адресу `/pink/`. Основной адрес для поиска — `/` |
-| [beige.html](beige.html) | Альтернативная версия сайта, закрытая от индексации |
 | [rewards.html](rewards.html) | Условия акций и программы лояльности |
 | [my-rewards.html](my-rewards.html) | Проверка персональных бонусов |
 | [my-gift.html](my-gift.html) | Открытие подарка и доступные варианты обмена |
@@ -35,7 +33,7 @@ python -m http.server 8080 --bind 127.0.0.1
 | [gift-admin.html](gift-admin.html) | Генератор подарков и управление ими |
 | [promo-admin.html](promo-admin.html) | Работа с промокодами и скидками |
 
-В [pink/](pink/) также есть отдельные файлы `confirm.html`, `gift-admin.html`, `my-gift.html`, `my-rewards.html` и `rewards.html`. При изменении общего сценария проверьте обе версии. Файлы не синхронизируются автоматически.
+Бежевая версия сайта удалена, сайт один (розовый). Файлы `beige.html`, `privacy.html` в корне и `pink/index.html`, `pink/confirm.html`, `pink/rewards.html`, `pink/my-rewards.html`, `pink/my-gift.html`, `pink/gift-admin.html` — это короткие переадресации на основные адреса, чтобы старые ссылки продолжали работать. Править нужно только основные страницы в корне и `pink/privacy.html`.
 
 ### Разделы главной страницы
 
@@ -54,9 +52,8 @@ python -m http.server 8080 --bind 127.0.0.1
 | [prices.json](prices.json), [pricing.js](pricing.js) | Тарифы и общий расчёт `Harmony.price(cfg, state)` для сайта и калькулятора |
 | [config.js](config.js) | Адрес API в `window.HARMONY_API` и настройка темы |
 | [harmony-script.gs](harmony-script.gs) | Код Google Apps Script. Обработчики `doGet` и `doPost`, работа с таблицами, галереей, заказами, подарками и бонусами |
-| [theme.js](theme.js), [pink/pink-theme.js](pink/pink-theme.js) | Оформление страниц подарков, подтверждений и бонусов |
-| [pink/mode.js](pink/mode.js), [pink/gate.js](pink/gate.js) | Переключатель тестового режима и клиентская проверка доступа |
-| `discounts.json`, `promos.json`, `codes.txt` | Данные скидок и промокодов, которые использует в том числе `beige.html` |
+| [pink/pink-theme.js](pink/pink-theme.js) | Оформление страниц подарков, подтверждений и бонусов |
+| `discounts.json` | Данные скидок и промокодов для `promo-admin.html` |
 | `scents.txt` | Текстовый список ароматов |
 | [pink/assets/](pink/assets/), [img/](img/), [gallery/](gallery/) | Изображения, видео и фотографии работ |
 | [CNAME](CNAME), [robots.txt](robots.txt), [sitemap.xml](sitemap.xml) | Домен, правила обхода и список основных URL для поисковиков |
@@ -74,7 +71,7 @@ GA4 использует поток `G-42SGN7B24X`. На главной посл
 
 В карте сайта три адреса — `/`, `/rewards.html` и `/pink/privacy.html`. При добавлении публичной страницы проверьте её основной адрес в `rel="canonical"`, доступность для индексации и запись в карте. Персональные ссылки, дубли и служебные страницы в карту не включайте.
 
-На главной в `<head>` находится разметка JSON-LD с данными компании, услугами, районами обслуживания и FAQ. Если меняются цены, география или контакты, сверяйте разметку с видимым текстом в обеих версиях главной.
+На главной в `<head>` находится разметка JSON-LD с данными компании, услугами, районами обслуживания и FAQ. Если меняются цены, география или контакты, сверяйте разметку с видимым текстом на главной.
 
 ## Проверка и публикация
 

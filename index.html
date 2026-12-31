@@ -1121,7 +1121,7 @@ section{padding:56px 0!important}
         <label>Name<input name="cbname" autocomplete="off" placeholder="Your name" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other"></label>
         <label>Phone<input name="cbphone" type="tel" placeholder="(818) 555-0123" autocomplete="tel" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other"></label>
         <label>Best time to call<select name="cbtime"><option>Morning</option><option selected>Afternoon</option><option>Evening</option></select></label>
-        <label class="ck2"><input type="checkbox" name="cbok"><span>I agree that Harmony Cleaning may call or text me about my request. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="/pink/privacy.html">Privacy policy</a></span></label>
+        <label class="ck2"><input type="checkbox" name="cbok"><span>I agree that Harmony Cleaning may call or text me about my request. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="/privacy.html">Privacy policy</a></span></label>
         <p class="qerr" id="cberr" role="alert"></p>
         <button class="btn k">Request a Callback</button>
         <div class="sent" id="cbsent"></div>
@@ -1138,7 +1138,7 @@ section{padding:56px 0!important}
     <div><b>Services</b><p>Home · Deep · Move-In/Out · Office · Airbnb · Organizing</p></div>
     <div><b>Areas</b><p>Woodland Hills · Calabasas · Tarzana · Encino · Sherman Oaks · Studio City · Burbank · Glendale · Silver Lake · Santa Monica · Malibu · Beverly Hills · Pasadena</p></div>
   </div>
-  <div class="wrap legal"><span>© 2026 Harmony Cleaning · Woodland Hills, CA</span><a href="/pink/privacy.html">Privacy policy</a><a href="/my-rewards.html">My Rewards</a><span>Designed by <a href="https://martvis.com" target="_blank" rel="noopener">Martvis Agency</a></span></div>
+  <div class="wrap legal"><span>© 2026 Harmony Cleaning · Woodland Hills, CA</span><a href="/privacy.html">Privacy policy</a><a href="/my-rewards.html">My Rewards</a><span>Designed by <a href="https://martvis.com" target="_blank" rel="noopener">Martvis Agency</a></span></div>
 </footer>
 <div class="dock glass" id="dock"><a class="btn s" href="tel:+14242357405">Call Us</a><a class="btn p" href="#quote">Get My Quote</a></div>
 
@@ -1276,7 +1276,7 @@ const render=()=>{
  if(qs==3){
   h+=`<div class="qpair"><label class="qt">Name<input id="qname" value="${esc(Q.name)}" placeholder="Your name" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other"></label><label class="qt">Phone<input id="qphone" type="tel" value="${esc(Q.phone)}" placeholder="(818) 555-0123" autocomplete="tel" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other"></label></div>
   <div class="qpair"><label class="qt">ZIP code<input id="qzip" inputmode="numeric" maxlength="5" value="${esc(Q.zip)}" placeholder="91364" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other"></label>${grp('How should we contact you?',['Call','SMS'].map(v=>chip('contact',v,v)).join(''),'sm')}</div>`;
-  h+=`<label class="ck2"><input type="checkbox" id="qok"${Q.consent?' checked':''}><span>I agree that Harmony Cleaning may contact me about my request by call or text. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="/pink/privacy.html">Privacy policy</a></span></label>`;
+  h+=`<label class="ck2"><input type="checkbox" id="qok"${Q.consent?' checked':''}><span>I agree that Harmony Cleaning may contact me about my request by call or text. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="/privacy.html">Privacy policy</a></span></label>`;
  }
  $('#qbody').innerHTML=h;$('#qerr').textContent='';
  $('#qback').style.visibility=qs?'visible':'hidden';$('#qnext').textContent=qs==3?'Send':'Next';$('#qnext').style.display=qs==0?'none':'';
